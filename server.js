@@ -355,6 +355,17 @@ function vendorQueries(area) {
   if (subs.length === 1) { qs.push(`${area} certified farmers market vendors farms and food booths`); qs.push(`${area} farmers market "our vendors"`); qs.push(`vendors selling at farmers markets near ${area} California`); }
   return qs.slice(0, 12);
 }
+// "Show more" runs a different set of searches each time, so each click finds businesses the first pass missed.
+function moreQueries(area, kind, page) {
+  const V = [["hummus dips Mediterranean food", "bakery bread pastries", "honey jam preserves", "organic produce farm stand", "flowers and plants", "tamales prepared hot food", "coffee tea juice", "cheese eggs meat"],
+    ["salsa sauces pickles", "cookies desserts sweets", "vegan gluten-free food", "olive oil nuts dried fruit", "seafood fish", "kettle corn snacks", "soap candles handmade crafts", "mushrooms microgreens"],
+    ["empanadas pupusas", "kombucha fermented", "pet treats", "spices rubs", "citrus avocado grower", "berries strawberry farm", "pasta dumplings", "chocolate ice cream"]];
+  const O = [["farmers market manager contact", "nonprofit that runs the farmers market", "chamber of commerce farmers market", "downtown association weekly farmers market", "certified farmers market \"operated by\"", "farmers market vendor application operator"],
+    ["night market street fair organizer", "farmers market \"managed by\"", "community farmers market organizer", "shopping center farmers market operator", "hospital campus farmers market operator", "college university farmers market organizer"]];
+  const set = kind === "vendors" ? V : O;
+  const row = set[(page - 1) % set.length];
+  return row.map((c) => kind === "vendors" ? `${c} vendor sells at farmers markets in ${area} California` : `${c} ${area} California`);
+}
 function operatorQueries(area) {
   const subs = /southern california/i.test(area) ? ["Los Angeles County", "Orange County", "San Diego County", "Ventura County", "Riverside County", "San Bernardino County", "Santa Barbara County", "San Fernando Valley", "Long Beach South Bay", "Pasadena San Gabriel Valley", "Santa Monica Westside", "Irvine Anaheim Santa Ana", "North County San Diego", "Coachella Valley Palm Springs"]
     : /bay area/i.test(area) ? ["San Francisco", "Oakland East Bay", "San Jose South Bay", "Marin Sonoma", "Peninsula San Mateo"] : [area];
@@ -369,7 +380,9 @@ function operatorQueries(area) {
 const GENERIC_SITE = /(yelp|facebook|instagram|linkedin|tiktok|twitter|^x\.com|youtube|tripadvisor|mapquest|google|wikipedia|\.gov$|patch\.com|eventbrite|reddit|nextdoor|pinterest|yellowpages|bbb\.org|chamber|localharvest|voiceofoc|latimes|ocregister|edible|visit|farmersmarketonline|ams\.usda)/;
 async function findSite(o) {
   try {
-    const r = await tv.search(`${o.name} ${o.area || ""} California official website`, { searchDepth: "basic", maxResults: 5 });
+    const first = await tv.search(`${o.name} ${o.area || ""} California official website`, { searchDepth: "basic", maxResults: 5 });
+    const second = await tv.search(`"${o.name}" website`, { searchDepth: "basic", maxResults: 5 }).catch(() => ({ results: [] }));
+    const r = { results: [...(first.results || []), ...(second.results || [])] };
     const nm = squash(o.name).replace(/&/g, "and").replace(/[^a-z0-9]/g, "");
     const words = squash(o.name).split(/[^a-z0-9']+/).map((w) => w.replace(/'/g, "")).filter((w) => w.length >= 3 && !/^(the|and|inc|llc|co)$/.test(w));
     for (const x of r.results || []) {
@@ -381,13 +394,13 @@ async function findSite(o) {
   return "";
 }
 const opKey = (n) => squash(n).replace(/\b(inc|llc|co|company|the|corp|corporation)\b/g, "").replace(/[^a-z0-9]/g, "");
-async function operators(area, onBatch = () => {}, kind = "operators", name = "") {
+async function operators(area, onBatch = () => {}, kind = "operators", name = "", page = 0) {
   const started = Date.now();
   const seenOps = new Set(), seenUrls = new Set(), all = [];
   let pagesRead = 0, listed = 0;
   const queries = name
     ? [`"${name}" ${area} California`, `${name} farmers market ${area}`, `${name} ${area} ${kind === "vendors" ? "products where to buy" : "market operator"}`]
-    : (kind === "vendors" ? vendorQueries(area) : operatorQueries(area));
+    : page > 0 ? moreQueries(area, kind, page) : (kind === "vendors" ? vendorQueries(area) : operatorQueries(area));
   const extra = name ? `\n\nThe user is looking for one business by name: "${name}". List it if a source shows it is a real ${kind === "vendors" ? "food, farm or goods business" : "market operator"} in or near the area, even when the source names no farmers market. Do not list unrelated businesses.` : "";
   await Promise.all(queries.map(async (q) => {
     try {
@@ -484,13 +497,14 @@ http.createServer(async (req, res) => {
     let area = "";
     let kind = "operators";
     let name = "";
-    try { const b = JSON.parse(raw || "{}"); area = String(b.area || "").trim().slice(0, 60); if (b.kind === "vendors") kind = "vendors"; name = String(b.name || "").replace(/["\n]/g, " ").trim().slice(0, 60); } catch { return send(res, 400, '{"error":"bad request"}'); }
+    let page = 0;
+    try { const b = JSON.parse(raw || "{}"); area = String(b.area || "").trim().slice(0, 60); if (b.kind === "vendors") kind = "vendors"; name = String(b.name || "").replace(/["\n]/g, " ").trim().slice(0, 60); page = Math.max(0, Math.min(9, parseInt(b.more, 10) || 0)); } catch { return send(res, 400, '{"error":"bad request"}'); }
     if (!area) return send(res, 400, '{"error":"empty area"}');
     const k = kind + " " + area;
     // Streams one JSON line per batch so operators appear on the page as they are found
     res.writeHead(200, { "Content-Type": "application/x-ndjson; charset=utf-8", "Cache-Control": "no-store", "X-Accel-Buffering": "no" });
     try {
-      const out = await operators(area, (batch) => res.write(JSON.stringify({ operators: batch }) + "\n"), kind, name);
+      const out = await operators(area, (batch) => res.write(JSON.stringify({ operators: batch }) + "\n"), kind, name, page);
       // Live web search returns slightly different pages each run, so results are added to what was found
       // before for this area. The list only grows, and the count stays steady between searches.
       const before = (loadSaved()[key(k)] || {}).operators || [];

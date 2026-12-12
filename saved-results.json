@@ -2877,9 +2877,20 @@
     "place": "Orange County",
     "operators": [
       {
+        "name": "Baba Foods",
+        "area": "Orange County farmers markets (Aliso Viejo, Costa Mesa, Irvine, Laguna Hills, OC Great Park, Old Town Tustin)",
+        "about": "Sells hummus, dips, salads, and pita chips.",
+        "website": "https://babafoods.com",
+        "source": 1,
+        "quote": "Baba Foods offers a wide variety of hummus, dips, salads, and pita chips.",
+        "sourceUrl": "https://farmfreshdelivery.us/products/babas-kitchen-sink-dip",
+        "sourceDomain": "farmfreshdelivery.us",
+        "siteFound": true
+      },
+      {
         "name": "Backyard Mary Bloody Mary Mix",
         "area": "Dana Point Farmers Market",
-        "about": "Sells Bloody Mary mix at the Dana Point market.",
+        "about": "Sells Bloody Mary mix.",
         "website": "https://backyardmary.com",
         "source": 1,
         "quote": "Vendors include Gourmet Tamales, Backyard Mary Bloody Mary Mix, Nature's Nectar Juices, Julian Apple Pies and more.",
@@ -2888,74 +2899,90 @@
         "siteFound": true
       },
       {
-        "name": "Bella's Treasures",
-        "area": "Dana Point Farmers Market",
-        "about": "Craft vendor at the Dana Point market.",
-        "website": "",
-        "source": 1,
-        "quote": "Craft vendors include Bella's Treasures, Giggling Ninja, Natural Paradise OC, and many more.",
-        "sourceUrl": "https://enjoyorangecounty.com?p=656",
-        "sourceDomain": "enjoyorangecounty.com"
-      },
-      {
         "name": "Black Sheep Farms",
         "area": "Orange Homegrown Farmers & Artisans Market, Orange",
-        "about": "Fresh produce.",
-        "website": "",
+        "about": "Sells fresh produce, including strawberries, at farmers markets.",
+        "website": "https://blacksheepfarmsmd.com",
         "source": 2,
         "quote": "Black Sheep Farms started their company in 2013 and has been selling fresh produce ever since.",
         "sourceUrl": "https://voiceofoc.org/2025/06/roaming-oc-farmers-markets",
-        "sourceDomain": "voiceofoc.org"
-      },
-      {
-        "name": "BLT Leatherworks",
-        "area": "Buena Park Farmers' Marketplace, Buena Park",
-        "about": "Handmade leather goods.",
-        "website": "",
-        "source": 2,
-        "quote": "Bob Turnbull at his stand, BLT Leatherworks, at the Buena Park Farmers’ Marketplace in Buena Park, Calif., on Saturday, April 12, 2025. Turnbull makes and sells handmade leather goods.",
-        "sourceUrl": "https://voiceofoc.org/2025/06/roaming-oc-farmers-markets",
-        "sourceDomain": "voiceofoc.org"
+        "sourceDomain": "voiceofoc.org",
+        "siteFound": true
       },
       {
         "name": "Bread Artisan Bakery",
-        "area": "Ladera Ranch Farmers’ Market",
-        "about": "Pastries such as danishes and croissants.",
-        "website": "",
-        "source": 2,
-        "quote": "Authentic pastries like danishes and croissants at Bread Artisan Bakery tend to sell out fast",
+        "area": "Ladera Ranch farmers market, Santa Ana",
+        "about": "Artisan breads and French-style pastries such as danishes and croissants.",
+        "website": "https://breadartisanbakery.com",
+        "source": 6,
+        "quote": "In addition to an abundance of fresh produce, you can also find local favorites such as Bread Artisan Bakery.",
         "sourceUrl": "http://voiceofoc.org/2021/04/oc-farmers-markets-come-out-strong-after-a-year-of-limbo",
-        "sourceDomain": "voiceofoc.org"
+        "sourceDomain": "voiceofoc.org",
+        "siteFound": true
+      },
+      {
+        "name": "Brothers Products",
+        "area": "Garden Grove; sells at Irvine and other OC-area farmers markets",
+        "about": "Sells hummus, dips, fresh salads, pita chips, and flavored labneh.",
+        "website": "https://brothersproducts.com",
+        "source": 7,
+        "quote": "True Mediterranean delight with Brothers Products in Garden Grove, California.",
+        "sourceUrl": "https://www.yelp.com/biz/brothers-products-garden-grove",
+        "sourceDomain": "yelp.com",
+        "siteFound": true
       },
       {
         "name": "Buy Ranch Direct",
-        "area": "Farmakis Farms, San Juan Capistrano",
+        "area": "Farmakis Farms market, Orange County",
         "about": "Sells 100% grass-fed meat.",
-        "website": "",
-        "source": 5,
-        "quote": "It has my favorite fresh fish vendor, OC Wild Seafood, and my favorite 100% grass-fed meat vendor, Buy Ranch Direct.",
+        "website": "https://buyranchdirect.com",
+        "source": 4,
+        "quote": "my favorite 100% grass-fed meat vendor, Buy Ranch Direct.",
         "sourceUrl": "https://www.linkedin.com/pulse/best-farmers-markets-orange-county-verso-homes",
-        "sourceDomain": "linkedin.com"
+        "sourceDomain": "linkedin.com",
+        "siteFound": true
+      },
+      {
+        "name": "Chaupain Bakery",
+        "area": "Orange County farmers markets",
+        "about": "Sells French-inspired breads, pastries, and quiches.",
+        "website": "https://chaupainbakery.com/farmers-markets",
+        "source": 3,
+        "quote": "Find Chaupain Bakery at farmers markets across California, where we bring our handcrafted, French-inspired breads, pastries, and quiches",
+        "sourceUrl": "https://chaupainbakery.com/farmers-markets",
+        "sourceDomain": "chaupainbakery.com"
       },
       {
         "name": "Dang Brother Pizza",
-        "area": "Ladera Ranch Farmers’ Market",
-        "about": "Wood-fired pizza cooked in a converted fire truck.",
-        "website": "",
-        "source": 2,
+        "area": "Ladera Ranch farmers market",
+        "about": "Fresh wood-fired pizza cooked in a stone oven built into a fire truck.",
+        "website": "https://dangbrotherpizza.com",
+        "source": 6,
         "quote": "Dang Brother Pizza offers fresh, wood-fired pizza cooked in a real fire truck.",
         "sourceUrl": "http://voiceofoc.org/2021/04/oc-farmers-markets-come-out-strong-after-a-year-of-limbo",
-        "sourceDomain": "voiceofoc.org"
+        "sourceDomain": "voiceofoc.org",
+        "siteFound": true
+      },
+      {
+        "name": "Dry Dock Fish Co.",
+        "area": "Orange County, CA farmers markets",
+        "about": "Sells fresh fish and seafood at local farmers markets.",
+        "website": "https://drydockfish.com",
+        "source": 1,
+        "quote": "Dry Dock Fish Co. serves the greater Orange County, CA area.",
+        "sourceUrl": "https://drydockfish.com/fresh-fish-seafood-farmers-markets-orange-county-ca",
+        "sourceDomain": "drydockfish.com"
       },
       {
         "name": "Eternity Handmade Jewelry",
-        "area": "Downtown Anaheim Farmers' Market",
+        "area": "Downtown Anaheim Farmers Market",
         "about": "Sells handcrafted jewelry, crystals and gemstones.",
-        "website": "",
-        "source": 4,
+        "website": "https://eternityjewels.co.uk",
+        "source": 8,
         "quote": "Manny O’Campo runs Eternity Handmade Jewelry, selling thoughtfully handcrafted jewelry, crystals and gemstones.",
         "sourceUrl": "http://voiceofoc.org/2021/04/oc-farmers-markets-come-out-strong-after-a-year-of-limbo",
-        "sourceDomain": "voiceofoc.org"
+        "sourceDomain": "voiceofoc.org",
+        "siteFound": true
       },
       {
         "name": "Farmakis Farms",
@@ -2969,24 +2996,35 @@
         "siteFound": true
       },
       {
-        "name": "Giggling Ninja",
-        "area": "Dana Point Farmers Market",
-        "about": "Craft vendor at the Dana Point market.",
-        "website": "",
+        "name": "Farmer K Homestead",
+        "area": "Long Beach, sells at Orange County farmers markets",
+        "about": "Sells freeze dried fruit snacks, homemade jams, sourdough bread and homestead goods.",
+        "website": "https://farmerkhomestead.com/pages/long-beach-orange-county",
         "source": 1,
-        "quote": "Craft vendors include Bella's Treasures, Giggling Ninja, Natural Paradise OC, and many more.",
-        "sourceUrl": "https://enjoyorangecounty.com?p=656",
-        "sourceDomain": "enjoyorangecounty.com"
+        "quote": "Come find the Farmer K table at these markets across Long Beach and Orange County — we'd love to meet you.",
+        "sourceUrl": "https://farmerkhomestead.com/pages/long-beach-orange-county",
+        "sourceDomain": "farmerkhomestead.com"
       },
       {
         "name": "Gourmet Tamales",
         "area": "Dana Point Farmers Market",
-        "about": "Sells tamales at the Dana Point market.",
-        "website": "",
+        "about": "Sells tamales.",
+        "website": "https://gourmettamaleshealthyfood.com",
         "source": 1,
         "quote": "Vendors include Gourmet Tamales, Backyard Mary Bloody Mary Mix, Nature's Nectar Juices, Julian Apple Pies and more.",
         "sourceUrl": "https://enjoyorangecounty.com?p=656",
-        "sourceDomain": "enjoyorangecounty.com"
+        "sourceDomain": "enjoyorangecounty.com",
+        "siteFound": true
+      },
+      {
+        "name": "Harrison Mushrooms",
+        "area": "Orange, CA; sells at farmers markets",
+        "about": "Grows gourmet mushrooms and serves farmers markets and wholesale customers.",
+        "website": "https://www.harrisonmushrooms.com",
+        "source": 1,
+        "quote": "Local microfarm growing gourmet mushrooms. We serve farmers markets and wholesale customers.",
+        "sourceUrl": "https://www.harrisonmushrooms.com",
+        "sourceDomain": "harrisonmushrooms.com"
       },
       {
         "name": "Jav's BBQ",
@@ -3002,12 +3040,180 @@
       {
         "name": "Julian Apple Pies",
         "area": "Dana Point Farmers Market",
-        "about": "Sells apple pies at the Dana Point market.",
+        "about": "Sells apple pies.",
         "website": "https://julianapplealley.com",
         "source": 1,
         "quote": "Vendors include Gourmet Tamales, Backyard Mary Bloody Mary Mix, Nature's Nectar Juices, Julian Apple Pies and more.",
         "sourceUrl": "https://enjoyorangecounty.com?p=656",
         "sourceDomain": "enjoyorangecounty.com",
+        "siteFound": true
+      },
+      {
+        "name": "La Petite Fromagerie",
+        "area": "Orange County",
+        "about": "Sells meats, cheeses, butter, and breads.",
+        "website": "https://lapetitefromagerie.shop",
+        "source": 4,
+        "quote": "The cheese vendor you need to find in Orange County 🧀🤤 La Petite ...",
+        "sourceUrl": "https://www.facebook.com/61590540572431/posts/the-cheese-vendor-you-need-to-find-in-orange-county-la-petite-fromagerie-brings-/122144696109351352",
+        "sourceDomain": "facebook.com",
+        "siteFound": true
+      },
+      {
+        "name": "Lucky 13 Sweets & Treats",
+        "area": "Costa Mesa",
+        "about": "Fresh packaged cookies in flavors like peanut butter, chocolate chunk, and toffeedoodle.",
+        "website": "https://lucky13sweets.com",
+        "source": 6,
+        "quote": "Another hidden treasure at this market is Lucky 13 Sweets & Treats, a family-run bakery out of Costa Mesa selling fresh packaged cookies",
+        "sourceUrl": "http://voiceofoc.org/2021/04/oc-farmers-markets-come-out-strong-after-a-year-of-limbo",
+        "sourceDomain": "voiceofoc.org",
+        "siteFound": true
+      },
+      {
+        "name": "Me Gusta Mexican Food Specialties",
+        "area": "Downtown Anaheim Farmers’ Market",
+        "about": "Mexican foods such as tamales and pupusas.",
+        "website": "https://megustamexicancuisine.toast.site",
+        "source": 2,
+        "quote": "pupusas (Me Gusta Mexican Food Specialties)",
+        "sourceUrl": "http://voiceofoc.org/2021/04/oc-farmers-markets-come-out-strong-after-a-year-of-limbo",
+        "sourceDomain": "voiceofoc.org",
+        "siteFound": true
+      },
+      {
+        "name": "Natural Paradise OC",
+        "area": "Dana Point Farmers Market",
+        "about": "Sells crafts.",
+        "website": "https://naturalparadise.de",
+        "source": 1,
+        "quote": "Craft vendors include Bella's Treasures, Giggling Ninja, Natural Paradise OC, and many more.",
+        "sourceUrl": "https://enjoyorangecounty.com?p=656",
+        "sourceDomain": "enjoyorangecounty.com",
+        "siteFound": true
+      },
+      {
+        "name": "Nature's Nectar Juices",
+        "area": "Dana Point Farmers Market",
+        "about": "Sells juices.",
+        "website": "https://naturesnectarr.com",
+        "source": 1,
+        "quote": "Vendors include Gourmet Tamales, Backyard Mary Bloody Mary Mix, Nature's Nectar Juices, Julian Apple Pies and more.",
+        "sourceUrl": "https://enjoyorangecounty.com?p=656",
+        "sourceDomain": "enjoyorangecounty.com",
+        "siteFound": true
+      },
+      {
+        "name": "Vegan Stops",
+        "area": "Garden Grove, sells at Orange County farmers markets",
+        "about": "Chef-made Mediterranean meals and weekly meal prep sold at farmers markets.",
+        "website": "https://veganstops.com",
+        "source": 4,
+        "quote": "Farmers market finds just got an upgrade! Vegan Stops ... - Instagram",
+        "sourceUrl": "https://www.instagram.com/reel/DKK7_dLuQqL?hl=en",
+        "sourceDomain": "instagram.com"
+      },
+      {
+        "name": "Zen Tea",
+        "area": "Anaheim Downtown Farmers Market",
+        "about": "Sells tea at the Anaheim dining booths.",
+        "website": "https://zentea.com",
+        "source": 1,
+        "quote": "dining booths and vendors including Zen Tea, The Poisoned Apples, Me Gusta Tamales, Jav's BBQ and more.",
+        "sourceUrl": "https://enjoyorangecounty.com?p=656",
+        "sourceDomain": "enjoyorangecounty.com",
+        "siteFound": true
+      },
+      {
+        "name": "1987 Juices",
+        "area": "SoCo Farmers Market, Costa Mesa",
+        "about": "Sells fresh juices and beverages.",
+        "website": "https://1987juices.com",
+        "source": 6,
+        "quote": "I snagged a variety of beverages from 1987 Juices for a healthy start to my week",
+        "sourceUrl": "https://www.yelp.com/biz/soco-farmers-market-costa-mesa",
+        "sourceDomain": "yelp.com",
+        "siteFound": true
+      },
+      {
+        "name": "Bella's Treasures",
+        "area": "Dana Point Farmers Market",
+        "about": "Sells crafts.",
+        "website": "",
+        "source": 1,
+        "quote": "Craft vendors include Bella's Treasures, Giggling Ninja, Natural Paradise OC, and many more.",
+        "sourceUrl": "https://enjoyorangecounty.com?p=656",
+        "sourceDomain": "enjoyorangecounty.com"
+      },
+      {
+        "name": "BLT Leatherworks",
+        "area": "Buena Park Farmers' Marketplace, Buena Park",
+        "about": "Makes and sells handmade leather goods.",
+        "website": "",
+        "source": 2,
+        "quote": "Bob Turnbull at his stand, BLT Leatherworks, at the Buena Park Farmers’ Marketplace in Buena Park",
+        "sourceUrl": "https://voiceofoc.org/2025/06/roaming-oc-farmers-markets",
+        "sourceDomain": "voiceofoc.org"
+      },
+      {
+        "name": "Chonky Donkey Bakery",
+        "area": "Buena Park Farmers' Marketplace, Buena Park",
+        "about": "Sells cookies and baked goods.",
+        "website": "",
+        "source": 2,
+        "quote": "Cookies from Chonky Donkey Bakery at the Buena Park Farmers' Marketplace in Buena Park, Calif.",
+        "sourceUrl": "https://voiceofoc.org/2025/06/roaming-oc-farmers-markets",
+        "sourceDomain": "voiceofoc.org"
+      },
+      {
+        "name": "Deux Pâtes",
+        "area": "Orange County farmers markets",
+        "about": "Gluten-free baked goods.",
+        "website": "",
+        "source": 5,
+        "quote": "Look for Deux Pâtes baked goods at Orange County farmer's markets and pop-up events.",
+        "sourceUrl": "https://www.goglutenfreely.com/gluten-free-orange-county",
+        "sourceDomain": "goglutenfreely.com"
+      },
+      {
+        "name": "Giggling Ninja",
+        "area": "Dana Point Farmers Market",
+        "about": "Sells crafts.",
+        "website": "",
+        "source": 1,
+        "quote": "Craft vendors include Bella's Treasures, Giggling Ninja, Natural Paradise OC, and many more.",
+        "sourceUrl": "https://enjoyorangecounty.com?p=656",
+        "sourceDomain": "enjoyorangecounty.com"
+      },
+      {
+        "name": "Kettle Corn King",
+        "area": "Downtown Anaheim Farmers Market, Anaheim",
+        "about": "Sells kettle corn, popcorn, and peanuts.",
+        "website": "",
+        "source": 6,
+        "quote": "Kettle Corn King keeps it poppin' at the Downtown Anaheim Farmers ...",
+        "sourceUrl": "https://www.instagram.com/p/Cj6es-oPAV5",
+        "sourceDomain": "instagram.com"
+      },
+      {
+        "name": "La Bahn Ranch",
+        "area": "Costa Mesa, Laguna Hills, Irvine farmers markets",
+        "about": "Sells brown and white eggs and free-range chickens.",
+        "website": "",
+        "source": 5,
+        "quote": "Temecula’s La Bahn Ranch is my go-to at any of the three O.C. farmers markets they frequent",
+        "sourceUrl": "https://orangecoast.com/ocdining/caeggsinoc",
+        "sourceDomain": "orangecoast.com"
+      },
+      {
+        "name": "love, dreams, &pie",
+        "area": "Laguna Niguel farmers market",
+        "about": "Traditional, vegan, gluten-free and keto handmade pies.",
+        "website": "https://lovedreamspie.com",
+        "source": 3,
+        "quote": "We are there too, love, dreams, &pie with healthy yummy pies, traditional, vegan, gluten-free, and keto!!!",
+        "sourceUrl": "https://www.linkedin.com/pulse/best-farmers-markets-orange-county-verso-homes",
+        "sourceDomain": "linkedin.com",
         "siteFound": true
       },
       {
@@ -3021,75 +3227,150 @@
         "sourceDomain": "voiceofoc.org"
       },
       {
-        "name": "Me Gusta Mexican Food Specialties",
-        "area": "Downtown Anaheim Farmers’ Market",
-        "about": "Mexican foods such as tamales and pupusas.",
-        "website": "",
-        "source": 2,
-        "quote": "pupusas (Me Gusta Mexican Food Specialties)",
-        "sourceUrl": "http://voiceofoc.org/2021/04/oc-farmers-markets-come-out-strong-after-a-year-of-limbo",
-        "sourceDomain": "voiceofoc.org"
-      },
-      {
-        "name": "mom's hummus",
-        "area": "Orange",
-        "about": "Sells hummus at the Orange farmers market.",
+        "name": "Me Gusta Tamales",
+        "area": "Downtown Anaheim Farmers Market",
+        "about": "Sells tamales and Mexican dining booth food.",
         "website": "",
         "source": 1,
-        "quote": "We always get something from small axe bread and mom's hummus for the week.",
-        "sourceUrl": "https://www.yelp.com/biz/orange-home-grown-farmers-and-artisans-market-orange-2",
-        "sourceDomain": "yelp.com"
-      },
-      {
-        "name": "Mom’s Specialty Foods",
-        "area": "Downtown Anaheim Farmers’ Market",
-        "about": "Hummus and other specialty foods.",
-        "website": "",
-        "source": 2,
-        "quote": "hummus (Mom’s Specialty Foods)",
-        "sourceUrl": "http://voiceofoc.org/2021/04/oc-farmers-markets-come-out-strong-after-a-year-of-limbo",
-        "sourceDomain": "voiceofoc.org"
-      },
-      {
-        "name": "Natural Paradise OC",
-        "area": "Dana Point Farmers Market",
-        "about": "Craft vendor at the Dana Point market.",
-        "website": "",
-        "source": 1,
-        "quote": "Craft vendors include Bella's Treasures, Giggling Ninja, Natural Paradise OC, and many more.",
+        "quote": "dining booths and vendors including Zen Tea, The Poisoned Apples, Me Gusta Tamales, Jav's BBQ and more.",
         "sourceUrl": "https://enjoyorangecounty.com?p=656",
         "sourceDomain": "enjoyorangecounty.com"
       },
       {
-        "name": "Nature's Nectar Juices",
-        "area": "Dana Point Farmers Market",
-        "about": "Sells juices at the Dana Point market.",
-        "website": "https://naturesnectarr.com",
+        "name": "Meños Organic",
+        "area": "Tustin farmers market",
+        "about": "Sells produce, carrots, and eggs.",
+        "website": "",
+        "source": 5,
+        "quote": "Meños Organic, a Riverside farm that’s one of my favorites for any type of produce, also has terrific eggs.",
+        "sourceUrl": "https://orangecoast.com/ocdining/caeggsinoc",
+        "sourceDomain": "orangecoast.com"
+      },
+      {
+        "name": "Miller Farms Market",
+        "area": "Orange County",
+        "about": "Sells pumpkin bread, pies, cookies, and fruit cobblers.",
+        "website": "https://millerfarmsmarket.com",
         "source": 1,
-        "quote": "Vendors include Gourmet Tamales, Backyard Mary Bloody Mary Mix, Nature's Nectar Juices, Julian Apple Pies and more.",
-        "sourceUrl": "https://enjoyorangecounty.com?p=656",
-        "sourceDomain": "enjoyorangecounty.com",
+        "quote": "Famous for pumpkin bread and fruit cobblers in the fall, this market also stocks pies, cookies, and seasonal breads made in-house.",
+        "sourceUrl": "https://www.montpelier.org/sweet-stops-orange-county",
+        "sourceDomain": "montpelier.org",
         "siteFound": true
       },
       {
-        "name": "OC Wild Seafood",
-        "area": "Farmakis Farms, San Juan Capistrano",
-        "about": "Sells fresh fish.",
+        "name": "mom's hummus",
+        "area": "Orange, Orange Home Grown Farmers & Artisans Market",
+        "about": "Sells hummus at the market, according to a shopper review.",
         "website": "",
-        "source": 5,
-        "quote": "It has my favorite fresh fish vendor, OC Wild Seafood, and my favorite 100% grass-fed meat vendor, Buy Ranch Direct.",
+        "source": 3,
+        "quote": "We always get something from small axe bread and mom's hummus for the week.",
+        "sourceUrl": "https://www.yelp.com/biz/orange-home-grown-farmers-and-artisans-market-orange-2",
+        "sourceDomain": "yelp.com"
+      },
+      {
+        "name": "Mom's Specialty Foods",
+        "area": "Downtown Anaheim Farmers Market",
+        "about": "Sells hummus and other specialty foods.",
+        "website": "",
+        "source": 8,
+        "quote": "such as tamales, pupusas (Me Gusta Mexican Food Specialties) and hummus (Mom’s Specialty Foods).",
+        "sourceUrl": "http://voiceofoc.org/2021/04/oc-farmers-markets-come-out-strong-after-a-year-of-limbo",
+        "sourceDomain": "voiceofoc.org"
+      },
+      {
+        "name": "Mountaintop Gardens",
+        "area": "Laguna Niguel farmers market",
+        "about": "Vendor booth at the Laguna Niguel farmers market; products not specified in the excerpt.",
+        "website": "",
+        "source": 3,
+        "quote": "I sell here. Best Market I’ve sold at! Visit our booth right at the La Paz Rd entrance. Mountaintop Gardens.",
         "sourceUrl": "https://www.linkedin.com/pulse/best-farmers-markets-orange-county-verso-homes",
         "sourceDomain": "linkedin.com"
       },
       {
-        "name": "small axe bread",
-        "area": "Orange",
-        "about": "Sells bread at the Orange farmers market.",
+        "name": "Nelson Gourmet House",
+        "area": "Orange Community market",
+        "about": "Sells heirloom nuts and dried fruit.",
         "website": "",
-        "source": 1,
+        "source": 2,
+        "quote": "Nelson Gourmet House - Heirloom nuts and dried fruit",
+        "sourceUrl": "https://www.facebook.com/groups/3208372379294176/posts/4020746644723408",
+        "sourceDomain": "facebook.com"
+      },
+      {
+        "name": "OC Wild Seafood",
+        "area": "Dana Point, Orange, Irvine and Ladera Ranch",
+        "about": "Sells fresh fish, pre-ordered for pickup at several Orange County farmers markets.",
+        "website": "https://ocwildseafood.com",
+        "source": 2,
+        "quote": "OC Wild Seafood offers a selection of fresh fish that is available to purchase.",
+        "sourceUrl": "https://enjoyorangecounty.com/seafood-markets",
+        "sourceDomain": "enjoyorangecounty.com",
+        "siteFound": true
+      },
+      {
+        "name": "Olivolja",
+        "area": "Orange Community market",
+        "about": "Sells organic Sicilian olive oil and flavored infused oils.",
+        "website": "",
+        "source": 2,
+        "quote": "Olivolja - Organic Sicilian olive oil and flavored infused oils.",
+        "sourceUrl": "https://www.facebook.com/groups/3208372379294176/posts/4020746644723408",
+        "sourceDomain": "facebook.com"
+      },
+      {
+        "name": "ProFish",
+        "area": "Orange County",
+        "about": "Sells premium fresh seafood at Orange County farmers markets.",
+        "website": "https://profish.com",
+        "source": 3,
+        "quote": "visit ProFish at your local farmers market for premium, fresh",
+        "sourceUrl": "https://www.instagram.com/reel/DYOUwD4NBoa",
+        "sourceDomain": "instagram.com",
+        "siteFound": true
+      },
+      {
+        "name": "Proper's Pickle",
+        "area": "Long Beach; sells at Orange County markets including Huntington Beach, Anaheim, Irvine and Orange",
+        "about": "Makes pickled vegetables such as cucumber slices, green beans, cauliflower and serrano peppers.",
+        "website": "https://properspickle.com",
+        "source": 3,
+        "quote": "Established in 2014, Proper's Pickle out of Long Beach has quickly gained a reputation for making some of the freshest and most flavorful pickled vegetables",
+        "sourceUrl": "https://www.ocweekly.com/propers-pickle-of-long-beach-sells-some-of-the-best-pickled-veggies-in-southern-california-7505925",
+        "sourceDomain": "ocweekly.com",
+        "siteFound": true
+      },
+      {
+        "name": "small axe bread",
+        "area": "Orange, Orange Home Grown Farmers & Artisans Market",
+        "about": "Sells bread at the market, according to a shopper review.",
+        "website": "",
+        "source": 3,
         "quote": "We always get something from small axe bread and mom's hummus for the week.",
         "sourceUrl": "https://www.yelp.com/biz/orange-home-grown-farmers-and-artisans-market-orange-2",
         "sourceDomain": "yelp.com"
+      },
+      {
+        "name": "Sunny Cal Farms",
+        "area": "Various Orange County farmers markets",
+        "about": "Sells fresh fruits, nuts, dried fruit and flowers.",
+        "website": "https://sunnycalfarms.webflow.io",
+        "source": 4,
+        "quote": "Sunny Cal Farms offers the fresh fruits and nuts across various farmers' markets in Orange County.",
+        "sourceUrl": "http://voiceofoc.org/2021/04/oc-farmers-markets-come-out-strong-after-a-year-of-limbo",
+        "sourceDomain": "voiceofoc.org",
+        "siteFound": true
+      },
+      {
+        "name": "Tanaka Farms",
+        "area": "Irvine",
+        "about": "Grows and sells fresh produce, plus dried fruits, nuts, breads, honeys and jams from local artisans.",
+        "website": "https://tanakafarms.com",
+        "source": 6,
+        "quote": "Tanaka Farms grows and harvests fresh produce right here on the farm using responsible farming methods.",
+        "sourceUrl": "https://www.sandytoesandpopsicles.com/orange-county-farmers-markets",
+        "sourceDomain": "sandytoesandpopsicles.com",
+        "siteFound": true
       },
       {
         "name": "The Poisoned Apples",
@@ -3102,112 +3383,128 @@
         "sourceDomain": "enjoyorangecounty.com"
       },
       {
-        "name": "Zen Tea",
-        "area": "Anaheim Downtown Farmers Market",
-        "about": "Sells tea at the Anaheim dining booths.",
+        "name": "Tiny Leaf Micro Farm",
+        "area": "Aliso Viejo and OC Great Park farmers markets",
+        "about": "Sells microgreens, grow kits and offers classes.",
+        "website": "https://tinyleafmicrofarm.org",
+        "source": 2,
+        "quote": "Where to Buy Tiny Leaf Micro Farm’s Greens:",
+        "sourceUrl": "http://www.microgreen.directory/blog/top-5-places-in-california-to-buy-microgreens",
+        "sourceDomain": "microgreen.directory",
+        "siteFound": true
+      },
+      {
+        "name": "Two Sweets",
+        "area": "Orange Community Market",
+        "about": "Sells dot cakes, brownies, and cookies.",
         "website": "",
-        "source": 1,
-        "quote": "dining booths and vendors including Zen Tea, The Poisoned Apples, Me Gusta Tamales, Jav's BBQ and more.",
-        "sourceUrl": "https://enjoyorangecounty.com?p=656",
-        "sourceDomain": "enjoyorangecounty.com"
+        "source": 7,
+        "quote": "Two Sweets is busy baking delicious treats including viral dot cakes and decadent brownies and cookies!",
+        "sourceUrl": "https://www.facebook.com/groups/3208372379294176/posts/4053202871477785",
+        "sourceDomain": "facebook.com"
       }
     ],
     "markets": [],
     "requirements": [],
     "note": "",
-    "tookMs": 11555,
+    "tookMs": 11340,
     "work": {
-      "searched": 21,
-      "read": 21,
+      "searched": 54,
+      "read": 54,
       "skills": [
         "Search"
       ],
       "model": "claude-haiku-5-5",
-      "listed": 28,
-      "verified": 23
+      "listed": 21,
+      "verified": 50
     },
-    "savedAt": "2026-12-12T19:56:46.852Z"
+    "savedAt": "2026-12-12T20:01:19.710Z"
   },
   "vendors anaheim": {
     "place": "Anaheim",
     "operators": [
       {
+        "name": "Aguilar Family Farms",
+        "area": "Downtown Anaheim",
+        "about": "Sells seasonal vegetables.",
+        "website": "https://aguilarfarms.com",
+        "source": 1,
+        "quote": "Aguilar Family Farms- Seasonal Vegetables",
+        "sourceUrl": "http://downtownanaheim.com/farmers-market",
+        "sourceDomain": "downtownanaheim.com",
+        "siteFound": true
+      },
+      {
+        "name": "Creaciones Maria",
+        "area": "Downtown Anaheim",
+        "about": "Sells food-inspired home decor.",
+        "website": "https://creacionesmariadelape.com",
+        "source": 1,
+        "quote": "Creaciones Maria - Food-inspired Home Decor",
+        "sourceUrl": "http://downtownanaheim.com/farmers-market",
+        "sourceDomain": "downtownanaheim.com",
+        "siteFound": true
+      },
+      {
         "name": "Crown Hustle",
-        "area": "Anaheim Farmers Market, Center Street Promenade",
+        "area": "Anaheim Farmers Market",
         "about": "",
         "website": "",
         "source": 2,
-        "quote": "owner of Crown Hustle, who shared how vending at the market is a great opportunity",
+        "quote": "Dana Martin, owner of Crown Hustle, who shared how vending at the market is a great opportunity.",
         "sourceUrl": "https://dailytitan.com/lifestyle/anaheim-farmers-market-shows-small-businesses-love-at-valentine-s-event/article_56eaa003-a4d4-4069-9af7-fbc94a4e27b6.html",
         "sourceDomain": "dailytitan.com"
       },
       {
-        "name": "Me Gusta Tamales",
+        "name": "Diseños de Elia Morales",
         "area": "Downtown Anaheim",
-        "about": "Sells tamales at the Anaheim market's dining booths.",
+        "about": "Sells seasonal home decor and gifts.",
         "website": "",
         "source": 1,
-        "quote": "dining booths and vendors including Zen Tea, The Poisoned Apples, Me Gusta Tamales, Jav's BBQ and more.",
-        "sourceUrl": "https://enjoyorangecounty.com?p=656",
-        "sourceDomain": "enjoyorangecounty.com"
+        "quote": "Diseños de Elia Morales- Seasonal Home Décor and gifts",
+        "sourceUrl": "http://downtownanaheim.com/farmers-market",
+        "sourceDomain": "downtownanaheim.com"
       },
       {
-        "name": "Jav's BBQ",
+        "name": "Eternity Handmade Designs by Amo",
         "area": "Downtown Anaheim",
-        "about": "Dining booth vendor at the Anaheim market.",
-        "website": "",
+        "about": "Sells crystals and handmade jewelry.",
+        "website": "https://eleganteternity.com",
         "source": 1,
-        "quote": "dining booths and vendors including Zen Tea, The Poisoned Apples, Me Gusta Tamales, Jav's BBQ and more.",
-        "sourceUrl": "https://enjoyorangecounty.com?p=656",
-        "sourceDomain": "enjoyorangecounty.com"
-      },
-      {
-        "name": "Zen Tea",
-        "area": "Downtown Anaheim",
-        "about": "Dining booth vendor at the Anaheim market.",
-        "website": "",
-        "source": 1,
-        "quote": "dining booths and vendors including Zen Tea, The Poisoned Apples, Me Gusta Tamales, Jav's BBQ and more.",
-        "sourceUrl": "https://enjoyorangecounty.com?p=656",
-        "sourceDomain": "enjoyorangecounty.com"
-      },
-      {
-        "name": "The Poisoned Apples",
-        "area": "Downtown Anaheim",
-        "about": "Dining booth vendor at the Anaheim market.",
-        "website": "",
-        "source": 1,
-        "quote": "dining booths and vendors including Zen Tea, The Poisoned Apples, Me Gusta Tamales, Jav's BBQ and more.",
-        "sourceUrl": "https://enjoyorangecounty.com?p=656",
-        "sourceDomain": "enjoyorangecounty.com"
-      },
-      {
-        "name": "Mom’s Specialty Foods",
-        "area": "Downtown Anaheim",
-        "about": "Sells hummus at the Downtown Anaheim Farmers' Market.",
-        "website": "",
-        "source": 3,
-        "quote": "specialty foods such as tamales, pupusas (Me Gusta Mexican Food Specialties) and hummus (Mom’s Specialty Foods).",
-        "sourceUrl": "http://voiceofoc.org/2021/04/oc-farmers-markets-come-out-strong-after-a-year-of-limbo",
-        "sourceDomain": "voiceofoc.org"
+        "quote": "Eternity Handmade Designs by Amo - Crystals and Handmade Jewelry",
+        "sourceUrl": "http://downtownanaheim.com/farmers-market",
+        "sourceDomain": "downtownanaheim.com",
+        "siteFound": true
       },
       {
         "name": "Eternity Handmade Jewelry",
-        "area": "Downtown Anaheim",
-        "about": "Sells handcrafted jewelry, crystals and gemstones.",
-        "website": "",
-        "source": 3,
+        "area": "Downtown Anaheim Farmers Market",
+        "about": "Sells handcrafted jewelry, crystals and gemstones, customized on request.",
+        "website": "https://eternityjewels.co.uk",
+        "source": 8,
         "quote": "Manny O’Campo runs Eternity Handmade Jewelry, selling thoughtfully handcrafted jewelry, crystals and gemstones.",
         "sourceUrl": "http://voiceofoc.org/2021/04/oc-farmers-markets-come-out-strong-after-a-year-of-limbo",
-        "sourceDomain": "voiceofoc.org"
+        "sourceDomain": "voiceofoc.org",
+        "siteFound": true
       },
       {
-        "name": "Aguilar Family Farms",
+        "name": "Farmakis Farms",
+        "area": "San Juan Capistrano (near Anaheim)",
+        "about": "Family-owned farm selling vegetables, fruit, artisan bread, fresh fish, and handmade crafts at its farmers market.",
+        "website": "https://farmakisfarms.com",
+        "source": 1,
+        "quote": "Farmakis Farms offers a good mix of vegetables, fruit, artisan bread, fresh fish, handmade crafts, and more.",
+        "sourceUrl": "https://www.visitanaheim.org/things-to-do/shopping/farmers-markets",
+        "sourceDomain": "visitanaheim.org",
+        "siteFound": true
+      },
+      {
+        "name": "Gabulous LA",
         "area": "Downtown Anaheim",
-        "about": "Sells seasonal vegetables.",
+        "about": "Sells tarnish-free gold and silver jewelry.",
         "website": "",
         "source": 1,
-        "quote": "Aguilar Family Farms- Seasonal Vegetables",
+        "quote": "Gabulous LA - Tarnish free Gold and Sliver Jewelry",
         "sourceUrl": "http://downtownanaheim.com/farmers-market",
         "sourceDomain": "downtownanaheim.com"
       },
@@ -3222,74 +3519,37 @@
         "sourceDomain": "downtownanaheim.com"
       },
       {
-        "name": "Rick's Seasonal Produce",
-        "area": "Downtown Anaheim",
-        "about": "Sells seasonal fruit.",
-        "website": "",
+        "name": "Jav's BBQ",
+        "area": "Downtown Anaheim Farmers Market",
+        "about": "Serves barbecue as a dining booth vendor at the market.",
+        "website": "https://javsbbq.co",
         "source": 1,
-        "quote": "Rick's Seasonal Produce- Seasonal Fruit",
-        "sourceUrl": "http://downtownanaheim.com/farmers-market",
-        "sourceDomain": "downtownanaheim.com"
+        "quote": "dining booths and vendors including Zen Tea, The Poisoned Apples, Me Gusta Tamales, Jav's BBQ and more.",
+        "sourceUrl": "https://enjoyorangecounty.com?p=656",
+        "sourceDomain": "enjoyorangecounty.com",
+        "siteFound": true
       },
       {
         "name": "Kettle Corn King",
         "area": "Downtown Anaheim",
         "about": "Sells kettle corn and nuts.",
-        "website": "",
+        "website": "https://kingskettlecorn.com",
         "source": 1,
         "quote": "Kettle Corn King - Kettle Corn & Nuts",
         "sourceUrl": "http://downtownanaheim.com/farmers-market",
-        "sourceDomain": "downtownanaheim.com"
+        "sourceDomain": "downtownanaheim.com",
+        "siteFound": true
       },
       {
         "name": "King's Empanada's",
         "area": "Downtown Anaheim",
         "about": "Sells Peruvian empanadas.",
-        "website": "",
+        "website": "https://kingsempanadas.com",
         "source": 1,
         "quote": "King's Empanada's- Peruvian Empanadas",
         "sourceUrl": "http://downtownanaheim.com/farmers-market",
-        "sourceDomain": "downtownanaheim.com"
-      },
-      {
-        "name": "Creaciones Maria",
-        "area": "Downtown Anaheim",
-        "about": "Sells food-inspired home decor.",
-        "website": "",
-        "source": 1,
-        "quote": "Creaciones Maria - Food-inspired Home Decor",
-        "sourceUrl": "http://downtownanaheim.com/farmers-market",
-        "sourceDomain": "downtownanaheim.com"
-      },
-      {
-        "name": "Eternity Handmade Designs by Amo",
-        "area": "Downtown Anaheim",
-        "about": "Sells crystals and handmade jewelry.",
-        "website": "",
-        "source": 1,
-        "quote": "Eternity Handmade Designs by Amo - Crystals and Handmade Jewelry",
-        "sourceUrl": "http://downtownanaheim.com/farmers-market",
-        "sourceDomain": "downtownanaheim.com"
-      },
-      {
-        "name": "Diseños de Elia Morales",
-        "area": "Downtown Anaheim",
-        "about": "Sells seasonal home decor and gifts.",
-        "website": "",
-        "source": 1,
-        "quote": "Diseños de Elia Morales- Seasonal Home Décor and gifts",
-        "sourceUrl": "http://downtownanaheim.com/farmers-market",
-        "sourceDomain": "downtownanaheim.com"
-      },
-      {
-        "name": "Gabulous LA",
-        "area": "Downtown Anaheim",
-        "about": "Sells tarnish-free gold and silver jewelry.",
-        "website": "",
-        "source": 1,
-        "quote": "Gabulous LA - Tarnish free Gold and Sliver Jewelry",
-        "sourceUrl": "http://downtownanaheim.com/farmers-market",
-        "sourceDomain": "downtownanaheim.com"
+        "sourceDomain": "downtownanaheim.com",
+        "siteFound": true
       },
       {
         "name": "Maria V",
@@ -3302,12 +3562,54 @@
         "sourceDomain": "downtownanaheim.com"
       },
       {
+        "name": "Me Gusta Tamales",
+        "area": "Downtown Anaheim Farmers Market",
+        "about": "Sells tamales as a dining booth vendor at the market.",
+        "website": "",
+        "source": 1,
+        "quote": "dining booths and vendors including Zen Tea, The Poisoned Apples, Me Gusta Tamales, Jav's BBQ and more.",
+        "sourceUrl": "https://enjoyorangecounty.com?p=656",
+        "sourceDomain": "enjoyorangecounty.com"
+      },
+      {
+        "name": "Mom's Specialty Food",
+        "area": "Orange, near Anaheim",
+        "about": "Hummus, pita, feta, and olives are among the Mediterranean offerings.",
+        "website": "https://momsspecialcooking.com",
+        "source": 4,
+        "quote": "Mom's Specialty Food",
+        "sourceUrl": "https://www.farm-hub.net/states/california/anaheim",
+        "sourceDomain": "farm-hub.net",
+        "siteFound": true
+      },
+      {
+        "name": "Mom’s Specialty Foods",
+        "area": "Downtown Anaheim Farmers Market",
+        "about": "Sells specialty foods such as hummus.",
+        "website": "https://specialtyfood.com",
+        "source": 8,
+        "quote": "such as tamales, pupusas (Me Gusta Mexican Food Specialties) and hummus (Mom’s Specialty Foods).",
+        "sourceUrl": "http://voiceofoc.org/2021/04/oc-farmers-markets-come-out-strong-after-a-year-of-limbo",
+        "sourceDomain": "voiceofoc.org",
+        "siteFound": true
+      },
+      {
         "name": "Para Ti De Mi",
         "area": "Downtown Anaheim",
         "about": "Sells youthful jewelry.",
         "website": "",
         "source": 1,
         "quote": "Para Ti De Mi- Youthful Jewelry",
+        "sourceUrl": "http://downtownanaheim.com/farmers-market",
+        "sourceDomain": "downtownanaheim.com"
+      },
+      {
+        "name": "Rick's Seasonal Produce",
+        "area": "Downtown Anaheim",
+        "about": "Sells seasonal fruit.",
+        "website": "",
+        "source": 1,
+        "quote": "Rick's Seasonal Produce- Seasonal Fruit",
         "sourceUrl": "http://downtownanaheim.com/farmers-market",
         "sourceDomain": "downtownanaheim.com"
       },
@@ -3322,41 +3624,63 @@
         "sourceDomain": "farm-hub.net"
       },
       {
-        "name": "Mom's Specialty Food",
-        "area": "Orange, near Anaheim",
-        "about": "Mediterranean foods including hummus, pita, feta, and olives.",
+        "name": "The Poisoned Apples",
+        "area": "Downtown Anaheim",
+        "about": "Dining booth vendor at the Anaheim market.",
         "website": "",
-        "source": 4,
-        "quote": "Mom's Specialty Food",
-        "sourceUrl": "https://www.farm-hub.net/states/california/anaheim",
-        "sourceDomain": "farm-hub.net"
+        "source": 1,
+        "quote": "dining booths and vendors including Zen Tea, The Poisoned Apples, Me Gusta Tamales, Jav's BBQ and more.",
+        "sourceUrl": "https://enjoyorangecounty.com?p=656",
+        "sourceDomain": "enjoyorangecounty.com"
+      },
+      {
+        "name": "Zen Tea",
+        "area": "Downtown Anaheim Farmers Market",
+        "about": "Operates a dining booth at the market.",
+        "website": "https://zentea.com",
+        "source": 1,
+        "quote": "dining booths and vendors including Zen Tea, The Poisoned Apples, Me Gusta Tamales, Jav's BBQ and more.",
+        "sourceUrl": "https://enjoyorangecounty.com?p=656",
+        "sourceDomain": "enjoyorangecounty.com",
+        "siteFound": true
       }
     ],
     "markets": [],
     "requirements": [],
     "note": "",
-    "tookMs": 11610,
+    "tookMs": 10397,
     "work": {
-      "searched": 23,
-      "read": 23,
+      "searched": 20,
+      "read": 20,
       "skills": [
         "Search"
       ],
       "model": "claude-haiku-5-5",
-      "listed": 20,
-      "verified": 20
+      "listed": 9,
+      "verified": 21
     },
-    "savedAt": "2026-12-12T19:34:44.127Z"
+    "savedAt": "2026-12-12T20:01:01.684Z"
   },
   "vendors garden grove": {
     "place": "Garden Grove",
     "operators": [
       {
+        "name": "Solis Bagels",
+        "area": "Bixby Park, Long Beach",
+        "about": "Sells slow-fermented, hand-rolled, boiled bagels, including a smoked salmon bagel.",
+        "website": "https://solisbagels.com",
+        "source": 1,
+        "quote": "Solis Bagels makes bagels that are slow fermented, hand rolled, and always boiled, with fresh ingredients",
+        "sourceUrl": "https://localharvestfarmersmarkets.org",
+        "sourceDomain": "localharvestfarmersmarkets.org",
+        "siteFound": true
+      },
+      {
         "name": "Frutos Farms",
-        "area": "Buena Park market, Cypress",
+        "area": "Cypress, CA; sells at Orange County and LA markets",
         "about": "Sells produce at farmers markets in LA and Orange counties.",
         "website": "",
-        "source": 6,
+        "source": 2,
         "quote": "like Frutos Farms, which sells at seven different farmers markets in LA and Orange counties.",
         "sourceUrl": "http://www.nbclosangeles.com/news/local-beat/Hidden-Camera-Investigation-Farmers-Markets-103577594.html",
         "sourceDomain": "nbclosangeles.com"
@@ -3382,23 +3706,12 @@
         "sourceDomain": "instagram.com"
       },
       {
-        "name": "Solis Bagels",
-        "area": "Bixby Park, Long Beach",
-        "about": "Sells slow-fermented, hand-rolled, boiled bagels, including a smoked salmon bagel.",
-        "website": "https://solisbagels.com",
-        "source": 1,
-        "quote": "Solis Bagels makes bagels that are slow fermented, hand rolled, and always boiled, with fresh ingredients",
-        "sourceUrl": "https://localharvestfarmersmarkets.org",
-        "sourceDomain": "localharvestfarmersmarkets.org",
-        "siteFound": true
-      },
-      {
         "name": "Thacker Berry Farms",
         "area": "Garden Grove Farmer's Market, Garden Grove",
-        "about": "Farm vendor listed at the Garden Grove Farmer's Market.",
+        "about": "Listed as a vendor at the Garden Grove Farmer's Market; the excerpt does not say what it sells.",
         "website": "https://thackerberryfarms.com",
-        "source": 1,
-        "quote": "Vendors Thacker Berry Farms",
+        "source": 4,
+        "quote": "Vendors Thacker Berry Farms … vendors listed",
         "sourceUrl": "https://www.yelp.com/search?cflt=farmersmarket&find_loc=Garden+Grove%2C+CA",
         "sourceDomain": "yelp.com",
         "siteFound": true
@@ -3407,7 +3720,7 @@
     "markets": [],
     "requirements": [],
     "note": "",
-    "tookMs": 10602,
+    "tookMs": 4755,
     "work": {
       "searched": 18,
       "read": 18,
@@ -3415,10 +3728,10 @@
         "Search"
       ],
       "model": "claude-haiku-5-5",
-      "listed": 5,
+      "listed": 2,
       "verified": 5
     },
-    "savedAt": "2026-12-12T19:39:56.524Z"
+    "savedAt": "2026-12-12T19:58:19.420Z"
   },
   "what does a market operator need to open a new farmers market in anaheim california list everything in one checklist what the city requires what its county requires health permit and what the state requires certification and who issues each one": {
     "status": "answered",
@@ -4040,5 +4353,50 @@
       }
     ],
     "savedAt": "2026-12-12T19:57:10.053Z"
+  },
+  "what does the farmers market in anaheim california require from vendors who want to sell there and who is the manager to apply to": {
+    "status": "answered",
+    "answer": "The state's October 1, 2026 list shows two certified farmers' markets in Anaheim, each with its own manager [1].\n- Downtown Anaheim Certified Farmers' Market (Thursdays, 201 W. Center St. Promenade): manager Sierra Serda, (714) 956-3586 [1].\n- Kaiser Permanente Anaheim Certified Farmers' Market (Fridays, 3440 E. La Palma Ave.): manager Gina Bauzon, (562) 754-2328 [1].\n- A 2016 city calendar page names the Downtown Anaheim Association as operator of the Thursday downtown market; this may be out of date [2].",
+    "sources": [
+      {
+        "n": 1,
+        "title": "Certified Farmers' Markets by County as of October 1, 2026",
+        "url": "https://www.cdfa.ca.gov/is/docs/CurrentMrktsCounty.pdf",
+        "domain": "cdfa.ca.gov",
+        "snippet": "Sierra Serda Thu 11am - 3pm / 3pm - 7pm Year-Round (Sep - May / Jun - Aug) (714) 956-3586"
+      },
+      {
+        "n": 2,
+        "title": "Farmers Park Market",
+        "url": "https://www.anaheim.net/Calendar.aspx?EID=5526",
+        "domain": "anaheim.net",
+        "snippet": "The operator of the market is Downtown Anaheim Association, a non-profit, mutual benefit organization"
+      }
+    ],
+    "contact": {
+      "label": "Downtown Anaheim Certified Farmers' Market (manager Sierra Serda)",
+      "value": "(714) 956-3586",
+      "href": "tel:7149563586"
+    },
+    "work": {
+      "searched": 12,
+      "read": 3,
+      "skills": [
+        "Search",
+        "Extract"
+      ],
+      "official": 6,
+      "model": "claude-fable-5-2",
+      "quotesChecked": 2,
+      "quotesVerified": 2
+    },
+    "ask": [
+      "What permits and documents must vendors hold to sell at your market?",
+      "How do I apply for a vendor space?",
+      "What are the vendor fees?",
+      "Do vendors need their own insurance?"
+    ],
+    "forms": [],
+    "savedAt": "2026-12-12T20:00:18.006Z"
   }
 }

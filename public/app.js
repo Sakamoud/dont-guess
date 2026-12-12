@@ -41,7 +41,7 @@
   };
   $("#doorForm").addEventListener("submit", (e) => {
     e.preventDefault();
-    const city = $("#city").value.trim(); if (!city) { $("#city").focus(); return; }
+    const city = $("#city").value.trim() || (window.viewStart ? window.viewStart() : ""); if (!city) { $("#city").focus(); return; }
     const view = document.body.dataset.view;
     if (view === "find" || view === "company" || view === "directory" || view === "vendors") { if (window.findMarkets) window.findMarkets(view, city); return; }
     if (view === "county") { ask(`What does ${/county/i.test(city) ? city : city + " County"}, California require from a market operator to run a certified farmers market there (health permit, certification and fees), and who issues each one?`, "manager"); return; }

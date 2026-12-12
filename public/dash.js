@@ -20,11 +20,11 @@
   window.loaderHtml = (text) => `<div class="loader" role="status"><span class="spin" aria-hidden="true"></span><span class="loader-text">${esc(text)}</span><span class="loader-bar" aria-hidden="true"><i></i></span></div>`;
   window.loaderSay = (root, text) => { const t = root.querySelector(".loader-text"); if (!t) return; t.classList.add("out"); setTimeout(() => { t.textContent = text; t.classList.remove("out"); }, 220); };
   const VIEWS = {
-    vendors: { title: "Vendor Directory", sub: "Browse farms, bakers and food makers that sell at farmers markets in an area, so you can invite them to yours.", btn: "Show vendors", label: "Area", start: "Orange County" },
+    vendors: { title: "Vendor Directory", sub: "Browse farms, bakers and food makers that sell at farmers markets in an area, so you can invite them to yours.", btn: "Search vendors", label: "Area", start: "Orange County" },
     saved: { title: "My Checklists", sub: "Saved on this computer. Tick each step off as you get it done." },
-    directory: { title: "Operator Directory", sub: "Browse operators, or search their markets by city or by operator. Open any operator to see all its markets.", btn: "Show operators", label: "Area", start: "Southern California" },
-    company: { title: "Operator Directory", sub: "Browse operators, or search their markets by city or by operator. See each market, its day and hours, and how to apply.", btn: "Show markets", label: "Market operator", list: "companyList", start: "Farm Habit" },
-    find: { title: "Operator Directory", sub: "Browse operators, or search their markets by city or by operator. See each market, its day and hours, and how to apply.", btn: "Show markets", label: "City or county", list: "cityList", start: "Irvine" },
+    directory: { title: "Operator Directory", sub: "Browse operators, or search their markets by city or by operator. Open any operator to see all its markets.", btn: "Search operators", label: "Area", start: "Southern California" },
+    company: { title: "Operator Directory", sub: "Browse operators, or search their markets by city or by operator. See each market, its day and hours, and how to apply.", btn: "Search markets", label: "Market operator", list: "companyList", start: "Farm Habit" },
+    find: { title: "Operator Directory", sub: "Browse operators, or search their markets by city or by operator. See each market, its day and hours, and how to apply.", btn: "Search markets", label: "City or county", list: "cityList", start: "Irvine" },
     sell: { title: "Apply For A Market", sub: "Pick a city or a market. See the permits and paperwork a vendor needs, and who to apply to.", btn: "Show requirements", label: "City or market", list: "cityList", start: "Irvine" },
     open: { title: "Open A New Market", sub: "Type the city where you want to open. We find what the city, the county and the state each require, in one checklist.", btn: "Build my checklist", label: "Where do you want to open?", start: "Irvine" },
     county: { title: "County requirements", sub: "Pick a county. See the health permit, certification and fees it requires from a market operator.", btn: "Show requirements", label: "County", start: "Orange County" },
@@ -32,7 +32,7 @@
     ask: { title: "Ask a question", sub: "Ask anything about selling at a market. You get a checklist with its sources, or the right office to call." }
   };
   const DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
-  const state = { view: "company", data: {}, answer: {}, day: "All", value: {} };
+  const state = { view: "company", data: {}, answer: {}, day: "All", value: {}, shown: {} };
   const dirView = (v) => v === "directory" || v === "vendors";
   const listView = () => state.view === "find" || state.view === "company" || dirView(state.view) || state.view === "saved";
 
@@ -99,6 +99,36 @@
       done(bd < 120 ? best : null);
     }, () => done(null), { timeout: 8000, maximumAge: 600000 });
   }
+  // ---- The search box types out examples of what you can search for, then deletes them, on a loop ----
+  const TRY = {
+    directory: ["Orange County", "Los Angeles", "Irvine", "San Diego County", "Southern California"],
+    vendors: ["Orange County", "Garden Grove", "Los Angeles", "Long Beach", "San Diego County"],
+    find: ["Irvine", "Anaheim", "Santa Monica", "Garden Grove", "Long Beach"],
+    company: ["Farm Habit", "Raw Inspiration", "Orange Home Grown", "Arnett Farms"],
+    sell: ["Irvine", "Anaheim", "Orange Home Grown Farmers Market", "Garden Grove"],
+    open: ["Anaheim", "Irvine", "Garden Grove", "Long Beach", "Santa Ana"]
+  };
+  let typeTimer = 0;
+  function typer(view) {
+    clearTimeout(typeTimer);
+    const f = $("#city"), list = TRY[view]; if (!f || !list) return;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) { f.placeholder = "For example, " + list[0]; return; }
+    let w = 0, n = 0, dir = 1;
+    const tick = () => {
+      const word = list[w]; n += dir;
+      f.placeholder = word.slice(0, n) + (n < word.length || dir < 0 ? "|" : "");
+      let wait = dir > 0 ? 70 : 35;
+      if (dir > 0 && n >= word.length) { dir = -1; wait = 1600; }
+      else if (dir < 0 && n <= 0) { dir = 1; w = (w + 1) % list.length; wait = 350; }
+      typeTimer = setTimeout(tick, wait);
+    };
+    tick();
+  }
+  window.viewStart = () => (dirView(state.view) && state.data[state.view] && state.data[state.view].place) || VIEWS[state.view].start || "";
+  // The main button searches an area the first time, and shows more for that same area after that
+  const sameArea = (view) => { const dd = state.data[view], typed = ($("#city").value || "").trim().toLowerCase(); return dirView(view) && dd && dd.operators.length && (!typed || typed === String(dd.place).toLowerCase()); };
+  function btnLabel() { const v = VIEWS[state.view]; if (!v.btn) return; $("#doorBtn").textContent = sameArea(state.view) ? `Show more ${state.view === "vendors" ? "vendors" : "operators"}` : v.btn; }
+  document.addEventListener("input", (e) => { if (e.target.id === "city") btnLabel(); });
   function go(view) {
     if (VIEWS[state.view].btn) state.value[state.view] = $("#city").value;
     state.view = view;
@@ -108,7 +138,7 @@
     $("#sub").textContent = v.sub;
     if (v.btn) {
       $("#doorBtn").textContent = v.btn; $("#cityLabel").textContent = v.label;
-      const f = $("#city"); f.value = state.value[view] ?? v.start;
+      const f = $("#city"); f.value = state.value[view] ?? ""; typer(view); btnLabel();
     }
     if (ASKV.includes(view) && !$("#result .loader")) $("#result").innerHTML = deskMap[view] || EMPTY_DESK;
     state.day = "All"; if (listView()) draw();
@@ -216,8 +246,8 @@
       chips.hidden = true;
       if (d.streaming) return; // the stream is filling the grid itself
       box.innerHTML = d.operators.length
-        ? `<div class="dir-filter"><input type="search" id="dirFilter" placeholder="Filter these ${d.operators.length} ${noun} by city or name, for example Irvine" autocomplete="off"><span id="dirCount"></span></div>
-           <div class="mk-grid still">${d.operators.map((o) => opCard(o, d.place, state.view)).join("")}</div>
+        ? `<div class="dir-filter"><input type="search" id="dirFilter" placeholder="Filter ${d.operators.length} ${noun} by city or name, or type a business name to look it up" autocomplete="off"><span id="dirCount"></span></div>
+           <div class="mk-grid still">${d.operators.slice(0, state.shown[state.view] || 50).map((o) => opCard(o, d.place, state.view)).join("")}</div>
            <p class="mk-work">Tavily Search · ${d.work.read} pages checked · ${d.operators.length} ${noun} matched to the source text${d.saved ? " · saved result" : d.tookMs ? ` · ${(d.tookMs / 1000).toFixed(1)}s` : ""}</p>`
         : `<div class="mk-empty"><h3>No ${noun} found for ${esc(d.place)}</h3><p>The pages Tavily found don't name any there. Try a bigger area.</p></div>`;
       return;
@@ -235,13 +265,25 @@
          <p class="mk-work">Tavily ${esc(d.work.skills.join(" + "))} · ${d.work.searched} results found, ${d.work.read} pages read · ${d.work.verified} of ${d.work.listed} markets matched to the source text${d.saved ? " · saved result" : ` · ${(d.tookMs / 1000).toFixed(1)}s`}</p>`
       : `<div class="mk-empty"><h3>Nothing found for ${esc(d.place)}</h3><p>The public pages Tavily read don't show a farmers market for it, so nothing is listed. ${esc(d.note)}</p><p>${co ? "Check the spelling of the company name." : "Try the county name."}</p></div>`;
   }
+  let lookTimer = 0;
   box.addEventListener("input", (e) => {
     if (e.target.id !== "dirFilter") return;
+    clearTimeout(lookTimer);
+    lookTimer = setTimeout(() => { const b = box.querySelector("[data-lookup]"); if (b && e.target.value.trim().length >= 5) b.click(); }, 1500);
     const q = e.target.value.trim().toLowerCase(); let n = 0;
     box.querySelectorAll(".mk.op").forEach((c) => { const on = !q || c.textContent.toLowerCase().includes(q); c.hidden = !on; if (on) n += 1; });
     $("#dirCount").innerHTML = !q ? "" : n ? `${n} shown` : `<button type="button" class="btn small" data-lookup="${esc(e.target.value.trim())}">Search the web for “${esc(e.target.value.trim())}”</button>`;
   });
   box.addEventListener("click", async (e) => {
+    if (e.target.closest("[data-more]")) {
+      const view = state.view, dd = state.data[view]; if (!dd) return;
+      const shown = state.shown[view] || 50;
+      if (dd.operators.length > shown) { state.shown[view] = shown + 50; draw(); return; }
+      state.shown[view] = shown + 50;
+      window.searchMore = (dd.page || 0) + 1;
+      try { await window.findMarkets(view, dd.place); } finally { window.searchMore = 0; }
+      return;
+    }
     const b = e.target.closest("[data-lookup]"); if (!b) return;
     const name = b.dataset.lookup, view = state.view;
     window.lookupName = name;
@@ -273,12 +315,23 @@
     if (dirView(kind)) {
       const noun = kind === "vendors" ? "vendors" : "operators";
       // Operators arrive in batches while the search is still running, and each one is added to the grid as it lands
-      const d = { place: value, operators: [], markets: [], requirements: [], work: { read: 0, listed: 0, verified: 0, skills: ["Search"] }, streaming: true };
+      const prev = state.data[kind];
+      if (!window.lookupName && !window.searchMore && prev && prev.operators.length && String(prev.place).toLowerCase() === String(value).toLowerCase()) {
+        const shown = state.shown[kind] || 50; state.shown[kind] = shown + 50;
+        if (prev.operators.length > shown) { finding = false; btn.disabled = false; draw(); btnLabel(); return; }
+        window.searchMore = (prev.page || 0) + 1; setTimeout(() => { window.searchMore = 0; }, 0);
+      }
+      const adding = window.lookupName || window.searchMore, old = state.data[kind];
+      const keep = adding && old && old.place === value ? old.operators : [];
+      const d = { place: value, operators: keep.slice(), markets: [], requirements: [], work: { read: 0, listed: 0, verified: keep.length, skills: ["Search"] }, streaming: true, page: adding && old ? old.page || 0 : 0 };
+      if (window.searchMore) d.page = window.searchMore;
+      if (!adding) state.shown[kind] = 50;
       state.data[kind] = d; chips.hidden = true;
       box.innerHTML = `<div class="mk-loading">${window.loaderHtml(kind === "vendors" ? "Searching for market vendors" : "Searching for market operators")}</div><div class="mk-grid" id="opGrid"></div>`;
       const grid = $("#opGrid");
+      if (keep.length) grid.innerHTML = keep.slice(0, state.shown[kind] || 50).map((o) => opCard(o, value, kind)).join("");
       try {
-        const res = await fetch("/api/operators", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ area: value, kind: noun, name: window.lookupName || "" }) });
+        const res = await fetch("/api/operators", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ area: value, kind: noun, name: window.lookupName || "", more: window.searchMore || 0 }) });
         if (!res.ok || !res.body) throw new Error("failed");
         const reader = res.body.getReader(), dec = new TextDecoder(); let buf = "";
         for (;;) {
@@ -290,7 +343,7 @@
             const msg = JSON.parse(line);
             if (msg.operators) {
               if (msg.saved) d.saved = true;
-              for (const o of msg.operators) { o.name = o.name.replace(/&amp;/g, "&").replace(/&#39;|&rsquo;/g, "\u2019"); d.operators.push(o); if (state.view === kind && grid.isConnected) grid.insertAdjacentHTML("beforeend", opCard(o, d.place, kind)); }
+              for (const o of msg.operators) { o.name = o.name.replace(/&amp;/g, "&").replace(/&#39;|&rsquo;/g, "\u2019"); if (d.operators.some((x) => x.name.toLowerCase() === o.name.toLowerCase())) continue; d.operators.push(o); if (state.view === kind && grid.isConnected) grid.insertAdjacentHTML("beforeend", opCard(o, d.place, kind)); }
               d.work.verified = d.operators.length;
               if (state.view === kind) { window.loaderSay(box, `${d.operators.length} ${noun} found so far, still searching`); stats(); }
             }
@@ -306,7 +359,7 @@
         d.streaming = false;
         if (state.view === kind && !d.operators.length) { state.data[kind] = null; box.innerHTML = `<div class="mk-empty"><h3>Couldn't reach the search</h3><p>Nothing was looked up, so there is nothing to show. Check the connection and try again.</p></div>`; }
         else if (state.view === kind) draw();
-      } finally { finding = false; btn.disabled = false; btn.textContent = VIEWS[state.view].btn || "Search"; stats(); persist(); }
+      } finally { finding = false; btn.disabled = false; btn.textContent = VIEWS[state.view].btn || "Search"; btnLabel(); stats(); persist(); }
       return;
     }
     state.day = "All"; chips.hidden = true;
@@ -378,7 +431,7 @@
   let start = "directory";
   try {
     const saved = JSON.parse(localStorage.getItem(LS_STATE));
-    if (saved) { Object.assign(state.data, saved.data || {}); Object.assign(state.value, saved.value || {}); Object.assign(state.answer, saved.answer || {}); if (VIEWS[saved.view] && saved.view !== "ask" && saved.view !== "askop") start = saved.view; }
+    if (saved) { Object.assign(state.data, saved.data || {}); Object.assign(state.answer, saved.answer || {}); if (VIEWS[saved.view] && saved.view !== "ask" && saved.view !== "askop") start = saved.view; }
   } catch {}
   // First visit: ask the browser for the location, then search that area. If it is refused, start with Southern California.
   let place = null; try { place = JSON.parse(localStorage.getItem("marketpass.place")); } catch {}
