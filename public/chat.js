@@ -33,10 +33,12 @@
     return `<article class="chat-a">
       ${ok ? lead.map((p) => `<p>${esc(p)}</p>`).join("") : `<p><strong>${d.reason === "conflict" ? "Two official pages disagree" : "This isn't published online"}</strong></p><p>${esc(d.handoffReason || "")}</p>`}
       ${bullets.length ? `<ul class="reqs plain">${bullets.map(row).join("")}</ul>` : ""}
-      ${ask.length ? `<p class="chat-label">Still to ask</p><ul class="reqs plain ask-list">${ask.map((x) => `<li><span>${esc(x)}</span></li>`).join("")}</ul>` : ""}
+      ${ask.length ? `<p class="chat-label">Ask the office</p><ul class="reqs plain ask-list">${ask.map((x) => `<li><span>${esc(x)}</span></li>`).join("")}</ul>` : ""}
       ${pack.contact ? `<p class="chat-contact"><strong>Who to ask.</strong> ${esc(pack.contact)}</p>` : ""}
-      ${src.length ? `<p class="chat-src">From ${src.slice(0, 3).map((s) => `<a href="${esc(/^https?:/.test(s.url) ? s.url : "#")}" target="_blank" rel="noopener">${esc(s.domain || s.title)}</a>`).join(", ")}</p>` : ""}
-      ${items.length ? `<button type="button" class="btn-save small" data-save="${esc(JSON.stringify(pack))}">Create checklist</button>` : ""}
+      <footer class="chat-foot">
+        ${items.length ? `<button type="button" class="btn-save small" data-save="${esc(JSON.stringify(pack))}">Create checklist</button>` : "<span></span>"}
+        ${src.length ? `<p class="chat-src">Sources: ${src.filter((s, i, a) => a.findIndex((x) => (x.domain || x.title) === (s.domain || s.title)) === i).slice(0, 3).map((s) => `<a href="${esc(/^https?:/.test(s.url) ? s.url : "#")}" target="_blank" rel="noopener">${esc(s.domain || s.title)}</a>`).join(" · ")}</p>` : ""}
+      </footer>
     </article>`;
   }
   async function ask(q) {
@@ -48,7 +50,7 @@
     const steps = ["Reading the pages", "Writing the answer from that text only", "Checking every quote word for word"]; let i = 0;
     const t = setInterval(() => { if (i < steps.length && window.loaderSay) window.loaderSay(wait, steps[i++]); }, 5000);
     try {
-      const res = await fetch("/api/ask", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question: q, role }) });
+      const res = await fetch("/api/ask", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question: `${q} (Keep it brief and plain: one short sentence, then at most 3 checklist lines of under 14 words each, and at most 2 questions to ask.)`, role }) });
       if (!res.ok) throw new Error("failed");
       wait.outerHTML = render(q, await res.json());
     } catch { wait.outerHTML = `<article class="chat-a"><p><strong>Couldn't reach the search</strong></p><p>Nothing was looked up. Check the connection and ask again.</p></article>`; }
@@ -57,6 +59,6 @@
   form.addEventListener("submit", (e) => { e.preventDefault(); ask(input.value); });
   log.addEventListener("click", (e) => {
     const ex = e.target.closest(".chat-ex"); if (ex) return ask(ex.dataset.q);
-    const b = e.target.closest(".btn-save"); if (b && window.saveChecklist) { window.saveChecklist(JSON.parse(b.dataset.save)); b.outerHTML = `<p class="saved-ok">Saved to My checklists</p>`; }
+    const b = e.target.closest(".btn-save"); if (b && window.saveChecklist) { window.saveChecklist(JSON.parse(b.dataset.save)); b.outerHTML = `<p class="saved-ok">Saved to My Checklists</p>`; }
   });
 })();

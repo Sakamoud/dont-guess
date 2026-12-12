@@ -97,7 +97,7 @@
 
   <button type="button" id="fab" class="fab" aria-expanded="false" aria-controls="chat"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M8 12h.01"/><path d="M12 12h.01"/><path d="M16 12h.01"/></svg><span>Ask MarketPass</span></button>
   <section id="chat" class="chat" hidden aria-label="Ask MarketPass">
-    <header class="chat-head"><div><strong>Ask MarketPass</strong><span>Answers only from official pages</span></div><button type="button" id="chatClose" class="btn-quiet" aria-label="Close">Close</button></header>
+    <header class="chat-head"><div><strong>Ask MarketPass</strong><span>Answers from official pages only</span></div><button type="button" id="chatClose" class="chat-x" aria-label="Close"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></header>
     <div class="chat-who"><span>I am a</span><div class="seg chat-seg" role="group" aria-label="Who is asking"><button type="button" data-role="vendor" aria-pressed="true">Vendor</button><button type="button" data-role="manager" aria-pressed="false">Market operator</button></div></div>
     <div id="chatLog" class="chat-log" aria-live="polite"></div>
     <form id="chatForm" class="chat-form"><input id="chatQ" type="text" autocomplete="off" placeholder="Ask about permits, fees or who to call" aria-label="Your question"><button type="submit" class="btn" id="chatSend">Ask</button></form>

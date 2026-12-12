@@ -3462,5 +3462,78 @@
       "How long does approval take?"
     ],
     "savedAt": "2026-12-12T19:44:59.261Z"
+  },
+  "company agricultural commissioner riverside county": {
+    "place": "Agricultural Commissioner Riverside County",
+    "company": "Agricultural Commissioner Riverside County",
+    "website": "",
+    "phone": "",
+    "email": "",
+    "apply": "",
+    "requirements": [
+      {
+        "text": "Vendors must be a Certified Producer with the California Department of Food and Agriculture.",
+        "source": 2,
+        "quote": "In order to vend at a Certified Farmers Market you must be a Certified Producer with the California Department of Food and Agriculture",
+        "sourceTitle": "Certified Farmers Markets | Riverside County Department of Environmental Health",
+        "sourceUrl": "https://rivcoeh.org/certified-farmers-markets",
+        "sourceDomain": "rivcoeh.org",
+        "official": false
+      },
+      {
+        "text": "Vendors must obtain permission from the market manager to participate at that market.",
+        "source": 2,
+        "quote": "obtain permission from the market manager to participate at their Certified Farmers Market",
+        "sourceTitle": "Certified Farmers Markets | Riverside County Department of Environmental Health",
+        "sourceUrl": "https://rivcoeh.org/certified-farmers-markets",
+        "sourceDomain": "rivcoeh.org",
+        "official": false
+      },
+      {
+        "text": "Vendors must contact the local County Agricultural Commissioner's office.",
+        "source": 2,
+        "quote": "contact the local County Agricultural Commissioner’s office",
+        "sourceTitle": "Certified Farmers Markets | Riverside County Department of Environmental Health",
+        "sourceUrl": "https://rivcoeh.org/certified-farmers-markets",
+        "sourceDomain": "rivcoeh.org",
+        "official": false
+      }
+    ],
+    "markets": [
+      {
+        "name": "Farmers' Market - Wednesdays Downtown Riverside",
+        "address": "Riverside County Administration Center",
+        "city": "Riverside",
+        "day": "Wednesday",
+        "hours": "8:30am - 1:30pm",
+        "season": "Every Wednesday, rain or shine",
+        "manager": "",
+        "phone": "",
+        "email": "",
+        "apply": "",
+        "source": 5,
+        "quote": "# Farmers' Market - Wednesdays Downtown Riverside",
+        "sourceTitle": "Farmers' Market - Wednesdays Downtown Riverside | County of Riverside, CA",
+        "sourceUrl": "https://rivco.gov/events/farmers-market-wednesdays-downtown-riverside",
+        "sourceDomain": "rivco.gov",
+        "official": true
+      }
+    ],
+    "note": "",
+    "tookMs": 10391,
+    "work": {
+      "searched": 8,
+      "read": 3,
+      "skills": [
+        "Search",
+        "Extract"
+      ],
+      "model": "claude-fable-5-2",
+      "listed": 1,
+      "verified": 1,
+      "reqListed": 3,
+      "reqVerified": 3
+    },
+    "savedAt": "2026-12-12T19:46:06.915Z"
   }
 }
