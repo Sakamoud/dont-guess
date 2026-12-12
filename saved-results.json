@@ -4268,7 +4268,7 @@
   },
   "what does a market operator need to open a new farmers market in anaheim california list everything in one checklist what the city requires what its county requires health permit and what the state requires certification and who issues each one also name the city department or person in an": {
     "status": "answered",
-    "answer": "The pages prove these general requirements; none is a rule written specifically for farmers markets in Anaheim. [1] [2]\n- City business license: City of Anaheim, required to conduct business in the city. [1]\n- Zoning check: Anaheim Planning Department identifies where your business can operate. [3]\n- Health permit: Orange County Health Care Agency, if you prepare or sell food of any type; new food facilities call 714-433-6026. [1]\n- Certified Farmers' Market certificate: state CDFA form, signed by the County Agricultural Commissioner; include a map and proof of qualification. [2]\n- Operator type on the state form: certified producer, local government agency or nonprofit. [2]\n- A past Anaheim market proposal also listed an Event Coordinator Permit and a Fire Permit (if applicable); it names no issuers. [4]",
+    "answer": "To do business in Anaheim you need a city business license, plus county and state approvals [1].\n- City business license: City of Anaheim Business License office, (714) 765-5194 [1].\n- Zoning check: City of Anaheim Planning Department, (714) 765-5139, identifies the zones where you can operate [2].\n- Health permit: Orange County Health Care Agency, needed if you prepare or sell food of any type [1].\n- Certified Farmers' Market certificate: a state Department of Food and Agriculture form, signed by the County Agricultural Commissioner [3].\n- With that application: a map of the area where only agricultural products may be sold, and proof you qualify to operate [3].\n- Seller's permit: State Board of Equalization, if you sell tangible property [1].",
     "sources": [
       {
         "n": 1,
@@ -4279,30 +4279,23 @@
       },
       {
         "n": 2,
-        "title": "Certified Farmers' Market Application-Certificate",
-        "url": "http://www.cdfa.ca.gov/is/docs/51-047AP-CFMCertifDownload.pdf",
-        "domain": "cdfa.ca.gov",
-        "snippet": "A map that clearly locates and identifies the defined marketing area where only agricultural products may be sold"
-      },
-      {
-        "n": 3,
         "title": "Business Startup Checklist",
         "url": "https://www.anaheim.net/DocumentCenter/View/1185/Business-Start-Up-Checklist",
         "domain": "anaheim.net",
         "snippet": "Identify the zone(s) where your business can operate"
       },
       {
-        "n": 4,
-        "title": "Exhibit \"C\" D%Vkii HOVAIN",
-        "url": "https://local.anaheim.net/docs_agend/questys_pub/7774/7804/7805/9144/9183/4.%20Exhibit%20C9183.pdf",
-        "domain": "local.anaheim.net",
-        "snippet": "Health Permit, Event Coordinator Permit, Fire Permit (if applicable)"
+        "n": 3,
+        "title": "Certified Farmers' Market Application-Certificate",
+        "url": "http://www.cdfa.ca.gov/is/docs/51-047AP-CFMCertifDownload.pdf",
+        "domain": "cdfa.ca.gov",
+        "snippet": "A map that clearly locates and identifies the defined marketing area where only agricultural products may be sold"
       }
     ],
     "contact": {
-      "label": "City of Anaheim Planning & Building, Business License",
-      "value": "(714) 765-5194",
-      "href": "tel:7147655194"
+      "label": "City of Anaheim Planning Department",
+      "value": "(714) 765-5139",
+      "href": "tel:7147655139"
     },
     "work": {
       "searched": 12,
@@ -4313,14 +4306,14 @@
       ],
       "official": 6,
       "model": "claude-fable-5-2",
-      "quotesChecked": 4,
-      "quotesVerified": 4
+      "quotesChecked": 3,
+      "quotesVerified": 3
     },
     "ask": [
-      "Which city department or person approves a new farmers market?",
-      "Is an event or fire permit required for my site?",
+      "Which city staff person handles new farmers market applications?",
+      "Does Anaheim require a special event or fire permit for markets?",
       "What are the current fees for each permit?",
-      "Does the Orange County Agricultural Commissioner take the state application?"
+      "Which Orange County office signs the market certificate?"
     ],
     "forms": [
       {
@@ -4352,7 +4345,7 @@
         "official": true
       }
     ],
-    "savedAt": "2026-12-12T19:57:10.053Z"
+    "savedAt": "2026-12-12T20:01:42.945Z"
   },
   "what does the farmers market in anaheim california require from vendors who want to sell there and who is the manager to apply to": {
     "status": "answered",

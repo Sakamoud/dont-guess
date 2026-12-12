@@ -164,7 +164,7 @@
   window.saveChecklist = (c) => { const l = loadLists(); l.unshift({ id: Date.now().toString(36), when: new Date().toISOString(), title: c.title, contact: c.contact || "", forms: c.forms || [], items: c.items.map((t) => ({ text: t, done: false })) }); storeLists(l); };
   const ASKV = ["sell", "open", "ask", "askop"], deskMap = {};
   const EMPTY_DESK = `<div class="mk-empty"><h3>Your checklist appears here</h3><p>Pick a place above. Each step links to the official page it came from, and you can save it as a checklist.</p></div>`;
-  try { const k = JSON.parse(localStorage.getItem(LS_DESK)); if (k && !k.html) Object.assign(deskMap, k); } catch {}
+  // Past answers are not restored after a refresh
   window.keepDesk = () => { if (!ASKV.includes(state.view) || $("#result .loader")) return; deskMap[state.view] = $("#result").innerHTML; try { localStorage.setItem(LS_DESK, JSON.stringify(deskMap)); } catch {} };
   function persist() {
     try {
@@ -429,10 +429,8 @@
   document.querySelectorAll("#seg [data-seg]").forEach((b) => b.addEventListener("click", () => go(b.dataset.seg)));
   storeLists(loadLists());
   let start = "directory";
-  try {
-    const saved = JSON.parse(localStorage.getItem(LS_STATE));
-    if (saved) { Object.assign(state.data, saved.data || {}); Object.assign(state.answer, saved.answer || {}); if (VIEWS[saved.view] && saved.view !== "ask" && saved.view !== "askop") start = saved.view; }
-  } catch {}
+  // A refresh starts clean: past searches are not shown again. Only saved checklists are kept.
+  try { localStorage.removeItem(LS_STATE); localStorage.removeItem(LS_DESK); } catch {}
   // First visit: ask the browser for the location, then search that area. If it is refused, start with Southern California.
   let place = null; try { place = JSON.parse(localStorage.getItem("marketpass.place")); } catch {}
   usePlace(place);
