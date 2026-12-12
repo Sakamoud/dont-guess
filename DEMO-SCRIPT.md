@@ -10,11 +10,11 @@
 
 ## Script (about 1:50)
 
-**1. The problem (15s). Screen: Find markets.**
+**1. The problem (15s). Screen: Operator directory.**
 
 "I run farmers markets in Southern California. Every city has a different permit process for market operators, and every operator has different rules for vendors. People lose weeks, or a market day, on a wrong answer. MarketPass is one front door for all of it."
 
-**2. Vendor side: Find markets, By market operator (30s).**
+**2. Vendor side: Operator directory, By market operator (30s).**
 
 Type "Farm Habit" and press Show markets.
 
@@ -22,7 +22,7 @@ Type "Farm Habit" and press Show markets.
 
 **3. Operator directory (15s).**
 
-Click Operator directory. Type "Irvine" in the filter box.
+Click All operators. Type "Irvine" in the filter box.
 
 "Here are the operators Tavily found across Southern California, with their logos. I can filter without searching again, and open any one to see its markets."
 

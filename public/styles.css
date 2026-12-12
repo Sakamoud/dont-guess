@@ -630,3 +630,4 @@ body:not([data-view="open"]) .pick { grid-template-columns: minmax(0, 1fr) auto;
 .seg button:hover { color: var(--text); }
 .seg button:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
 .seg button[aria-pressed="true"] { background: #fff; color: var(--text); font-weight: 600; box-shadow: 0 1px 3px rgba(20,20,10,.10); }
+[data-view="directory"] .seg { display: inline-flex; }

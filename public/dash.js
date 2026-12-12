@@ -20,11 +20,11 @@
   window.loaderHtml = (text) => `<div class="loader" role="status"><span class="spin" aria-hidden="true"></span><span class="loader-text">${esc(text)}</span><span class="loader-bar" aria-hidden="true"><i></i></span></div>`;
   window.loaderSay = (root, text) => { const t = root.querySelector(".loader-text"); if (!t) return; t.classList.add("out"); setTimeout(() => { t.textContent = text; t.classList.remove("out"); }, 220); };
   const VIEWS = {
-    vendors: { title: "Find vendors", sub: "Browse farms, bakers and food makers that sell at farmers markets in an area, so you can invite them to yours.", btn: "Show vendors", label: "Area", start: "Orange County" },
+    vendors: { title: "Vendor directory", sub: "Browse farms, bakers and food makers that sell at farmers markets in an area, so you can invite them to yours.", btn: "Show vendors", label: "Area", start: "Orange County" },
     saved: { title: "My checklists", sub: "Saved on this computer. Tick each step off as you get it done." },
-    directory: { title: "Operator directory", sub: "Browse the companies that run farmers markets in an area. Open one to see all its markets.", btn: "Show operators", label: "Area", start: "Southern California" },
-    company: { title: "Find markets", sub: "Search by city or by market operator. See each market, its day and hours, and how to apply.", btn: "Show markets", label: "Market operator", list: "companyList", start: "Farm Habit" },
-    find: { title: "Find markets", sub: "Search by city or by market operator. See each market, its day and hours, and how to apply.", btn: "Show markets", label: "City or county", list: "cityList", start: "Irvine" },
+    directory: { title: "Operator directory", sub: "Browse operators, or search their markets by city or by operator. Open any operator to see all its markets.", btn: "Show operators", label: "Area", start: "Southern California" },
+    company: { title: "Operator directory", sub: "Browse operators, or search their markets by city or by operator. See each market, its day and hours, and how to apply.", btn: "Show markets", label: "Market operator", list: "companyList", start: "Farm Habit" },
+    find: { title: "Operator directory", sub: "Browse operators, or search their markets by city or by operator. See each market, its day and hours, and how to apply.", btn: "Show markets", label: "City or county", list: "cityList", start: "Irvine" },
     sell: { title: "Apply requirements", sub: "Pick a city or a market. See the permits and paperwork a vendor needs, and who to apply to.", btn: "Show requirements", label: "City or market", list: "cityList", start: "Irvine" },
     open: { title: "Open a new market", sub: "Type the city where you want to open. We find what the city, the county and the state each require, in one checklist.", btn: "Build my checklist", label: "Where do you want to open?", start: "Irvine" },
     county: { title: "County requirements", sub: "Pick a county. See the health permit, certification and fees it requires from a market operator.", btn: "Show requirements", label: "County", start: "Orange County" },
@@ -96,7 +96,7 @@
     state.day = "All"; if (listView()) draw();
     if (dirView(view) && !state.data[view] && window.findMarkets) window.findMarkets(view, $("#city").value.trim() || v.start);
     document.querySelectorAll("#seg [data-seg]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.seg === view)));
-    document.querySelectorAll(".menu [data-go]").forEach((b) => b.setAttribute("aria-current", b.dataset.go === (view === "find" ? "company" : view) ? "page" : "false"));
+    document.querySelectorAll(".menu [data-go]").forEach((b) => b.setAttribute("aria-current", b.dataset.go === (view === "find" || view === "company" ? "directory" : view) ? "page" : "false"));
     persist();
     document.querySelectorAll(".menu .group").forEach((g) => {
       const has = !!g.querySelector('[data-go][aria-current="page"]');
@@ -320,7 +320,7 @@
   window.dashState = state; window.goView = go;
   document.querySelectorAll("#seg [data-seg]").forEach((b) => b.addEventListener("click", () => go(b.dataset.seg)));
   storeLists(loadLists());
-  let start = "find";
+  let start = "directory";
   try {
     const saved = JSON.parse(localStorage.getItem(LS_STATE));
     if (saved) { Object.assign(state.data, saved.data || {}); Object.assign(state.value, saved.value || {}); Object.assign(state.answer, saved.answer || {}); if (VIEWS[saved.view]) start = saved.view; }
