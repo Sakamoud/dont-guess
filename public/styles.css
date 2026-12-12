@@ -736,3 +736,16 @@ body:not([data-view="open"]) .pick { grid-template-columns: minmax(0, 1fr) auto;
 .more-row .btn { height: 48px; padding: 0 24px; }
 .more-row span { font-size: 14px; color: #55534c; }
 #city::placeholder { color: #77756d; }
+.op-contact { display: grid; gap: 6px; margin-top: 4px; }
+.op-contact a { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; line-height: 20px; color: var(--text); text-decoration: none; min-width: 0; overflow-wrap: anywhere; }
+.op-contact a:hover { text-decoration: underline; text-underline-offset: 2px; }
+.op-contact .ic { width: 16px; height: 16px; color: var(--green); flex: none; }
+.mk.op { position: relative; }
+.star { position: absolute; top: 14px; right: 14px; width: 36px; height: 36px; display: grid; place-items: center; border: 0; border-radius: 10px; background: transparent; color: #a8a69d; cursor: pointer; transition: color 140ms ease, background-color 140ms ease, transform 140ms var(--ease); }
+.star:hover { background: #f3f2ed; color: var(--text); } .star:active { transform: scale(0.92); }
+.star .ic { width: 20px; height: 20px; }
+.star[aria-pressed="true"] { color: #c98a00; } .star[aria-pressed="true"] .ic { fill: #f2b01e; stroke: #c98a00; }
+.mk.op .mk-day { padding-right: 40px; }
+.star-filter { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px; border: 1px solid var(--hair); border-radius: 12px; background: #fff; font: inherit; font-size: 14px; font-weight: 500; color: var(--text); cursor: pointer; white-space: nowrap; }
+.star-filter .ic { width: 16px; height: 16px; color: #c98a00; }
+.star-filter[aria-pressed="true"] { background: #fdf6e3; border-color: #e6c877; } .star-filter[aria-pressed="true"] .ic { fill: #f2b01e; }

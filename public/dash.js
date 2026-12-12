@@ -5,6 +5,8 @@
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const svg = (d) => `<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
   const IC = {
+    phone: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.900.7 2.800a2 2 0 0 1-.5 2.100L8 9.900a16 16 0 0 0 6 6l1.300-1.300a2 2 0 0 1 2.100-.400c.900.300 1.800.600 2.800.700A2 2 0 0 1 22 16.900z"/></svg>',
+    mail: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>',
     tent: svg('<path d="M3.5 21 14 3"/><path d="M20.5 21 10 3"/><path d="M15.5 21 12 15l-3.5 6"/><path d="M2 21h20"/>'),
     users: svg('<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>'),
     cal: svg('<path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/>'),
@@ -32,7 +34,7 @@
     ask: { title: "Ask a question", sub: "Ask anything about selling at a market. You get a checklist with its sources, or the right office to call." }
   };
   const DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
-  const state = { view: "company", data: {}, answer: {}, day: "All", value: {}, shown: {} };
+  const state = { view: "company", data: {}, answer: {}, day: "All", value: {}, shown: {}, starOnly: {} };
   const dirView = (v) => v === "directory" || v === "vendors";
   const listView = () => state.view === "find" || state.view === "company" || dirView(state.view) || state.view === "saved";
 
@@ -217,10 +219,19 @@
     return `<span class="logo" aria-hidden="true">${icon}${host ? `<img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(host)}&sz=128" alt="" loading="lazy" onerror="this.remove()">` : ""}</span>`;
   };
   const opSite = (w) => /^https?:\/\//.test(w) ? w : "https://" + w.replace(/^\/+/, "");
+  // ---- Stars: favourites kept on this computer, so a vendor or operator can be found again after a refresh ----
+  const LS_STARS = "marketpass.stars";
+  let stars = { vendors: {}, directory: {} };
+  try { stars = Object.assign(stars, JSON.parse(localStorage.getItem(LS_STARS)) || {}); } catch {}
+  const starKey = (n) => String(n).toLowerCase().trim();
+  const isStar = (view, name) => !!(stars[view] && stars[view][starKey(name)]);
+  const STAR = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.800 4.600 1.200 6.500L12 17.400 6.100 20.500l1.200-6.500L2.500 9.400l6.600-.900z"/></svg>';
   const opCard = (o, place, view) => `<article class="mk op">
+      <button type="button" class="star" data-star="${esc(o.name)}" aria-pressed="${isStar(view, o.name)}" aria-label="Star ${esc(o.name)}" title="Star to find it again">${STAR}</button>
       <p class="mk-day">${IC.pin}${esc(o.area || place)}</p>
       <div class="op-head">${logo(o.website, o.name, view)}<h3 class="mk-name">${esc(o.name)}</h3></div>
       ${o.about ? `<p class="op-about">${esc(o.about)}</p>` : ""}
+      ${o.phone || o.email ? `<p class="op-contact">${o.phone ? `<a href="tel:${esc(o.phone.replace(/[^0-9+]/g, ""))}">${IC.phone || ""}${esc(o.phone)}</a>` : ""}${o.email ? `<a href="mailto:${esc(o.email)}">${IC.mail || ""}${esc(o.email)}</a>` : ""}</p>` : ""}
       <footer class="mk-foot">
         ${o.website ? `<a class="mk-src" href="${esc(opSite(o.website))}" target="_blank" rel="noopener">${esc(o.website.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, ""))}</a>` : `<a class="mk-src" href="${esc(o.sourceUrl)}" target="_blank" rel="noopener">${esc(o.sourceDomain)}</a>`}
         ${view === "vendors" ? (o.website ? `<a class="btn small" href="${esc(opSite(o.website))}" target="_blank" rel="noopener">Visit ${IC.arrow}</a>` : "") : `<button type="button" class="btn small" data-open="${esc(o.name)}">See markets ${IC.arrow}</button>`}
@@ -246,8 +257,8 @@
       chips.hidden = true;
       if (d.streaming) return; // the stream is filling the grid itself
       box.innerHTML = d.operators.length
-        ? `<div class="dir-filter"><input type="search" id="dirFilter" placeholder="Filter ${d.operators.length} ${noun} by city or name, or type a business name to look it up" autocomplete="off"><span id="dirCount"></span></div>
-           <div class="mk-grid still">${d.operators.slice(0, state.shown[state.view] || 50).map((o) => opCard(o, d.place, state.view)).join("")}</div>
+        ? `<div class="dir-filter"><input type="search" id="dirFilter" placeholder="Filter ${d.operators.length} ${noun} by city or name, or type a business name to look it up" autocomplete="off"><span id="dirCount"></span><button type="button" class="star-filter" data-starred aria-pressed="${!!state.starOnly[state.view]}">${STAR}<span>Starred (${Object.keys(stars[state.view] || {}).length})</span></button></div>
+           <div class="mk-grid still">${(state.starOnly[state.view] ? Object.values(stars[state.view] || {}) : d.operators.slice(0, state.shown[state.view] || 50)).map((o) => opCard(o, d.place, state.view)).join("") || `<p class="mk-note">Nothing starred yet. Click the star on a card to keep it here.</p>`}</div>
            <p class="mk-work">Tavily Search · ${d.work.read} pages checked · ${d.operators.length} ${noun} matched to the source text${d.saved ? " · saved result" : d.tookMs ? ` · ${(d.tookMs / 1000).toFixed(1)}s` : ""}</p>`
         : `<div class="mk-empty"><h3>No ${noun} found for ${esc(d.place)}</h3><p>The pages Tavily found don't name any there. Try a bigger area.</p></div>`;
       return;
@@ -273,6 +284,20 @@
     const q = e.target.value.trim().toLowerCase(); let n = 0;
     box.querySelectorAll(".mk.op").forEach((c) => { const on = !q || c.textContent.toLowerCase().includes(q); c.hidden = !on; if (on) n += 1; });
     $("#dirCount").innerHTML = !q ? "" : n ? `${n} shown` : `<button type="button" class="btn small" data-lookup="${esc(e.target.value.trim())}">Search the web for “${esc(e.target.value.trim())}”</button>`;
+  });
+  box.addEventListener("click", (e) => {
+    const s = e.target.closest("[data-star]"), view = state.view;
+    if (s && dirView(view)) {
+      const k = starKey(s.dataset.star); stars[view] = stars[view] || {};
+      if (stars[view][k]) delete stars[view][k];
+      else { const o = ((state.data[view] || {}).operators || []).find((x) => starKey(x.name) === k); if (o) stars[view][k] = o; }
+      try { localStorage.setItem(LS_STARS, JSON.stringify(stars)); } catch {}
+      s.setAttribute("aria-pressed", String(!!stars[view][k]));
+      const f = box.querySelector("[data-starred] span"); if (f) f.textContent = `Starred (${Object.keys(stars[view]).length})`;
+      if (state.starOnly[view]) draw();
+      return;
+    }
+    if (e.target.closest("[data-starred]") && dirView(view)) { state.starOnly[view] = !state.starOnly[view]; draw(); }
   });
   box.addEventListener("click", async (e) => {
     if (e.target.closest("[data-more]")) {
@@ -348,6 +373,7 @@
               if (state.view === kind) { window.loaderSay(box, `${d.operators.length} ${noun} found so far, still searching`); stats(); }
             }
             if (msg.step && state.view === kind) window.loaderSay(box, `${d.operators.length} found, finishing up`);
+            if (msg.contact) { const t = d.operators.find((o) => o.name === msg.contact.name); if (t) { t.phone = msg.contact.phone; t.email = msg.contact.email; } }
             if (msg.site) { const t = d.operators.find((o) => o.name === msg.site.name); if (t) t.website = msg.site.website; }
             if (msg.replace && msg.replace.operators) { d.operators = msg.replace.operators.map((o) => ({ ...o, name: o.name.replace(/&amp;/g, "&") })); if (state.view === kind) window.loaderSay(box, "Merging duplicates"); }
             if (msg.done) { d.work = msg.work; d.tookMs = msg.tookMs; }

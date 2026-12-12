@@ -393,6 +393,28 @@ async function findSite(o) {
   } catch {}
   return "";
 }
+// Reads each business's own website (home and contact pages) with Tavily Extract and picks out the phone and email printed there.
+async function findContacts(list, onFound) {
+  const targets = list.filter((o) => o.website && !(o.phone && o.email)).slice(0, 40);
+  const urls = targets.flatMap((o) => { const base = o.website.replace(/\/$/, ""); return [base, base + "/contact"]; });
+  const byHost = new Map(targets.map((o) => [domainOf(o.website).replace(/^www\./, ""), o]));
+  const chunks = []; for (let i = 0; i < urls.length; i += 20) chunks.push(urls.slice(i, i + 20));
+  await Promise.all(chunks.map(async (c) => {
+    try {
+      const r = await tv.extract(c, { extractDepth: "basic" });
+      for (const x of r.results || []) {
+        const o = byHost.get(domainOf(x.url).replace(/^www\./, "")); if (!o) continue;
+        const text = String(x.rawContent || x.raw_content || "");
+        const email = (text.match(/[a-z0-9._%+-]+@[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}/gi) || []).find((e) => !/\.(png|jpe?g|gif|webp|svg)$/i.test(e) && !/sentry|wixpress|example|domain\.com|email\.com|yourname|godaddy|squarespace|shopify/i.test(e) && e.length < 60);
+        const phone = (text.match(/(?:\+1[\s.-]?)?\(?\b[2-9]\d{2}\)?[\s.-]\d{3}[\s.-]\d{4}\b/) || [])[0];
+        let hit = false;
+        if (email && !o.email) { o.email = email.toLowerCase(); hit = true; }
+        if (phone && !o.phone) { o.phone = phone.trim(); hit = true; }
+        if (hit) onFound(o);
+      }
+    } catch (err) { console.error("contacts failed:", err.message); }
+  }));
+}
 const opKey = (n) => squash(n).replace(/\b(inc|llc|co|company|the|corp|corporation)\b/g, "").replace(/[^a-z0-9]/g, "");
 async function operators(area, onBatch = () => {}, kind = "operators", name = "", page = 0) {
   const started = Date.now();
@@ -518,6 +540,7 @@ http.createServer(async (req, res) => {
         res.write(JSON.stringify({ replace: { operators: out.operators } }) + "\n");
         res.write(JSON.stringify({ step: "Finishing up" }) + "\n");
         await Promise.all(out.operators.filter((o) => !o.website).slice(0, 60).map(async (o) => { const site = await findSite(o); if (site) { o.website = site; o.siteFound = true; res.write(JSON.stringify({ site: { name: o.name, website: site } }) + "\n"); } }));
+        await findContacts(out.operators, (o) => res.write(JSON.stringify({ contact: { name: o.name, phone: o.phone || "", email: o.email || "" } }) + "\n"));
         out.tookMs = Date.now() - (Date.now() - out.tookMs);
         save(k, out);
       }
