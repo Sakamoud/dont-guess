@@ -460,6 +460,15 @@ http.createServer(async (req, res) => {
     res.writeHead(200, { "Content-Type": "application/x-ndjson; charset=utf-8", "Cache-Control": "no-store", "X-Accel-Buffering": "no" });
     try {
       const out = await operators(area, (batch) => res.write(JSON.stringify({ operators: batch }) + "\n"), kind);
+      // Live web search returns slightly different pages each run, so results are added to what was found
+      // before for this area. The list only grows, and the count stays steady between searches.
+      const before = (loadSaved()[key(k)] || {}).operators || [];
+      if (before.length) {
+        const have = new Set(out.operators.map((o) => opKey(o.name)));
+        for (const o of before) if (!have.has(opKey(o.name))) { out.operators.push(o); have.add(opKey(o.name)); }
+        out.operators.sort((a, b) => (b.website ? 1 : 0) - (a.website ? 1 : 0) || String(a.name).localeCompare(String(b.name)));
+        out.work.verified = out.operators.length;
+      }
       if (out.operators.length) {
         res.write(JSON.stringify({ replace: { operators: out.operators } }) + "\n");
         res.write(JSON.stringify({ step: "Finishing up" }) + "\n");

@@ -82,6 +82,23 @@
     ]);
   }
 
+  // ---- Your area: the browser's location, matched to the nearest city in a built-in table. Nothing is sent anywhere. ----
+  const GEO = [["Irvine","Orange County",33.68,-117.83],["Anaheim","Orange County",33.84,-117.91],["Santa Ana","Orange County",33.75,-117.87],["Huntington Beach","Orange County",33.66,-118.0],["Garden Grove","Orange County",33.77,-117.94],["Fullerton","Orange County",33.87,-117.92],["Costa Mesa","Orange County",33.64,-117.92],["Newport Beach","Orange County",33.62,-117.93],["Mission Viejo","Orange County",33.6,-117.67],["San Clemente","Orange County",33.43,-117.61],["Laguna Beach","Orange County",33.54,-117.78],["Los Angeles","Los Angeles County",34.05,-118.24],["Long Beach","Los Angeles County",33.77,-118.19],["Santa Monica","Los Angeles County",34.02,-118.49],["Pasadena","Los Angeles County",34.15,-118.14],["Torrance","Los Angeles County",33.84,-118.34],["Glendale","Los Angeles County",34.14,-118.25],["Burbank","Los Angeles County",34.18,-118.31],["Pomona","Los Angeles County",34.06,-117.75],["Santa Clarita","Los Angeles County",34.39,-118.54],["Lancaster","Los Angeles County",34.7,-118.14],["San Diego","San Diego County",32.72,-117.16],["Oceanside","San Diego County",33.2,-117.38],["Escondido","San Diego County",33.12,-117.09],["Chula Vista","San Diego County",32.64,-117.08],["Carlsbad","San Diego County",33.16,-117.35],["Riverside","Riverside County",33.95,-117.4],["Temecula","Riverside County",33.49,-117.15],["Corona","Riverside County",33.88,-117.57],["Palm Springs","Riverside County",33.83,-116.55],["San Bernardino","San Bernardino County",34.11,-117.29],["Ontario","San Bernardino County",34.06,-117.65],["Rancho Cucamonga","San Bernardino County",34.11,-117.59],["Ventura","Ventura County",34.28,-119.29],["Oxnard","Ventura County",34.2,-119.18],["Thousand Oaks","Ventura County",34.17,-118.84],["Santa Barbara","Santa Barbara County",34.42,-119.7],["Bakersfield","Kern County",35.37,-119.02],["Fresno","Fresno County",36.74,-119.79],["San Jose","Santa Clara County",37.34,-121.89],["San Francisco","San Francisco County",37.77,-122.42],["Oakland","Alameda County",37.8,-122.27],["Sacramento","Sacramento County",38.58,-121.49]];
+  let locating = false;
+  function usePlace(p) {
+    if (!p) return;
+    VIEWS.directory.start = VIEWS.vendors.start = p.county;
+    VIEWS.find.start = VIEWS.sell.start = VIEWS.open.start = p.city;
+    $("#brandPlace").textContent = `Near ${p.city} · ${p.county}`;
+  }
+  function locate(done) {
+    if (!navigator.geolocation) return done(null);
+    navigator.geolocation.getCurrentPosition((pos) => {
+      const { latitude: la, longitude: lo } = pos.coords; let best = null, bd = 1e9;
+      for (const [city, county, y, x] of GEO) { const dist = Math.hypot((la - y) * 111, (lo - x) * 111 * Math.cos(la * Math.PI / 180)); if (dist < bd) { bd = dist; best = { city, county }; } }
+      done(bd < 120 ? best : null);
+    }, () => done(null), { timeout: 8000, maximumAge: 600000 });
+  }
   function go(view) {
     if (VIEWS[state.view].btn) state.value[state.view] = $("#city").value;
     state.view = view;
@@ -95,7 +112,7 @@
     }
     if (ASKV.includes(view) && !$("#result .loader")) $("#result").innerHTML = deskMap[view] || EMPTY_DESK;
     state.day = "All"; if (listView()) draw();
-    if (dirView(view) && !state.data[view] && window.findMarkets) window.findMarkets(view, $("#city").value.trim() || v.start);
+    if (dirView(view) && !state.data[view] && window.findMarkets && !locating) window.findMarkets(view, $("#city").value.trim() || v.start);
     document.querySelectorAll("#seg [data-seg]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.seg === view)));
     document.querySelectorAll(".menu [data-go]").forEach((b) => b.setAttribute("aria-current", b.dataset.go === (view === "find" || view === "company" ? "directory" : view) ? "page" : "false"));
     persist();
@@ -333,8 +350,19 @@
   let start = "directory";
   try {
     const saved = JSON.parse(localStorage.getItem(LS_STATE));
-    if (saved) { Object.assign(state.data, saved.data || {}); Object.assign(state.value, saved.value || {}); Object.assign(state.answer, saved.answer || {}); if (VIEWS[saved.view]) start = saved.view; }
+    if (saved) { Object.assign(state.data, saved.data || {}); Object.assign(state.value, saved.value || {}); Object.assign(state.answer, saved.answer || {}); if (VIEWS[saved.view] && saved.view !== "ask" && saved.view !== "askop") start = saved.view; }
   } catch {}
-  go(start);
+  // First visit: ask the browser for the location, then search that area. If it is refused, start with Southern California.
+  let place = null; try { place = JSON.parse(localStorage.getItem("marketpass.place")); } catch {}
+  usePlace(place);
+  if (!place && !state.data.directory) {
+    locating = true; go(start);
+    box.innerHTML = `<div class="mk-loading">${window.loaderHtml("Finding your area. Allow location to search near you")}</div>`;
+    locate((p) => {
+      locating = false;
+      if (p) { try { localStorage.setItem("marketpass.place", JSON.stringify(p)); } catch {} usePlace(p); for (const k of ["directory", "vendors", "find", "sell", "open"]) delete state.value[k]; }
+      go(state.view);
+    });
+  } else go(start);
 
 })();

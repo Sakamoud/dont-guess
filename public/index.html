@@ -21,7 +21,6 @@
         <div class="submenu">
           <button type="button" data-go="directory"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/><path d="M8 7h8"/><path d="M8 11h6"/></svg><span>Operator directory</span></button>
           <button type="button" data-go="sell"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg><span>Apply requirements</span></button>
-          <button type="button" data-go="ask"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg><span>Ask a question</span></button>
         </div>
       </div>
       <div class="group" data-group="operator">
@@ -29,7 +28,6 @@
         <div class="submenu">
           <button type="button" data-go="vendors"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>Vendor directory</span></button>
           <button type="button" data-go="open"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 22h18"/><path d="M6 18v-7"/><path d="M10 18v-7"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="m12 2 8 5H4z"/><path d="M4 18h16"/></svg><span>Open a new market</span></button>
-          <button type="button" data-go="askop"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg><span>Ask a question</span></button>
         </div>
       </div>
       <div class="group" data-group="saved">
@@ -97,9 +95,17 @@
   </main>
 </div>
 
+  <button type="button" id="fab" class="fab" aria-expanded="false" aria-controls="chat"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M8 12h.01"/><path d="M12 12h.01"/><path d="M16 12h.01"/></svg><span>Ask MarketPass</span></button>
+  <section id="chat" class="chat" hidden aria-label="Ask MarketPass">
+    <header class="chat-head"><div><strong>Ask MarketPass</strong><span>Answers only from official pages</span></div><button type="button" id="chatClose" class="btn-quiet" aria-label="Close">Close</button></header>
+    <div class="chat-who"><span>I am a</span><div class="seg chat-seg" role="group" aria-label="Who is asking"><button type="button" data-role="vendor" aria-pressed="true">Vendor</button><button type="button" data-role="manager" aria-pressed="false">Market operator</button></div></div>
+    <div id="chatLog" class="chat-log" aria-live="polite"></div>
+    <form id="chatForm" class="chat-form"><input id="chatQ" type="text" autocomplete="off" placeholder="Ask about permits, fees or who to call" aria-label="Your question"><button type="submit" class="btn" id="chatSend">Ask</button></form>
+  </section>
 <script src="config.js"></script>
 <script src="app.js"></script>
 <script src="dash.js"></script>
 <script src="suggest.js"></script>
+  <script src="chat.js"></script>
 </body>
 </html>
