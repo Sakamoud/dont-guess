@@ -1,41 +1,22 @@
-# MarketPass: demo video script (under 2 minutes)
+# MarketPass demo video (under 2 minutes)
 
-## Before you record
+Track: City Hall Decoded. Built with Claude and Tavily.
 
-- Close the `.env` file, the Brothers tabs, Outlook and anything private.
-- Open `http://localhost:3000` in Chrome, full screen.
-- Run each search below once first, so results are already saved and the screen is never empty.
-- Cmd + Shift + 5, Record Entire Screen, Options, pick a microphone, Record.
-- Stop with the button in the top menu bar. The video lands on the Desktop.
+The video is a real screen recording of the app running live searches, narrated in six beats.
 
-## Script (about 1:50)
+| # | On screen | Narration |
+|---|---|---|
+| 1 | Operator Directory filling in | I run farmers markets in Southern California. Every city has a different permit process, and every market operator has different rules for vendors. So I built MarketPass. One front door for both sides. |
+| 2 | Operator Directory, "Orange County" | Vendors start in the operator directory. Tavily searches the live web, and Claude lists only the market operators it can prove, each one matched word for word to its source. |
+| 3 | Apply For A Market, "Irvine", then a real application form | Pick a city to apply for a market. You get what you need, who to contact, and the real application forms from official sites. And if the pages don't say it, MarketPass does not guess. It tells you what to ask. |
+| 4 | Open A New Market, "Anaheim", then Create checklist | Market operators type the city where they want to open. One search covers the city, the county and the state, names the office responsible, and saves it all as a checklist. |
+| 5 | Vendor Directory, "Orange County", contacts and a star | Once the market is approved, the vendor directory finds local vendors, with their phone and email, so you can invite them. Star the ones you want. |
+| 6 | My Checklists | MarketPass. Built today in Irvine with Claude and Tavily. Every answer proven. Nothing guessed. |
 
-**1. The problem (15s). Screen: Operator directory.**
+## If presenting live (3 minutes)
 
-"I run farmers markets in Southern California. Every city has a different permit process for market operators, and every operator has different rules for vendors. People lose weeks, or a market day, on a wrong answer. MarketPass is one front door for all of it."
-
-**2. Vendor side: Operator directory, By market operator (30s).**
-
-Type "Farm Habit" and press Show markets.
-
-"A vendor types an operator. Tavily searches and reads that operator's real pages, and Claude builds the list from that text only. Markets appear as each page is read: day, hours, address, and what this operator asks of vendors. Every line is matched word for word against its source, or it's dropped."
-
-**3. Operator directory (15s).**
-
-Click All operators. Type "Irvine" in the filter box.
-
-"Here are the operators Tavily found across Southern California, with their logos. I can filter without searching again, and open any one to see its markets."
-
-**4. Operator side: Open a new market (35s).**
-
-Click Market operators, Open a new market. Type "Irvine", press Build my checklist.
-
-"Now I'm an operator who wants to open in Irvine. One search finds what the city, the county and the state each require: the state certificate, the county health permit, the fee. Where the official pages don't say, it doesn't guess. It lists the exact questions to ask and which office to call."
-
-Press Create checklist, then Open My checklists. Tick one item.
-
-"One click saves it as a checklist I can work through."
-
-**5. Close (15s).**
-
-"Real pages from Tavily, answers from Claude, and a program that checks every quote. For a vendor or an operator, a confident wrong answer costs a market day. MarketPass shows only what it can prove."
+1. Who you are and the track: a farmers market operator, City Hall Decoded.
+2. The problem: every city and every operator has a different process.
+3. Live demo: Open A New Market for Anaheim, then Vendor Directory for Orange County.
+4. How it works: Tavily Search and Extract find and read the pages; Claude answers only from that text; the server checks every quote word for word.
+5. What's next: sign-in, more counties, and applications sent from inside the app.
