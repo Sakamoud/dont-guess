@@ -631,3 +631,12 @@ body:not([data-view="open"]) .pick { grid-template-columns: minmax(0, 1fr) auto;
 .seg button:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
 .seg button[aria-pressed="true"] { background: #fff; color: var(--text); font-weight: 600; box-shadow: 0 1px 3px rgba(20,20,10,.10); }
 [data-view="directory"] .seg { display: inline-flex; }
+.logo .ic { width: 20px; height: 20px; color: var(--green); }
+.op-head.big .logo .ic { width: 26px; height: 26px; }
+.logo img { border-radius: inherit; }
+/* Result area always spans the same width as the search panel above it */
+.desk { display: block; width: 100%; max-width: none; justify-self: stretch; align-self: start; margin: 0; padding: 0; }
+.desk > *, .desk .slip-wrap, .desk .slip, .desk .mk-empty { width: 100%; max-width: none; margin-left: 0; margin-right: 0; box-sizing: border-box; }
+.mk-empty { width: 100%; max-width: none; box-sizing: border-box; background: #fff; border: 1px solid var(--hair); border-radius: 20px; padding: 36px 32px; }
+.mk-empty h3 { font-size: 20px; line-height: 28px; }
+.mk-empty p { max-width: 70ch; color: var(--text-2); }

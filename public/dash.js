@@ -93,6 +93,7 @@
       $("#doorBtn").textContent = v.btn; $("#cityLabel").textContent = v.label;
       const f = $("#city"); f.value = state.value[view] ?? v.start;
     }
+    if (ASKV.includes(view) && !$("#result .loader")) $("#result").innerHTML = deskMap[view] || EMPTY_DESK;
     state.day = "All"; if (listView()) draw();
     if (dirView(view) && !state.data[view] && window.findMarkets) window.findMarkets(view, $("#city").value.trim() || v.start);
     document.querySelectorAll("#seg [data-seg]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.seg === view)));
@@ -114,7 +115,10 @@
   const loadLists = () => { try { return JSON.parse(localStorage.getItem(LS)) || []; } catch { return []; } };
   const storeLists = (l) => { try { localStorage.setItem(LS, JSON.stringify(l)); } catch {} const c = $("#savedCount"); if (c) c.textContent = l.length || ""; };
   window.saveChecklist = (c) => { const l = loadLists(); l.unshift({ id: Date.now().toString(36), when: new Date().toISOString(), title: c.title, contact: c.contact || "", items: c.items.map((t) => ({ text: t, done: false })) }); storeLists(l); };
-  window.keepDesk = () => { try { localStorage.setItem(LS_DESK, JSON.stringify({ view: state.view, html: $("#result").innerHTML })); } catch {} };
+  const ASKV = ["sell", "open", "ask", "askop"], deskMap = {};
+  const EMPTY_DESK = `<div class="mk-empty"><h3>Your checklist appears here</h3><p>Pick a place above. Each step links to the official page it came from, and you can save it as a checklist.</p></div>`;
+  try { const k = JSON.parse(localStorage.getItem(LS_DESK)); if (k && !k.html) Object.assign(deskMap, k); } catch {}
+  window.keepDesk = () => { if (!ASKV.includes(state.view) || $("#result .loader")) return; deskMap[state.view] = $("#result").innerHTML; try { localStorage.setItem(LS_DESK, JSON.stringify(deskMap)); } catch {} };
   function persist() {
     try {
       const data = {}; for (const k of Object.keys(state.data)) { const x = state.data[k]; if (x && !x.streaming) data[k] = x; }
@@ -158,15 +162,17 @@
     </article>`;
   }
   // Logo from the operator's own website icon, with its initials underneath as the fallback
-  const logo = (site, name) => {
+  const logo = (site, name, kind) => {
     const host = site ? String(site).replace(/^https?:\/\//, "").replace(/\/.*$/, "") : "";
-    const ini = String(name).replace(/[^A-Za-z ]/g, " ").split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join("");
-    return `<span class="logo" aria-hidden="true"><b>${esc(ini)}</b>${host ? `<img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(host)}&sz=128" alt="" loading="lazy" onerror="this.remove()">` : ""}</span>`;
+    const icon = kind === "vendors"
+      ? '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m15 11-1 9"/><path d="m19 11-4-7"/><path d="M2 11h20"/><path d="m3.5 11 1.6 7.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6l1.7-7.4"/><path d="M4.5 15.5h15"/><path d="m5 11 4-7"/><path d="m9 11 1 9"/></svg>'
+      : '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/><path d="M2 7h20"/><path d="M22 7v3a2 2 0 0 1-2 2a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 16 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 12 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 8 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 4 12a2 2 0 0 1-2-2V7"/></svg>';
+    return `<span class="logo" aria-hidden="true">${icon}${host ? `<img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(host)}&sz=128" alt="" loading="lazy" onerror="this.remove()">` : ""}</span>`;
   };
   const opSite = (w) => /^https?:\/\//.test(w) ? w : "https://" + w.replace(/^\/+/, "");
   const opCard = (o, place, view) => `<article class="mk op">
       <p class="mk-day">${IC.pin}${esc(o.area || place)}</p>
-      <div class="op-head">${logo(o.website, o.name)}<h3 class="mk-name">${esc(o.name)}</h3></div>
+      <div class="op-head">${logo(o.website, o.name, view)}<h3 class="mk-name">${esc(o.name)}</h3></div>
       ${o.about ? `<p class="op-about">${esc(o.about)}</p>` : ""}
       <footer class="mk-foot">
         ${o.website ? `<a class="mk-src" href="${esc(opSite(o.website))}" target="_blank" rel="noopener">${esc(o.website.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, ""))}</a>` : `<a class="mk-src" href="${esc(o.sourceUrl)}" target="_blank" rel="noopener">${esc(o.sourceDomain)}</a>`}
@@ -263,6 +269,9 @@
               d.work.verified = d.operators.length;
               if (state.view === kind) { window.loaderSay(box, `${d.operators.length} ${noun} found so far, still searching`); stats(); }
             }
+            if (msg.step && state.view === kind) window.loaderSay(box, `${d.operators.length} found, finishing up`);
+            if (msg.site) { const t = d.operators.find((o) => o.name === msg.site.name); if (t) t.website = msg.site.website; }
+            if (msg.replace && msg.replace.operators) { d.operators = msg.replace.operators.map((o) => ({ ...o, name: o.name.replace(/&amp;/g, "&") })); if (state.view === kind) window.loaderSay(box, "Merging duplicates"); }
             if (msg.done) { d.work = msg.work; d.tookMs = msg.tookMs; }
           }
         }
@@ -302,6 +311,7 @@
             if (co && live() && !coBox.innerHTML) coBox.innerHTML = profile(d);
             if (live()) { window.loaderSay(box, `${d.markets.length} markets found so far, still reading`); stats(); }
           }
+          if (msg.replace && msg.replace.markets) d.markets = msg.replace.markets;
           if (msg.done) { d.work = msg.work; d.tookMs = msg.tookMs; if (msg.saved) d.saved = true; if (msg.place) d.place = msg.place; }
         }
       }
@@ -326,5 +336,5 @@
     if (saved) { Object.assign(state.data, saved.data || {}); Object.assign(state.value, saved.value || {}); Object.assign(state.answer, saved.answer || {}); if (VIEWS[saved.view]) start = saved.view; }
   } catch {}
   go(start);
-  try { const k = JSON.parse(localStorage.getItem(LS_DESK)); if (k && k.view === start && k.html) $("#result").innerHTML = k.html; } catch {}
+
 })();

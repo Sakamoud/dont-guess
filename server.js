@@ -205,6 +205,37 @@ const mkKey = (m) => squash(m.name).replace(/certified|farmers'?|market|cfm|[^a-
 const withSrc = (x, p) => ({ ...x, sourceTitle: p.title, sourceUrl: p.url, sourceDomain: p.domain, official: p.official });
 const provenOn = (x, p) => x.quote && squash(p.text).includes(squash(x.quote));
 
+// After the pages are read, one more Claude call spots entries that are the same real thing written differently,
+// and they are merged so each market or operator shows once, with the most complete details.
+const GROUPS_SCHEMA = { type: "object", additionalProperties: false, required: ["groups"], properties: { groups: { type: "array", items: { type: "array", items: { type: "integer" } } } } };
+async function mergeDupes(items, noun, fields) {
+  if (items.length < 2) return items;
+  try {
+    const list = items.map((x, i) => `${i}: ${fields.map((f) => x[f] || "-").join(" | ")}`).join("\n");
+    const res = await claude.messages.create({
+      model: MODEL, max_tokens: 4000,
+      system: `You get a numbered list of ${noun} (columns: ${fields.join(" | ")}). Some lines are the same real one written differently: another spelling, an abbreviation (CFM means Certified Farmers Market), a longer or shorter name, or the same address written another way. Return "groups": each group lists the line numbers that are the same one. Every line number appears in exactly one group; a line with no duplicate is a group of one. Lines with two different weekdays are different markets. When unsure, keep lines separate.`,
+      output_config: { effort: "low", format: { type: "json_schema", schema: GROUPS_SCHEMA } },
+      messages: [{ role: "user", content: list }]
+    });
+    const groups = JSON.parse(res.content.filter((x) => x.type === "text").map((x) => x.text).join("")).groups || [];
+    const used = new Set(), out = [];
+    const filled = (x) => Object.values(x).filter((v) => typeof v === "string" && v).length;
+    for (const g of groups) {
+      const idx = g.filter((i) => Number.isInteger(i) && i >= 0 && i < items.length && !used.has(i)); if (!idx.length) continue;
+      idx.forEach((i) => used.add(i));
+      const sorted = idx.map((i) => items[i]).sort((a, b) => filled(b) - filled(a));
+      const base = { ...sorted[0] };
+      for (const o of sorted.slice(1)) for (const k of Object.keys(o)) if (!base[k] && o[k] && !/^source|quote|official/.test(k)) base[k] = o[k];
+      out.push(base);
+    }
+    items.forEach((x, i) => { if (!used.has(i)) out.push(x); });
+    return out;
+  } catch (err) { console.error("merge failed:", err.message); return items; }
+}
+const DAY_ORDER = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"];
+const byDay = (a, b) => { const x = DAY_ORDER.indexOf(squash(a.day).slice(0, 3)), y = DAY_ORDER.indexOf(squash(b.day).slice(0, 3)); return (x < 0 ? 9 : x) - (y < 0 ? 9 : y) || String(a.name).localeCompare(String(b.name)); };
+
 async function markets(place, onEvent = () => {}) {
   const started = Date.now();
   const { pages, searched, read } = await gather(`certified farmers markets in ${place} list with market manager, day, hours and phone`, 9000);
@@ -215,8 +246,11 @@ async function markets(place, onEvent = () => {}) {
     const fresh = (out.markets || []).filter((m) => m.name && provenOn(m, p)).filter((m) => { const k = mkKey(m); return !seen.has(k) && seen.add(k); }).map((m) => withSrc(m, p));
     if (fresh.length) { kept.push(...fresh); onEvent({ markets: fresh }); }
   });
-  return { place, markets: kept, note: "", tookMs: Date.now() - started,
-    work: { searched, read, skills: ["Search", "Extract"], model: MODEL, listed, verified: kept.length } };
+  onEvent({ step: "Merging duplicate listings" });
+  const merged = (await mergeDupes(kept, "farmers markets", ["name", "address", "city", "day", "hours"])).sort(byDay);
+  onEvent({ replace: { markets: merged } });
+  return { place, markets: merged, note: "", tookMs: Date.now() - started,
+    work: { searched, read, skills: ["Search", "Extract"], model: MODEL, listed, verified: merged.length } };
 }
 
 // ---- Company finder: the markets one operating company runs, and what it asks of vendors ----
@@ -259,8 +293,11 @@ async function company(name, onEvent = () => {}) {
     const fresh = (out.markets || []).filter((m) => m.name && provenOn(m, p)).filter((m) => { const k = mkKey(m); return !seen.has(k) && seen.add(k); }).map((m) => withSrc(m, p));
     if (fresh.length) { kept.push(...fresh); onEvent({ markets: fresh }); }
   });
-  return { place: prof.company, ...prof, requirements: keptReqs, markets: kept, note: "", tookMs: Date.now() - started,
-    work: { searched, read, skills: ["Search", "Extract"], model: MODEL, listed, verified: kept.length, reqListed, reqVerified: keptReqs.length } };
+  onEvent({ step: "Merging duplicate listings" });
+  const merged = (await mergeDupes(kept, "farmers markets", ["name", "address", "city", "day", "hours"])).sort(byDay);
+  onEvent({ replace: { markets: merged } });
+  return { place: prof.company, ...prof, requirements: keptReqs, markets: merged, note: "", tookMs: Date.now() - started,
+    work: { searched, read, skills: ["Search", "Extract"], model: MODEL, listed, verified: merged.length, reqListed, reqVerified: keptReqs.length } };
 }
 
 // ---- Operator directory: the companies and associations that run farmers markets in an area ----
@@ -301,6 +338,22 @@ function operatorQueries(area) {
   qs.push(`list of farmers market operators ${area} California`);
   return qs.slice(0, 30);
 }
+// Finds an operator's or vendor's own website with one quick Tavily search, so its logo can be shown.
+// Only a site whose address matches the business name is accepted; review sites and social networks are skipped.
+const GENERIC_SITE = /(yelp|facebook|instagram|linkedin|tiktok|twitter|^x\.com|youtube|tripadvisor|mapquest|google|wikipedia|\.gov$|patch\.com|eventbrite|reddit|nextdoor|pinterest|yellowpages|bbb\.org|chamber|localharvest|voiceofoc|latimes|ocregister|edible|visit|farmersmarketonline|ams\.usda)/;
+async function findSite(o) {
+  try {
+    const r = await tv.search(`${o.name} ${o.area || ""} California official website`, { searchDepth: "basic", maxResults: 5 });
+    const nm = squash(o.name).replace(/&/g, "and").replace(/[^a-z0-9]/g, "");
+    const words = squash(o.name).split(/[^a-z0-9']+/).map((w) => w.replace(/'/g, "")).filter((w) => w.length >= 3 && !/^(the|and|inc|llc|co)$/.test(w));
+    for (const x of r.results || []) {
+      const dom = domainOf(x.url).replace(/^www\./, ""); if (!dom || GENERIC_SITE.test(dom)) continue;
+      const core = dom.split(".").slice(0, -1).join("").replace(/[^a-z0-9]/g, ""); if (core.length < 4) continue;
+      if ((nm.includes(core) && core.length >= nm.length * 0.5) || core.includes(nm.slice(0, 8)) || (words.length >= 2 && words.slice(0, 2).every((w) => core.includes(w)) && /market|farm|food|bak|bread|kitchen/.test(core))) return "https://" + dom;
+    }
+  } catch {}
+  return "";
+}
 const opKey = (n) => squash(n).replace(/\b(inc|llc|co|company|the|corp|corporation)\b/g, "").replace(/[^a-z0-9]/g, "");
 async function operators(area, onBatch = () => {}, kind = "operators") {
   const started = Date.now();
@@ -328,6 +381,8 @@ async function operators(area, onBatch = () => {}, kind = "operators") {
       if (fresh.length) { all.push(...fresh); onBatch(fresh); }
     } catch (err) { console.error("operators batch failed:", err.message); }
   }));
+  const merged = (await mergeDupes(all, kind === "vendors" ? "farmers market vendors" : "farmers market operators", ["name", "area", "website"])).sort((a, b) => (b.website ? 1 : 0) - (a.website ? 1 : 0) || String(a.name).localeCompare(String(b.name)));
+  all.length = 0; all.push(...merged);
   return { place: area, operators: all, markets: [], requirements: [], note: "", tookMs: Date.now() - started,
     work: { searched: pagesRead, read: pagesRead, skills: ["Search"], model: SUGGEST_MODEL, listed, verified: all.length } };
 }
@@ -405,7 +460,13 @@ http.createServer(async (req, res) => {
     res.writeHead(200, { "Content-Type": "application/x-ndjson; charset=utf-8", "Cache-Control": "no-store", "X-Accel-Buffering": "no" });
     try {
       const out = await operators(area, (batch) => res.write(JSON.stringify({ operators: batch }) + "\n"), kind);
-      if (out.operators.length) save(k, out);
+      if (out.operators.length) {
+        res.write(JSON.stringify({ replace: { operators: out.operators } }) + "\n");
+        res.write(JSON.stringify({ step: "Finishing up" }) + "\n");
+        await Promise.all(out.operators.filter((o) => !o.website).slice(0, 60).map(async (o) => { const site = await findSite(o); if (site) { o.website = site; o.siteFound = true; res.write(JSON.stringify({ site: { name: o.name, website: site } }) + "\n"); } }));
+        out.tookMs = Date.now() - (Date.now() - out.tookMs);
+        save(k, out);
+      }
       else { const saved = loadSaved()[key(k)]; if (saved) res.write(JSON.stringify({ operators: saved.operators, saved: true }) + "\n"); }
       res.write(JSON.stringify({ done: true, place: area, tookMs: out.tookMs, work: out.work }) + "\n");
     } catch (err) {
