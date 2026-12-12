@@ -131,7 +131,7 @@
   const LS = "marketpass.checklists", LS_STATE = "marketpass.state", LS_DESK = "marketpass.desk";
   const loadLists = () => { try { return JSON.parse(localStorage.getItem(LS)) || []; } catch { return []; } };
   const storeLists = (l) => { try { localStorage.setItem(LS, JSON.stringify(l)); } catch {} const c = $("#savedCount"); if (c) c.textContent = l.length || ""; };
-  window.saveChecklist = (c) => { const l = loadLists(); l.unshift({ id: Date.now().toString(36), when: new Date().toISOString(), title: c.title, contact: c.contact || "", items: c.items.map((t) => ({ text: t, done: false })) }); storeLists(l); };
+  window.saveChecklist = (c) => { const l = loadLists(); l.unshift({ id: Date.now().toString(36), when: new Date().toISOString(), title: c.title, contact: c.contact || "", forms: c.forms || [], items: c.items.map((t) => ({ text: t, done: false })) }); storeLists(l); };
   const ASKV = ["sell", "open", "ask", "askop"], deskMap = {};
   const EMPTY_DESK = `<div class="mk-empty"><h3>Your checklist appears here</h3><p>Pick a place above. Each step links to the official page it came from, and you can save it as a checklist.</p></div>`;
   try { const k = JSON.parse(localStorage.getItem(LS_DESK)); if (k && !k.html) Object.assign(deskMap, k); } catch {}
@@ -203,6 +203,7 @@
           <header class="saved-head"><div><p class="stat-label">${esc(new Date(c.when).toLocaleDateString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }))}</p><h3 class="mk-name">${esc(c.title)}</h3></div><button type="button" class="btn-quiet" data-del="${esc(c.id)}">Remove</button></header>
           <div class="prog"><i style="width:${c.items.length ? Math.round(100 * n / c.items.length) : 0}%"></i></div><p class="prog-text">${n} of ${c.items.length} done</p>
           <ul class="reqs">${c.items.map((x, i) => `<li class="${x.done ? "ticked" : ""}" role="checkbox" tabindex="0" aria-checked="${x.done}" data-tick="${i}">${esc(x.text)}</li>`).join("")}</ul>
+          ${(c.forms || []).length ? `<p class="stat-label">Attachments</p>${window.formsHtml(c.forms)}` : ""}
           ${c.contact ? `<p class="saved-contact"><strong>Who to ask.</strong> ${esc(c.contact)}</p>` : ""}
         </article>`; }).join("")}</div>`
         : `<div class="mk-empty"><h3>No checklists yet</h3><p>Run a search under Vendors or Market operators, then press Create checklist on the result. It is saved here, on this computer.</p></div>`;
@@ -345,6 +346,26 @@
   // Like the console: today's date under the product name
   $("#brandPlace").textContent = new Date().toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" });
   window.dashState = state; window.goView = go;
+  // ---- Application forms: a list of attachments, and a viewer that shows a PDF form without leaving the app ----
+  const FILE_IC = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M8 13h8"/><path d="M8 17h5"/></svg>';
+  window.formsHtml = (forms) => `<ul class="forms">${forms.map((f) => `<li>
+      <span class="form-ic">${FILE_IC}</span>
+      <div class="form-meta"><strong>${esc(f.title)}</strong><span>${f.pdf ? "PDF form" : "Application page"} · ${esc(f.domain)}${f.official ? " · official" : ""}</span></div>
+      ${f.pdf ? `<button type="button" class="btn small" data-form="${esc(f.url)}" data-title="${esc(f.title)}">View</button>` : `<a class="btn small" href="${esc(f.url)}" target="_blank" rel="noopener">Open</a>`}
+    </li>`).join("")}</ul>`;
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-form]");
+    if (b) {
+      let m = $("#viewer");
+      if (!m) { document.body.insertAdjacentHTML("beforeend", `<div id="viewer" class="viewer" role="dialog" aria-modal="true" aria-label="Application form"><div class="viewer-box"><header><strong id="viewerTitle"></strong><span><a id="viewerOpen" class="btn-quiet" target="_blank" rel="noopener">Open original</a><button type="button" class="chat-x" data-close-viewer aria-label="Close"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></span></header><iframe id="viewerFrame" title="Application form"></iframe></div></div>`); m = $("#viewer"); }
+      $("#viewerTitle").textContent = b.dataset.title || "Application form";
+      $("#viewerOpen").href = b.dataset.form;
+      $("#viewerFrame").src = "/api/file?u=" + encodeURIComponent(b.dataset.form);
+      m.hidden = false; return;
+    }
+    if (e.target.closest("[data-close-viewer]") || e.target.id === "viewer") { $("#viewer").hidden = true; $("#viewerFrame").src = "about:blank"; }
+  });
+  document.addEventListener("keydown", (e) => { const m = $("#viewer"); if (e.key === "Escape" && m && !m.hidden) { m.hidden = true; $("#viewerFrame").src = "about:blank"; } });
   document.querySelectorAll("#seg [data-seg]").forEach((b) => b.addEventListener("click", () => go(b.dataset.seg)));
   storeLists(loadLists());
   let start = "directory";

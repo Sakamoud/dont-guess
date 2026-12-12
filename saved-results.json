@@ -282,31 +282,31 @@
   },
   "what does the farmers market in irvine california require from vendors who want to sell there and who is the manager to apply to": {
     "status": "answered",
-    "answer": "Apply to Mary Ann Senske, who operates Irvine's Certified Farmers Market at Stonegate Elementary, 100 Honors [1] [2].\n- Vendor application: request it from her at 714-733-3167 or info@myoccfm.com [1].\n- Second phone number: the state's market list, dated October 1, 2026, gives (714) 497-5317 for the same market [2].\n- Other Irvine markets: the state list names Trish Harrison at Mariner's Church, (949) 301-9180, and Gina Bauzon at Kaiser Permanente Irvine, (562) 754-2328 [2].\nThe pages do not say what permits, certificates, insurance or fees vendors must have.",
+    "answer": "The City of Irvine's Certified Farmers Market is operated by Mary Ann Senske, and you request a vendor application from her [1].\n- Vendor application: ask Mary Ann Senske at 714-733-3167 or info@myoccfm.com [1].\n- Where and when: Stonegate Elementary, 100 Honors, Sundays 10 a.m. to 2 p.m. [1].\n- The state list names the same manager but a different market phone, (714) 497-5317 [2].\n- Another Irvine market: Mariner's Church, manager Trish Harrison, (949) 301-9180 [2].\n- Another Irvine market: Kaiser Permanente Irvine, manager Gina Bauzon, (562) 754-2328 [2].",
     "sources": [
       {
         "n": 1,
         "title": "Farmers Market | City of Irvine",
         "url": "https://cityofirvine.gov/great-park/farmers-market",
         "domain": "cityofirvine.gov",
-        "snippet": "For questions or to request an application to be a vendor, contact her at 714-733-3167 or"
+        "snippet": "The Certified Farmers Market is operated by Mary Ann Senske."
       },
       {
         "n": 2,
         "title": "Certified Farmers' Markets by County as of October 1, 2026",
         "url": "https://www.cdfa.ca.gov/is/docs/CurrentMrktsCounty.pdf",
         "domain": "cdfa.ca.gov",
-        "snippet": "Stonegate Elementary CFM Stonegate Elementary School 100 Honors, Irvine CA 92620 Mary Ann Senske Sun 10am - 2pm Year-Round (714) 497-5317"
+        "snippet": "Mary Ann Senske Sun 10am - 2pm Year-Round (714) 497-5317"
       }
     ],
     "contact": {
-      "label": "Mary Ann Senske, operator of the Certified Farmers Market at Stonegate Elementary",
+      "label": "Mary Ann Senske, operator of the Certified Farmers Market",
       "value": "714-733-3167 or info@myoccfm.com",
       "href": "mailto:714-733-3167 or info@myoccfm.com"
     },
     "work": {
       "searched": 12,
-      "read": 6,
+      "read": 5,
       "skills": [
         "Search",
         "Extract"
@@ -316,7 +316,43 @@
       "quotesChecked": 2,
       "quotesVerified": 2
     },
-    "savedAt": "2026-12-12T19:17:26.031Z"
+    "ask": [
+      "What permits, certificates and insurance must vendors hold?",
+      "What are the stall and application fees?",
+      "Which phone number for the market is current?",
+      "Are you accepting new vendors now?"
+    ],
+    "forms": [
+      {
+        "title": "Application form",
+        "url": "https://www.cdfa.ca.gov/seniorfarmersmrktnutritionprgm/docs/Farmer_FMNP_Application.pdf",
+        "domain": "cdfa.ca.gov",
+        "pdf": true,
+        "official": true
+      },
+      {
+        "title": "<u>APPLICATION FOR CERTIFIED FARMERS MARKET PERMIT</u>",
+        "url": "https://www.placer.ca.gov/DocumentCenter/View/8985/Certified-Farmers-Market-Application-PDF-Fillable-Form",
+        "domain": "placer.ca.gov",
+        "pdf": false,
+        "official": true
+      },
+      {
+        "title": "Agricultural Sales",
+        "url": "https://cityofirvine.org/building-permits-and-inspections/agricultural-sales",
+        "domain": "cityofirvine.org",
+        "pdf": false,
+        "official": true
+      },
+      {
+        "title": "What Farmers Market Managers Want in Vendor Applications",
+        "url": "https://findhomegrown.com/blog/what-farmers-market-managers-want-vendor-application",
+        "domain": "findhomegrown.com",
+        "pdf": false,
+        "official": false
+      }
+    ],
+    "savedAt": "2026-12-12T19:50:30.165Z"
   },
   "what permits and approvals do i need to open a farmers market in anaheim california and who issues each one": {
     "status": "answered",
@@ -3535,5 +3571,317 @@
       "reqVerified": 3
     },
     "savedAt": "2026-12-12T19:46:06.915Z"
+  },
+  "do i need a sellers permit to sell at a farmers market keep it brief and plain one short sentence then at most 3 checklist lines of under 14 words each and at most 2 questions to ask": {
+    "status": "answered",
+    "answer": "It depends on what you sell [1].\n- Merchandise or handcrafted items: seller's permit generally required [1].\n- Only fresh produce or cold food \"to go\": no permit needed [1].\n- Temporary location: register for a sub-permit with CDTFA [1].",
+    "sources": [
+      {
+        "n": 1,
+        "title": "Sellers and Vendors - Publication 111, Operators of Swap Meets, Flea Markets, or Special Events",
+        "url": "https://cdtfa.ca.gov/formspubs/pub111/sellers-and-vendors.htm",
+        "domain": "cdtfa.ca.gov",
+        "snippet": "People who sell new or used merchandise in California, including handcrafted items, are generally required to hold a seller's permit."
+      }
+    ],
+    "contact": {
+      "label": "CDTFA Customer Service Center",
+      "value": "1-800-400-7115 (TTY:711)",
+      "href": "tel:18004007115711"
+    },
+    "work": {
+      "searched": 12,
+      "read": 6,
+      "skills": [
+        "Search",
+        "Extract"
+      ],
+      "official": 6,
+      "model": "claude-fable-5-2",
+      "quotesChecked": 1,
+      "quotesVerified": 1
+    },
+    "ask": [
+      "Does my product mix require a seller's permit?",
+      "Does my market need form CDTFA-410-D from me?"
+    ],
+    "savedAt": "2026-12-12T19:46:22.731Z"
+  },
+  "company indian wells farmers market": {
+    "place": "Indian Wells Farmers Market",
+    "company": "Indian Wells Farmers Market",
+    "website": "",
+    "phone": "",
+    "email": "",
+    "apply": "",
+    "requirements": [],
+    "markets": [
+      {
+        "name": "Indian Well Certified Farmer's Market",
+        "address": "44-175 Washington Street, Indian Wells, 92210",
+        "city": "Indian Wells",
+        "day": "Thursday",
+        "hours": "8am-2pm",
+        "season": "Oct 22 - May 31",
+        "manager": "Christiana Green",
+        "phone": "(951) 551-6233",
+        "email": "",
+        "apply": "",
+        "source": 1,
+        "quote": "Location: 44-175 Washington Street, Indian Wells, 92210. Market manager: Christiana Green. Phone: (951) 551-6233.",
+        "sourceTitle": "Indian Well Certified Farmer's Market - The California Market",
+        "sourceUrl": "https://thecaliforniamarket.com/market/indian-well-certified-farmer-s-market",
+        "sourceDomain": "thecaliforniamarket.com",
+        "official": false
+      }
+    ],
+    "note": "",
+    "tookMs": 15900,
+    "work": {
+      "searched": 8,
+      "read": 4,
+      "skills": [
+        "Search",
+        "Extract"
+      ],
+      "model": "claude-fable-5-2",
+      "listed": 6,
+      "verified": 1,
+      "reqListed": 0,
+      "reqVerified": 0
+    },
+    "savedAt": "2026-12-12T19:46:32.123Z"
+  },
+  "how does a vendor apply to sell at irvine cfm in irvine california who runs it and what paperwork is required": {
+    "status": "handoff",
+    "reason": "missing",
+    "headline": "Operator and paperwork not stated",
+    "handoffReason": "The pages don't name who runs the Saturday Irvine CFM or list any vendor paperwork. The city page describes a Sunday market at a different site.",
+    "sources": [
+      {
+        "n": 1,
+        "title": "California WIC Authorized Farmers' Market List - CDPH",
+        "url": "https://www.cdph.ca.gov/Programs/CFH/DWICSN/CDPH%20Document%20Library/FarmersMarkets/WICAuthorizedMarkets.pdf",
+        "domain": "cdph.ca.gov",
+        "snippet": "Irvine CFM. 0 BONITA CYN & TURTLE. RD. Irvine. Saturday. 08:00 AM"
+      },
+      {
+        "n": 2,
+        "title": "Farmers Market | City of Irvine",
+        "url": "https://cityofirvine.gov/great-park/farmers-market",
+        "domain": "cityofirvine.gov",
+        "snippet": "The Certified Farmers Market is operated by Mary Ann Senske."
+      }
+    ],
+    "work": {
+      "searched": 12,
+      "read": 4,
+      "skills": [
+        "Search",
+        "Extract"
+      ],
+      "official": 6,
+      "model": "claude-fable-5-2",
+      "quotesChecked": 2,
+      "quotesVerified": 2
+    },
+    "ask": [
+      "Who operates the Saturday Irvine CFM at Bonita Canyon?",
+      "How do I get a vendor application?",
+      "What permits, certificates and insurance must a vendor hold?",
+      "What are the stall fees?"
+    ],
+    "savedAt": "2026-12-12T19:47:11.489Z"
+  },
+  "what do i need to sell food at a farmers market in orange county and how do i apply": {
+    "status": "answered",
+    "answer": "Food vendors at an Orange County market need a Temporary Food Facility (TFF) permit from the OC Health Care Agency. [1]\n- TFF permit, Site-Specific type for certified farmers markets: OC Health Care Agency, apply online; $179 for prepackaged food or sampling, $217 for unpackaged food. These fees were listed until June 30, 2026, so may be out of date. [1]\n- Timing: vendors may apply after the market's Event Organizer application is approved. [1]\n- Home-made (cottage) food: Class A registration or Class B permit from OC Health Care Agency, plus the booth permit. [2]\n- Market space: for Orange County Farm Bureau markets, apply to the Farm Bureau; contact Casey Anderson at (949) 301-9180. [3]",
+    "sources": [
+      {
+        "n": 1,
+        "title": "Food Booths / Temporary Food Facilities at Events | Orange County California - Health Care Agency",
+        "url": "https://www.ochealthinfo.com/services-programs/environmental-health/food-safety-programs/food-booths-temporary-food-facilities",
+        "domain": "ochealthinfo.com",
+        "snippet": "Site-Specific permits are for Certified Farmer's Markets and swap meets."
+      },
+      {
+        "n": 2,
+        "title": "Cottage Food Operations (CFO) | Orange County California - Health Care Agency",
+        "url": "https://www.ochealthinfo.com/services-programs/environmental-health/food-safety-programs/cottage-food",
+        "domain": "ochealthinfo.com",
+        "snippet": "Class A requires the operator to register with the local health department."
+      },
+      {
+        "n": 3,
+        "title": "Vendors | Tustin, CA",
+        "url": "https://www.tustinca.org/1557/Vendors",
+        "domain": "tustinca.org",
+        "snippet": "Non-farmer vendors may apply and are selected to participate based on several factors"
+      }
+    ],
+    "contact": {
+      "label": "Orange County Health Care Agency",
+      "value": "(714) 433-6000",
+      "href": "tel:7144336000"
+    },
+    "work": {
+      "searched": 12,
+      "read": 6,
+      "skills": [
+        "Search",
+        "Extract"
+      ],
+      "official": 6,
+      "model": "claude-fable-5-2",
+      "quotesChecked": 4,
+      "quotesVerified": 4
+    },
+    "ask": [
+      "What is the current Temporary Food Facility permit fee?",
+      "Do I need a seller's permit or insurance to sell here?",
+      "Do I need a certified producer's certificate for my products?",
+      "How do I apply to markets not run by the Farm Bureau?"
+    ],
+    "forms": [
+      {
+        "title": "Certified Producer Certificates as of December 1, 2026",
+        "url": "https://www.cdfa.ca.gov/is/i_&_c/pdfs/CFM-CertifiedProducersByCounty.pdf",
+        "domain": "cdfa.ca.gov",
+        "pdf": true,
+        "official": true
+      },
+      {
+        "title": "Registered Distributors",
+        "url": "https://www.cdfa.ca.gov/AHFSS/AnimalCare/docs/Registered_Distributors.pdf",
+        "domain": "cdfa.ca.gov",
+        "pdf": true,
+        "official": true
+      },
+      {
+        "title": "https://www.orangehomegrown.org/_files/ugd/32e1ae_3908412f119d49ba9b6d525ffc96d980.pdf",
+        "url": "https://www.orangehomegrown.org/_files/ugd/32e1ae_3908412f119d49ba9b6d525ffc96d980.pdf",
+        "domain": "orangehomegrown.org",
+        "pdf": true,
+        "official": false
+      },
+      {
+        "title": "Food Vendor Application",
+        "url": "https://www.ocfarmbureau.org/food-vendor-application",
+        "domain": "ocfarmbureau.org",
+        "pdf": false,
+        "official": false
+      }
+    ],
+    "savedAt": "2026-12-12T19:49:42.260Z"
+  },
+  "operators orange county": {
+    "place": "Orange County",
+    "operators": [
+      {
+        "name": "Dreamers Markets",
+        "area": "Orange County, Newport Beach, Tustin",
+        "about": "Runs more than 70 markets a year, including a small set of venues in Orange County.",
+        "website": "https://www.dreamersmarkets.com",
+        "source": 1,
+        "quote": "\"Dreamers Markets in OC\" is not one place — it is a small set of venues we return to",
+        "sourceUrl": "https://www.dreamersmarkets.com/blog/best-vendor-markets-orange-county",
+        "sourceDomain": "dreamersmarkets.com"
+      },
+      {
+        "name": "McGlynn Events, Inc",
+        "area": "Orange County, California",
+        "about": "Has managed certified farmers' markets across the Orange County area since 2008.",
+        "website": "https://myoccfm.com",
+        "source": 3,
+        "quote": "Since 2008, McGlynn Events, Inc has been managing certified farmers’ markets throughout the Orange County area.",
+        "sourceUrl": "https://myoccfm.com/who-we-are",
+        "sourceDomain": "myoccfm.com"
+      },
+      {
+        "name": "My OC Certified Farmers Markets",
+        "area": "Orange County, CA",
+        "about": "Operates multiple farmers markets in Orange County, connecting to more than 200 vendors.",
+        "website": "https://myoccfm.com",
+        "source": 8,
+        "quote": "My OC Certified Farmers Markets operate multiple farmers markets in Orange County, CA.",
+        "sourceUrl": "https://myoccfm.com/our-mission-and-strategy",
+        "sourceDomain": "myoccfm.com"
+      },
+      {
+        "name": "Orange County Farm Bureau",
+        "area": "Orange County, California",
+        "about": "Runs nine farmers' markets in Orange County.",
+        "website": "https://www.ocfarmbureau.org",
+        "source": 2,
+        "quote": "Orange County Farm Bureau only allows agricultural products, food, and handmade crafts to be sold at the organization’s nine farmers’ markets.",
+        "sourceUrl": "https://www.ocfarmbureau.org/sell-at-farmer-s-markets",
+        "sourceDomain": "ocfarmbureau.org"
+      },
+      {
+        "name": "Orange Home Grown Foundation",
+        "area": "Orange, California",
+        "about": "Runs the Orange Home Grown Farmers and Artisans Market in Orange.",
+        "website": "https://www.orangehomegrown.org",
+        "source": 4,
+        "quote": "When you choose to shop at the Orange Home Grown Farmers and Artisans market you are not only using your dollars to support small local family farmers and artisans",
+        "sourceUrl": "https://www.orangehomegrown.org/ohg-farmers-market",
+        "sourceDomain": "orangehomegrown.org"
+      },
+      {
+        "name": "Surf City Nights",
+        "area": "Huntington Beach, Orange County",
+        "about": "Runs a weekly Tuesday street fair and certified farmers market in Huntington Beach.",
+        "website": "www.hbdowntown.com",
+        "source": 1,
+        "quote": "Surf City Nights is a Weekly Street Fair and Certified Farmers Market",
+        "sourceUrl": "https://www.orangecounty.net/html/shop-produce.html",
+        "sourceDomain": "orangecounty.net"
+      },
+      {
+        "name": "Bodhi Buddharealm Society",
+        "area": "Santa Ana, Orange County",
+        "about": "Runs the Bodhi Buddharealm Society Farmers Market in Santa Ana on Friday evenings.",
+        "website": "",
+        "source": 2,
+        "quote": "Bodhi Buddharealm Society Farmers Market: Fridays from 5 to 11 p.m., year round.",
+        "sourceUrl": "https://rob.scott@patch.com/california/orange-county/orange-county-farmers-market-guide-2026-where-go-what-know",
+        "sourceDomain": "patch.com"
+      },
+      {
+        "name": "Farmakis Farms",
+        "area": "San Juan Capistrano, Orange County",
+        "about": "Operates a certified farmers market at its San Juan Capistrano farm location on Fridays.",
+        "website": "",
+        "source": 3,
+        "quote": "Farmakis Farms Certified Farmers' Market 29932 Camino Capistrano, San Juan Capistrano",
+        "sourceUrl": "https://www.cdfa.ca.gov/is/docs/CurrentMrktsCounty.pdf",
+        "sourceDomain": "cdfa.ca.gov"
+      },
+      {
+        "name": "Southland Farmers' Market Association",
+        "area": "Orange County, California",
+        "about": "Affiliated with the Anaheim Kaiser Permanente certified farmers market.",
+        "website": "",
+        "source": 1,
+        "quote": "Affiliated with Southland Farmers' Market Association.",
+        "sourceUrl": "https://www.orangecounty.net/html/shop-produce.html",
+        "sourceDomain": "orangecounty.net"
+      }
+    ],
+    "markets": [],
+    "requirements": [],
+    "note": "",
+    "tookMs": 9753,
+    "work": {
+      "searched": 25,
+      "read": 25,
+      "skills": [
+        "Search"
+      ],
+      "model": "claude-haiku-5-5",
+      "listed": 13,
+      "verified": 9
+    },
+    "savedAt": "2026-12-12T19:49:50.664Z"
   }
 }

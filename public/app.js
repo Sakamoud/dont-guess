@@ -204,13 +204,14 @@
   const sourcesRow = (src, highlight) => src.length ? `<details class="row srcs"><summary>Where this comes from · ${plural(src.length, "official page")}</summary>${records(src, highlight)}</details>` : "";
 
   // The button carries everything the saved checklist needs, so it still works after a refresh
+  const formsRow = (d) => (d.forms || []).length ? `<section class="row"><p class="label">Applications and forms</p>${window.formsHtml ? window.formsHtml(d.forms) : ""}</section>` : "";
   const saveRow = (d) => {
     const clean = (t) => t.replace(/\s*\[\d+\]/g, "").replace(/\s+([.,])/g, "$1").trim();
     const lines = String(d.answer || "").split(/\n+/).map((x) => x.trim()).filter((x) => /^[-•]\s+/.test(x)).map((x) => clean(x.replace(/^[-•]\s+/, "")));
     const items = [...lines, ...(d.ask || []).map((q) => "Ask: " + q)];
     if (!items.length) return "";
-    const pack = { title: shownTitle, items, contact: d.contact && d.contact.value ? `${d.contact.label}: ${d.contact.value}` : "" };
-    return `<section class="row save-row"><button type="button" class="btn btn-save" data-save="${esc(JSON.stringify(pack))}">Create checklist</button><span class="save-hint">${plural(items.length, "step")} · saved on this computer so you can tick them off</span></section>`;
+    const pack = { title: shownTitle, items, contact: d.contact && d.contact.value ? `${d.contact.label}: ${d.contact.value}` : "", forms: d.forms || [] };
+    return `<section class="row save-row"><button type="button" class="btn btn-save" data-save="${esc(JSON.stringify(pack))}">Create checklist</button><span class="save-hint">${plural(items.length, "step")}${(d.forms || []).length ? ` and ${plural(d.forms.length, "form")}` : ""} · saved on this computer</span></section>`;
   };
   desk.addEventListener("click", (e) => {
     const b = e.target.closest(".btn-save"); if (b && window.saveChecklist) { window.saveChecklist(JSON.parse(b.dataset.save)); b.closest(".save-row").innerHTML = `<span class="saved-ok">Saved to My checklists</span><button type="button" class="btn btn-open-saved">Open My checklists</button>`; if (window.keepDesk) window.keepDesk(); return; }
@@ -223,6 +224,7 @@
       question, when, no,
       body: `<section class="row"><p class="label">What you need</p>${renderAnswer(d.answer, src)}</section>
              ${askRow(d, "Still to ask")}
+             ${formsRow(d)}
              ${saveRow(d)}
              ${contactRow(d)}
              ${sourcesRow(src, true)}
@@ -244,6 +246,7 @@
                ${claims ? `<ul class="claims">${claims}</ul>` : ""}
              </section>
              ${askRow(d, "Your checklist: ask the office")}
+             ${formsRow(d)}
              ${saveRow(d)}
              ${contactRow(d)}
              ${sourcesRow(src, false)}

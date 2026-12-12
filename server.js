@@ -114,7 +114,33 @@ async function ask(model, question, pages) {
   return JSON.parse(text);
 }
 
+// ---- Application forms: the actual forms and application pages for the question, found with Tavily ----
+const allowedFiles = new Set();
+async function findForms(question) {
+  try {
+    const q = String(question).replace(/\((Asked by|Keep it brief)[^)]*\)/g, "").replace(/List everything in one checklist:[^?]*\?*/i, "").trim().slice(0, 240);
+    const isOfficial = (u) => OFFICIAL.some((d) => domainOf(u) === d || domainOf(u).endsWith("." + d)) || /\.gov$/.test(domainOf(u));
+    const found = await Promise.all([
+      tv.search(`${q} application form PDF`, { searchDepth: "basic", maxResults: 8 }).catch(() => ({ results: [] })),
+      tv.search(`${q} permit application form`, { searchDepth: "basic", maxResults: 6, includeDomains: OFFICIAL }).catch(() => ({ results: [] }))
+    ]);
+    const seen = new Set();
+    const list = found.flatMap((f) => f.results || []).filter((r) => r.url && /^https:/.test(r.url) && !seen.has(r.url) && seen.add(r.url))
+      .filter((r) => /applic|\bforms?\b|permit|packet|checklist|registration/i.test((r.title || "") + " " + r.url) && !/certificates as of|registered distributors|\blist of\b|directory|agenda|minutes/i.test(r.title || "") && !GENERIC_SITE.test(domainOf(r.url).replace(/\.gov$/, "")))
+      .map((r) => { const pdf = /\.pdf(\?|$)/i.test(r.url), official = isOfficial(r.url);
+        return { title: String(/^https?:|^www\./i.test(r.title || "") || !r.title ? (pdf ? "Application form" : "Application page") : r.title).replace(/<[^>]+>/g, "").replace(/\s*[|–-]\s*[^|–-]{0,40}$/, "").slice(0, 90), url: r.url, domain: domainOf(r.url), pdf, official,
+          score: (pdf ? 2 : 0) + (official ? 3 : 0) + (/applic/i.test((r.title || "") + r.url) ? 2 : 0) + (r.score || 0) }; })
+      .filter((f) => f.official || f.pdf || (/applic/i.test(f.title) && !/^(what|how|why|tips|\d+)\b|guide|want/i.test(f.title)))
+      .sort((a, b) => b.score - a.score).slice(0, 4).map(({ score, ...f }) => f);
+    list.forEach((f) => allowedFiles.add(f.url));
+    return list;
+  } catch (err) { console.error("forms failed:", err.message); return []; }
+}
 async function answer(question, role) {
+  const [out, forms] = await Promise.all([answerCore(question, role), findForms(question)]);
+  return { ...out, forms };
+}
+async function answerCore(question, role) {
   const { pages, searched, read } = await gather(question);
   const work = { searched, read, skills: ["Search", "Extract"], official: pages.filter((p) => p.official).length };
   if (!pages.length) {
@@ -529,6 +555,21 @@ http.createServer(async (req, res) => {
       if (sv) replay(sv); else line({ error: true });
     }
     return res.end();
+  }
+
+  // Shows a PDF form inside the app. Only files this server itself listed as forms can be opened.
+  if (req.method === "GET" && url.pathname === "/api/file") {
+    const u = String(url.searchParams.get("u") || "");
+    if (!allowedFiles.has(u)) return send(res, 403, '{"error":"not listed"}');
+    try {
+      const r = await fetch(u, { signal: AbortSignal.timeout(15000), headers: { "User-Agent": "Mozilla/5.0 (MarketPass form viewer)" } });
+      const type = r.headers.get("content-type") || "";
+      if (!r.ok || !/pdf/i.test(type)) return send(res, 415, '{"error":"not a pdf"}');
+      const buf = Buffer.from(await r.arrayBuffer());
+      if (buf.length > 25 * 1024 * 1024) return send(res, 413, '{"error":"too large"}');
+      res.writeHead(200, { "Content-Type": "application/pdf", "Content-Disposition": "inline", "Cache-Control": "private, max-age=600", "X-Content-Type-Options": "nosniff" });
+      return res.end(buf);
+    } catch { return send(res, 502, '{"error":"failed"}'); }
   }
 
   if (req.method === "GET" && url.pathname === "/api/suggest") {

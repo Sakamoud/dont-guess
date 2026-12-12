@@ -28,13 +28,14 @@
     const ask = d.ask || [], src = d.sources || [];
     const ok = d.status === "answered";
     const items = [...bullets, ...ask.map((x) => "Ask: " + x)];
-    const pack = { title: q.length > 70 ? q.slice(0, 67) + "…" : q, items, contact: d.contact && d.contact.value ? `${d.contact.label}: ${d.contact.value}` : "" };
+    const pack = { title: q.length > 70 ? q.slice(0, 67) + "…" : q, items, contact: d.contact && d.contact.value ? `${d.contact.label}: ${d.contact.value}` : "", forms: d.forms || [] };
     const row = (t) => { const m = t.match(/^([^:]{3,60}):\s+(.+)$/); return m ? `<li><strong>${esc(m[1])}</strong><span>${esc(m[2].charAt(0).toUpperCase() + m[2].slice(1))}</span></li>` : `<li><span>${esc(t)}</span></li>`; };
     return `<article class="chat-a">
       ${ok ? lead.map((p) => `<p>${esc(p)}</p>`).join("") : `<p><strong>${d.reason === "conflict" ? "Two official pages disagree" : "This isn't published online"}</strong></p><p>${esc(d.handoffReason || "")}</p>`}
       ${bullets.length ? `<ul class="reqs plain">${bullets.map(row).join("")}</ul>` : ""}
       ${ask.length ? `<p class="chat-label">Ask the office</p><ul class="reqs plain ask-list">${ask.map((x) => `<li><span>${esc(x)}</span></li>`).join("")}</ul>` : ""}
       ${pack.contact ? `<p class="chat-contact"><strong>Who to ask.</strong> ${esc(pack.contact)}</p>` : ""}
+      ${(d.forms || []).length && window.formsHtml ? `<p class="chat-label">Applications and forms</p>${window.formsHtml(d.forms.slice(0, 3))}` : ""}
       <footer class="chat-foot">
         ${items.length ? `<button type="button" class="btn-save small" data-save="${esc(JSON.stringify(pack))}">Create checklist</button>` : "<span></span>"}
         ${src.length ? `<p class="chat-src">Sources: ${src.filter((s, i, a) => a.findIndex((x) => (x.domain || x.title) === (s.domain || s.title)) === i).slice(0, 3).map((s) => `<a href="${esc(/^https?:/.test(s.url) ? s.url : "#")}" target="_blank" rel="noopener">${esc(s.domain || s.title)}</a>`).join(" · ")}</p>` : ""}
