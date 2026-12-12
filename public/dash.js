@@ -91,8 +91,8 @@
     chips.hidden = d.markets.length < 2;
     chips.innerHTML = ["All", ...days].map((x) => `<button type="button" class="chip" aria-pressed="${x === state.day}" data-day="${x}">${x === "All" ? "" : `<span class="daydot d-${x.slice(0, 3).toLowerCase()}"></span>`}${x === "All" ? "All" : x.slice(0, 3)} · ${x === "All" ? d.markets.length : d.markets.filter((m) => dayKey(m.day) === x).length}</button>`).join("");
     box.innerHTML = d.markets.length
-      ? `<div class="mk-grid">${list.map(card).join("")}</div>
-         ${d.note ? `<p class="mk-note"><strong>What the pages don't cover.</strong> ${esc(d.note)}</p>` : ""}
+      ? `${d.note ? `<p class="mk-note"><strong>Needs a person</strong>${esc(d.note)}</p>` : ""}
+         <div class="mk-grid">${list.map(card).join("")}</div>
          <p class="mk-work">Tavily ${esc(d.work.skills.join(" + "))} · ${d.work.searched} results found, ${d.work.read} pages read · ${d.work.verified} of ${d.work.listed} listings matched to the source text${d.saved ? " · saved result" : ` · ${(d.tookMs / 1000).toFixed(1)}s`}</p>`
       : `<div class="mk-empty"><h3>No market on record for ${esc(d.place)}</h3><p>The public lists Tavily read don't show a certified farmers market there. ${esc(d.note)}</p><p>Try the county name, or ask the County Agricultural Commissioner's office.</p></div>`;
   }
@@ -126,5 +126,7 @@
   };
 
   box.innerHTML = `<div class="mk-empty"><h3>Start with a place</h3><p>Type a California city or county above. You get each market's day, hours, manager and phone, with the line from the public list that proves it.</p></div>`;
+  // Like the console: today's date under the product name
+  $("#brandPlace").textContent = new Date().toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" });
   go("find");
 })();

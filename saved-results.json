@@ -457,9 +457,9 @@
         "hours": "10am - 2pm",
         "season": "Year-Round",
         "manager": "Mary Ann Senske",
-        "phone": "(714) 497-5317",
+        "phone": "714-733-3167",
         "email": "info@myoccfm.com",
-        "apply": "Contact Mary Ann Senske at 714-733-3167 or info@myoccfm.com to request a vendor application",
+        "apply": "Contact Mary Ann Senske at 714-733-3167 or info@myoccfm.com to request a vendor application.",
         "source": 1,
         "quote": "Stonegate Elementary CFM Stonegate Elementary School 100 Honors, Irvine CA 92620 Mary Ann Senske Sun 10am - 2pm Year-Round (714) 497-5317",
         "sourceTitle": "Certified Farmers' Markets by County as of October 1, 2026",
@@ -468,8 +468,8 @@
         "official": true
       }
     ],
-    "note": "No page lists vendor requirements or stall fees, and only the Stonegate market's page says how to apply; the sources also disagree on that market's phone (state list: (714) 497-5317; city page: 714-733-3167), and older pages still place it at Great Park.",
-    "tookMs": 9678,
+    "note": "No page lists vendor requirements, stall fees or email contacts for the Kaiser Permanente and Mariner's Church markets, and the sources give two different phone numbers for the Stonegate market (714-733-3167 on the city page, (714) 497-5317 on the state list).",
+    "tookMs": 10162,
     "work": {
       "searched": 11,
       "read": 6,
@@ -481,7 +481,7 @@
       "listed": 3,
       "verified": 3
     },
-    "savedAt": "2026-12-12T18:39:49.848Z"
+    "savedAt": "2026-12-12T18:57:15.193Z"
   },
   "markets santa ana": {
     "place": "Santa Ana",
