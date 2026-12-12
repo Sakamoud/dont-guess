@@ -12,7 +12,7 @@
     catch { return s.domain || ""; }
   };
 
-  const STEPS = ["Tavily searches official sites", "Tavily extracts the pages", "Claude answers from the text only", "Every quote is checked word for word"];
+  const STEPS = ["Searching official pages", "Reading the pages", "Writing the answer from that text only", "Checking every quote word for word"];
   const form = $("#askForm"), input = $("#q"), btn = $("#askBtn"), desk = $("#result"), examples = $("#examples");
   const filed = $("#filed"), filedList = $("#filedList"), status = $("#status");
   const slips = []; // finished slips, so earlier answers and refusals stay reachable
@@ -36,16 +36,16 @@
   form.addEventListener("submit", (e) => { e.preventDefault(); ask(input.value); });
   // The two doors: a manager applies to the city, a vendor applies to the manager. Each door asks the matching question for the city typed.
   const DOORS = {
-    manager: (city) => `What permits and approvals do I need to open a farmers market in ${city}, California, and who issues each one?`,
+    manager: (city, site) => `What does the City of ${city}, California require from a market operator${site ? ` (${site})` : ""} to open a new farmers market there, and who issues each permit?`,
     vendor: (city) => `What does the farmers market in ${city}, California require from vendors who want to sell there, and who is the manager to apply to?`
   };
   $("#doorForm").addEventListener("submit", (e) => {
     e.preventDefault();
     const city = $("#city").value.trim(); if (!city) { $("#city").focus(); return; }
     const view = document.body.dataset.view;
-    if (view === "find") { if (window.findMarkets) window.findMarkets(city); return; }
+    if (view === "find" || view === "company") { if (window.findMarkets) window.findMarkets(view, city); return; }
     const role = view === "open" ? "manager" : "vendor";
-    ask(DOORS[role](city), role);
+    ask(DOORS[role](city, ($("#site").value || "").trim()), role);
   });
   window.askDesk = ask;
 
@@ -65,7 +65,7 @@
     return `<div class="slip-wrap enter"><article class="slip ${extraClass}">
       <header class="slip-head">
         <div class="slip-meta">
-          <p class="slip-title">Answer on record</p>
+          <p class="slip-title">Answer</p>
           <p>${no ? "No. " + String(no).padStart(3, "0") + " · " : ""}${esc(when || stampTime())}</p>
           <p>${esc(C.place)}</p>
         </div>
@@ -113,17 +113,13 @@
     if (window.matchMedia("(max-width: 900px)").matches) desk.scrollIntoView({ block: "start" }); else window.scrollTo({ top: 0 });
     status.textContent = "Checking the record";
 
-    desk.innerHTML = slip({
-      question, when, no,
-      body: `<section class="row"><p class="label">Checking the record</p><ol class="print">` + STEPS.map((s, i) =>
-        `<li data-state="${i === 0 ? "active" : "pending"}"><span>${esc(s)}</span><span class="leader"></span><span class="st"></span></li>`).join("") + `</ol></section>`
-    });
-    const lines = [...desk.querySelectorAll(".print li")];
+    desk.innerHTML = slip({ question, when, no, body: `<section class="row">${window.loaderHtml ? window.loaderHtml(STEPS[0]) : ""}</section>` });
+    const lines = [];
     let at = 0;
     const tick = setInterval(() => {
-      if (at >= lines.length - 1) return; // the last line stays "working" until the answer arrives
-      lines[at].dataset.state = "done"; at += 1; lines[at].dataset.state = "active";
-    }, 2600);
+      if (at >= STEPS.length - 1) return;
+      at += 1; if (window.loaderSay) window.loaderSay(desk, STEPS[at]);
+    }, 5000);
 
     try {
       const [res] = await Promise.all([

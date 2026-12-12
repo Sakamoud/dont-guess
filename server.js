@@ -38,7 +38,7 @@ const PLACE = "California";
 // Official sources for this county: the county health agency, the county, the state, and the cities.
 const OFFICIAL = ["ochealthinfo.com", "ocgov.com", "ocagcomm.com", "cdfa.ca.gov", "cdph.ca.gov", "cdtfa.ca.gov", "ca.gov", "cityofirvine.org", "anaheim.net", "santa-ana.org", "newportbeachca.gov", "huntingtonbeachca.gov", "costamesaca.gov", "cityoforange.org", "tustinca.org", "fullertonca.gov", "lagunabeachcity.net"];
 
-const SYSTEM = `You are "Don't Guess", one front door for farmers market permits in California. Every city and county runs this differently, and you show each one's process in the same plain format.
+const SYSTEM = `You are "MarketPass", one front door for farmers market permits in California. Every city and county runs this differently, and you show each one's process in the same plain format.
 
 How it works on the ground, for organizing your answer only (still state nothing the excerpts do not say): a market MANAGER or operating company applies to the city, and usually the county, to open a market. VENDORS then apply to that manager, and carry their own paperwork such as a county health permit, a certified producer's certificate, a seller's permit and insurance. A question from a manager is about what the manager must obtain. A question from a vendor is about what the vendor must hold and where to apply.
 
@@ -73,18 +73,18 @@ const SCHEMA = {
 const squash = (t) => String(t || "").toLowerCase().replace(/[\s ]+/g, " ").replace(/[“”]/g, '"').replace(/[‘’]/g, "'").trim();
 const domainOf = (u) => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return ""; } };
 
-async function gather(question, cap = 6000) {
+async function gather(question, cap = 6000, openOnly = false) {
   // Tavily search: find the pages. Then Tavily extract: read the best ones in full, ranked against the question.
   // Two searches at once: the open web, and the same question limited to official government sites.
   const [open, official] = await Promise.all([
-    tv.search(`${question} ${PLACE}`, { searchDepth: "advanced", maxResults: 6 }),
-    tv.search(question, { searchDepth: "advanced", maxResults: 6, includeDomains: OFFICIAL }).catch(() => ({ results: [] }))
+    tv.search(`${question} ${PLACE}`, { searchDepth: "advanced", maxResults: openOnly ? 8 : 6 }),
+    openOnly ? Promise.resolve({ results: [] }) : tv.search(question, { searchDepth: "advanced", maxResults: 6, includeDomains: OFFICIAL }).catch(() => ({ results: [] }))
   ]);
   const isOfficial = (u) => OFFICIAL.some((d) => domainOf(u) === d || domainOf(u).endsWith("." + d)) || /\.gov$/.test(domainOf(u));
   const seen = new Set();
   const all = [...(official.results || []), ...(open.results || [])].filter((r) => r.url && !seen.has(r.url) && seen.add(r.url));
   const found = { results: all };
-  const results = all.sort((a, b) => (isOfficial(b.url) - isOfficial(a.url)) || ((b.score || 0) - (a.score || 0))).slice(0, 6);
+  const results = all.sort((a, b) => (openOnly ? 0 : isOfficial(b.url) - isOfficial(a.url)) || ((b.score || 0) - (a.score || 0))).slice(0, 6);
   let extracted = {};
   try {
     const ex = await tv.extract(results.map((r) => r.url), { query: question, chunksPerSource: 5, format: "markdown" });
@@ -201,6 +201,74 @@ async function markets(place) {
     work: { searched, read, skills: ["Search", "Extract"], model, listed: listed.length, verified: kept.length } };
 }
 
+// ---- Company finder: the markets one operating company runs, and what it asks of vendors ----
+const COMPANY_SYSTEM = `You build a profile of one farmers market operating company in California for vendors who want to sell at its markets, from numbered excerpts of public web pages (mostly the company's own website and application forms).
+
+Rules:
+1. List only markets the excerpts show this company runs. One entry per market. Skip other companies' markets.
+2. Fill a field only with what an excerpt states. Leave it as an empty string otherwise. Never guess a day, hours, a manager, a phone or an address.
+3. Each market's "quote" must be copied character for character from one excerpt (under 200 characters) and must contain the market's name or its address. A program checks it and drops the market if it does not match.
+4. "requirements" are what the company asks of vendors before they can sell (permits, insurance, certificates, fees, forms). One short plain sentence each, at most 8. Each needs a "quote" copied exactly from an excerpt; unmatched ones are dropped.
+5. "apply" is one sentence on how a vendor applies (form, email, phone, portal), only if an excerpt says so. "website", "phone" and "email" are the company's own, only if stated.
+6. "note" is one plain sentence on what the pages do not cover. Empty if nothing is missing.
+7. At most 20 markets. "day" is the full weekday name; if a market runs on two days, give the first and put the other in "season".`;
+const COMPANY_SCHEMA = {
+  type: "object", additionalProperties: false, required: ["company", "website", "phone", "email", "apply", "requirements", "markets", "note"],
+  properties: {
+    company: { type: "string" }, website: { type: "string" }, phone: { type: "string" }, email: { type: "string" }, apply: { type: "string" }, note: { type: "string" },
+    requirements: { type: "array", items: { type: "object", additionalProperties: false, required: ["text", "source", "quote"],
+      properties: { text: { type: "string" }, source: { type: "integer" }, quote: { type: "string" } } } },
+    markets: MARKETS_SCHEMA.properties.markets
+  }
+};
+async function company(name) {
+  const started = Date.now();
+  const { pages, searched, read } = await gather(`${name} farmers markets locations days hours and vendor application requirements`, 9000, true);
+  const excerpts = pages.map((p) => `<source n="${p.n}" url="${p.url}" title="${p.title.replace(/"/g, "'")}">\n${p.text}\n</source>`).join("\n\n");
+  const call = (model) => claude.messages.create({
+    model, max_tokens: 12000, system: COMPANY_SYSTEM,
+    output_config: { effort: "low", format: { type: "json_schema", schema: COMPANY_SCHEMA } },
+    messages: [{ role: "user", content: `Company: ${name}\n\nExcerpts from public pages:\n\n${excerpts}` }]
+  });
+  let res, model = MODEL;
+  try { res = await call(MODEL); if (res.stop_reason !== "end_turn") throw new Error(res.stop_reason); }
+  catch (err) { console.error("company: backup model:", err.message); model = BACKUP_MODEL; res = await call(BACKUP_MODEL); }
+  const out = JSON.parse(res.content.filter((b) => b.type === "text").map((b) => b.text).join(""));
+  const byN = new Map(pages.map((p) => [p.n, p]));
+  const proven = (x) => { const p = byN.get(x.source); return p && x.quote && squash(p.text).includes(squash(x.quote)); };
+  const src = (x) => { const p = byN.get(x.source); return { ...x, sourceTitle: p.title, sourceUrl: p.url, sourceDomain: p.domain, official: p.official }; };
+  const listed = out.markets || [], reqs = out.requirements || [];
+  const kept = listed.filter(proven).map(src), keptReqs = reqs.filter(proven).map(src);
+  return { place: out.company || name, company: out.company || name, website: out.website || "", phone: out.phone || "", email: out.email || "", apply: out.apply || "",
+    requirements: keptReqs, markets: kept, note: out.note || "", tookMs: Date.now() - started,
+    work: { searched, read, skills: ["Search", "Extract"], model, listed: listed.length, verified: kept.length, reqListed: reqs.length, reqVerified: keptReqs.length } };
+}
+
+// ---- Suggestions while typing: Tavily finds real businesses, a fast Claude model turns the results into a clean list ----
+const SUGGEST_MODEL = "claude-haiku-5-5";
+const suggestCache = new Map();
+const SUGGEST_SCHEMA = { type: "object", additionalProperties: false, required: ["suggestions"], properties: { suggestions: { type: "array", items: {
+  type: "object", additionalProperties: false, required: ["name", "where", "kind"],
+  properties: { name: { type: "string" }, where: { type: "string" }, kind: { type: "string", enum: ["company", "market"] } } } } } };
+async function suggest(q) {
+  const k = squash(q);
+  if (suggestCache.has(k)) return suggestCache.get(k);
+  const found = await tv.search(`${q} farmers markets company California`, { searchDepth: "basic", maxResults: 8 });
+  const lines = (found.results || []).map((r, i) => `${i + 1}. ${r.title} | ${domainOf(r.url)} | ${String(r.content || "").replace(/\s+/g, " ").slice(0, 300)}`).join("\n");
+  const res = await claude.messages.create({
+    model: SUGGEST_MODEL, max_tokens: 2000,
+    system: `The user is typing the start of the name of a farmers market operating company or a farmers market in California. They may have typed only the first few letters. From the search results, list up to 5 real farmers market companies or farmers markets whose name has a word that starts with what they typed (ignore case and spaces). "name" is the business name as the results write it, without the page title's extra words. "where" is its city or area in a few words, only if a result says so, else an empty string. "kind" is "company" for an organization that runs markets and "market" for a single farmers market. Skip grocery store chains and anything that is not a farmers market or a company that runs them. Never invent a name. Return an empty list if nothing fits.`,
+    output_config: { effort: "low", format: { type: "json_schema", schema: SUGGEST_SCHEMA } },
+    messages: [{ role: "user", content: `Typed: ${q}\n\nSearch results:\n${lines}` }]
+  });
+  const out = JSON.parse(res.content.filter((b) => b.type === "text").map((b) => b.text).join(""));
+  const hay = squash(lines);
+  const list = (out.suggestions || []).filter((x) => x.name && hay.includes(squash(x.name))).slice(0, 5);
+  if (!list.length) console.error("suggest: none for", JSON.stringify(q), "model gave", (out.suggestions || []).length, "results", (found.results || []).length);
+  suggestCache.set(k, list);
+  return list;
+}
+
 const key = (q) => squash(q).replace(/[^a-z0-9 ]/g, "");
 const loadSaved = () => { try { return JSON.parse(fs.readFileSync(SAVED, "utf8")); } catch { return {}; } };
 function save(question, out) { const all = loadSaved(); all[key(question)] = { ...out, savedAt: new Date().toISOString() }; fs.writeFileSync(SAVED, JSON.stringify(all, null, 2)); }
@@ -237,6 +305,25 @@ http.createServer(async (req, res) => {
     }
   }
 
+  if (req.method === "POST" && url.pathname === "/api/company") {
+    let raw = "";
+    for await (const chunk of req) { raw += chunk; if (raw.length > 2000) return send(res, 413, '{"error":"too long"}'); }
+    let name = "";
+    try { name = String(JSON.parse(raw || "{}").company || "").trim().slice(0, 80); } catch { return send(res, 400, '{"error":"bad request"}'); }
+    if (!name) return send(res, 400, '{"error":"empty company"}');
+    const k = "company " + name;
+    try {
+      const out = await company(name);
+      if (out.markets.length) save(k, out);
+      return send(res, 200, JSON.stringify(out));
+    } catch (err) {
+      console.error("company failed:", err.message);
+      const saved = loadSaved()[key(k)];
+      if (saved) return send(res, 200, JSON.stringify({ ...saved, saved: true }));
+      return send(res, 502, '{"error":"failed"}');
+    }
+  }
+
   if (req.method === "POST" && url.pathname === "/api/markets") {
     let raw = "";
     for await (const chunk of req) { raw += chunk; if (raw.length > 2000) return send(res, 413, '{"error":"too long"}'); }
@@ -254,6 +341,13 @@ http.createServer(async (req, res) => {
       if (saved) return send(res, 200, JSON.stringify({ ...saved, saved: true }));
       return send(res, 502, '{"error":"failed"}');
     }
+  }
+
+  if (req.method === "GET" && url.pathname === "/api/suggest") {
+    const q = String(url.searchParams.get("q") || "").trim().slice(0, 60);
+    if (q.length < 3) return send(res, 200, '{"suggestions":[]}');
+    try { return send(res, 200, JSON.stringify({ suggestions: await suggest(q) })); }
+    catch (err) { console.error("suggest failed:", err.message); return send(res, 200, '{"suggestions":[]}'); }
   }
 
   if (req.method !== "GET") return send(res, 405, '{"error":"method"}');
