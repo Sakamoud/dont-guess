@@ -21,7 +21,7 @@ const path = require("node:path");
 
 const PORT = process.env.PORT || 3000;
 const PUBLIC = path.join(__dirname, "public");
-const TYPES = { ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".woff2": "font/woff2" };
+const TYPES = { ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".webp": "image/webp", ".woff2": "font/woff2" };
 
 // LIVE: Tavily finds and reads the official pages, Claude answers only from that text.
 // Keys come from .env on this machine and never leave the server.
@@ -600,6 +600,32 @@ http.createServer(async (req, res) => {
   }
 
   // Shows a PDF form inside the app. Only files this server itself listed as forms can be opened.
+  // ---- Supabase: saves each browser's checklists and stars in a database table (app_state). Off until SUPABASE_URL and SUPABASE_KEY are set. ----
+  if (url.pathname === "/api/store") {
+    const SB = process.env.SUPABASE_URL, KEY = process.env.SUPABASE_KEY;
+    if (!SB || !KEY) return send(res, 200, '{"on":false}');
+    const head = { apikey: KEY, Authorization: "Bearer " + KEY, "Content-Type": "application/json" };
+    const okId = (v) => /^[a-z0-9-]{8,40}$/.test(v);
+    try {
+      if (req.method === "GET") {
+        const device = String(url.searchParams.get("device") || ""); if (!okId(device)) return send(res, 400, '{"error":"bad device"}');
+        const r = await fetch(`${SB}/rest/v1/app_state?device_id=eq.${device}&select=kind,data`, { headers: head, signal: AbortSignal.timeout(8000) });
+        if (!r.ok) throw new Error("read " + r.status);
+        return send(res, 200, JSON.stringify({ on: true, rows: await r.json() }));
+      }
+      if (req.method === "POST") {
+        let raw = ""; for await (const chunk of req) { raw += chunk; if (raw.length > 400000) return send(res, 413, '{"error":"too long"}'); }
+        const b = JSON.parse(raw || "{}");
+        if (!okId(String(b.device || "")) || !["checklists", "stars"].includes(b.kind)) return send(res, 400, '{"error":"bad request"}');
+        const r = await fetch(`${SB}/rest/v1/app_state?on_conflict=device_id,kind`, { method: "POST", headers: { ...head, Prefer: "resolution=merge-duplicates,return=minimal" },
+          body: JSON.stringify({ device_id: b.device, kind: b.kind, data: b.data ?? null, updated_at: new Date().toISOString() }), signal: AbortSignal.timeout(8000) });
+        if (!r.ok) throw new Error("write " + r.status);
+        return send(res, 200, '{"on":true,"saved":true}');
+      }
+    } catch (err) { console.error("store failed:", err.message); return send(res, 502, '{"on":true,"error":"store failed"}'); }
+    return send(res, 405, '{"error":"method"}');
+  }
+
   if (req.method === "GET" && url.pathname === "/api/file") {
     const u = String(url.searchParams.get("u") || "");
     if (!allowedFiles.has(u)) return send(res, 403, '{"error":"not listed"}');

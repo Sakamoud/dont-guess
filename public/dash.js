@@ -162,7 +162,11 @@
   // ---- Saved on this computer (browser storage), so a refresh keeps everything ----
   const LS = "marketpass.checklists", LS_STATE = "marketpass.state", LS_DESK = "marketpass.desk";
   const loadLists = () => { try { return JSON.parse(localStorage.getItem(LS)) || []; } catch { return []; } };
-  const storeLists = (l) => { try { localStorage.setItem(LS, JSON.stringify(l)); } catch {} const c = $("#savedCount"); if (c) c.textContent = l.length || ""; };
+  // ---- Database sync: every change to checklists or stars is also written to Supabase through the server ----
+  let device = ""; try { device = localStorage.getItem("marketpass.device") || ""; if (!device) { device = (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2, 12)); localStorage.setItem("marketpass.device", device); } } catch {}
+  const syncT = {};
+  window.dbSync = (kind, data) => { if (!device) return; clearTimeout(syncT[kind]); syncT[kind] = setTimeout(() => { fetch("/api/store", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ device, kind, data }) }).then((r) => r.json()).then((j) => { window.dbOn = !!(j.on && j.saved); const n = $("#dbNote"); if (n) n.hidden = !window.dbOn; }).catch(() => {}); }, 600); };
+  const storeLists = (l) => { try { localStorage.setItem(LS, JSON.stringify(l)); } catch {} window.dbSync("checklists", l); const c = $("#savedCount"); if (c) c.textContent = l.length || ""; };
   window.saveChecklist = (c) => { const l = loadLists(); l.unshift({ id: Date.now().toString(36), when: new Date().toISOString(), title: c.title, contact: c.contact || "", forms: c.forms || [], items: c.items.map((t) => ({ text: t, done: false })) }); storeLists(l); };
   const ASKV = ["sell", "open", "ask", "askop"], deskMap = {};
   const EMPTY_DESK = `<div class="mk-empty"><h3>Your checklist appears here</h3><p>Pick a place above. Each step links to the official page it came from, and you can save it as a checklist.</p></div>`;
@@ -292,6 +296,7 @@
       if (stars[view][k]) delete stars[view][k];
       else { const o = ((state.data[view] || {}).operators || []).find((x) => starKey(x.name) === k); if (o) stars[view][k] = o; }
       try { localStorage.setItem(LS_STARS, JSON.stringify(stars)); } catch {}
+      window.dbSync("stars", stars);
       s.setAttribute("aria-pressed", String(!!stars[view][k]));
       const f = box.querySelector("[data-starred] span"); if (f) f.textContent = `Starred (${Object.keys(stars[view]).length})`;
       if (state.starOnly[view]) draw();
