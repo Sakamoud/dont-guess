@@ -792,3 +792,4 @@ body:not([data-view="open"]) .pick { grid-template-columns: minmax(0, 1fr) auto;
   .desk .slip, .mk-empty { padding: 20px 16px; }
 }
 @media (max-width: 480px) { .stats { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; } .stat { padding: 14px; } }
+.chat { animation: none; opacity: 1; }
