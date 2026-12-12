@@ -20,13 +20,13 @@
   window.loaderHtml = (text) => `<div class="loader" role="status"><span class="spin" aria-hidden="true"></span><span class="loader-text">${esc(text)}</span><span class="loader-bar" aria-hidden="true"><i></i></span></div>`;
   window.loaderSay = (root, text) => { const t = root.querySelector(".loader-text"); if (!t) return; t.classList.add("out"); setTimeout(() => { t.textContent = text; t.classList.remove("out"); }, 220); };
   const VIEWS = {
-    vendors: { title: "Vendor directory", sub: "Browse farms, bakers and food makers that sell at farmers markets in an area, so you can invite them to yours.", btn: "Show vendors", label: "Area", start: "Orange County" },
-    saved: { title: "My checklists", sub: "Saved on this computer. Tick each step off as you get it done." },
-    directory: { title: "Operator directory", sub: "Browse operators, or search their markets by city or by operator. Open any operator to see all its markets.", btn: "Show operators", label: "Area", start: "Southern California" },
-    company: { title: "Operator directory", sub: "Browse operators, or search their markets by city or by operator. See each market, its day and hours, and how to apply.", btn: "Show markets", label: "Market operator", list: "companyList", start: "Farm Habit" },
-    find: { title: "Operator directory", sub: "Browse operators, or search their markets by city or by operator. See each market, its day and hours, and how to apply.", btn: "Show markets", label: "City or county", list: "cityList", start: "Irvine" },
-    sell: { title: "Apply requirements", sub: "Pick a city or a market. See the permits and paperwork a vendor needs, and who to apply to.", btn: "Show requirements", label: "City or market", list: "cityList", start: "Irvine" },
-    open: { title: "Open a new market", sub: "Type the city where you want to open. We find what the city, the county and the state each require, in one checklist.", btn: "Build my checklist", label: "Where do you want to open?", start: "Irvine" },
+    vendors: { title: "Vendor Directory", sub: "Browse farms, bakers and food makers that sell at farmers markets in an area, so you can invite them to yours.", btn: "Show vendors", label: "Area", start: "Orange County" },
+    saved: { title: "My Checklists", sub: "Saved on this computer. Tick each step off as you get it done." },
+    directory: { title: "Operator Directory", sub: "Browse operators, or search their markets by city or by operator. Open any operator to see all its markets.", btn: "Show operators", label: "Area", start: "Southern California" },
+    company: { title: "Operator Directory", sub: "Browse operators, or search their markets by city or by operator. See each market, its day and hours, and how to apply.", btn: "Show markets", label: "Market operator", list: "companyList", start: "Farm Habit" },
+    find: { title: "Operator Directory", sub: "Browse operators, or search their markets by city or by operator. See each market, its day and hours, and how to apply.", btn: "Show markets", label: "City or county", list: "cityList", start: "Irvine" },
+    sell: { title: "Apply For A Market", sub: "Pick a city or a market. See the permits and paperwork a vendor needs, and who to apply to.", btn: "Show requirements", label: "City or market", list: "cityList", start: "Irvine" },
+    open: { title: "Open A New Market", sub: "Type the city where you want to open. We find what the city, the county and the state each require, in one checklist.", btn: "Build my checklist", label: "Where do you want to open?", start: "Irvine" },
     county: { title: "County requirements", sub: "Pick a county. See the health permit, certification and fees it requires from a market operator.", btn: "Show requirements", label: "County", start: "Orange County" },
     askop: { title: "Ask a question", sub: "Ask anything about opening or running a market. You get a checklist with its sources, or the right office to call." },
     ask: { title: "Ask a question", sub: "Ask anything about selling at a market. You get a checklist with its sources, or the right office to call." }
