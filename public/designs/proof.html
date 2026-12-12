@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proof view design</title>
+<meta name="claude:search" content="A design mockup for a library front desk assistant shown as a split screen. The answer sits on the left and the actual source page sits on the right with the proving line marked in highlighter. Two example questions switch between a proven answer and a refusal where the page has no matching line. Light, cool, technical look.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Schibsted+Grotesk:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+/* Layout: answer on the left, the source page itself on the right; a numbered tag ties each claim to the exact line that proves it. */
+:root {
+  color-scheme: light;
+  --bg: #e9edf1; --panel: #ffffff; --well: #f4f6f8;
+  --ink: #0f161d; --ink-2: #47525e; --muted: #68737f; --hair: #d3d9e0;
+  --proof: #0a6650; --stop: #a8381a; --marker: #ffe867;
+  --sans: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --serif: "Source Serif 4", Georgia, serif;
+  --mono: "DM Mono", ui-monospace, Menlo, monospace;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 15px; line-height: 22px; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; -webkit-font-smoothing: antialiased; }
+p, h1, h2, h3, ol, ul, dl, dd { margin: 0; } ol, ul { padding: 0; list-style: none; }
+button, input { font: inherit; color: inherit; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 4px; }
+body[data-state="answer"] .s-refuse, body[data-state="refuse"] .s-answer { display: none !important; }
+
+header { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 16px 32px; }
+.brand { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.wordmark { font-weight: 600; font-size: 17px; }
+.place, .sample { color: var(--muted); font-size: 14px; }
+
+main { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 24px; padding: 0 32px; min-height: 0; }
+.claim { background: var(--panel); border-radius: 14px; padding: 36px 40px; overflow-y: auto; display: flex; flex-direction: column; gap: 28px; }
+.label { font-size: 13px; color: var(--muted); }
+.asked { font-size: 20px; line-height: 28px; font-weight: 500; margin-top: 4px; }
+.verdict { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 15px; }
+.verdict svg { flex: none; }
+.verdict.ok { color: var(--proof); } .verdict.no { color: var(--stop); }
+.answer { font-family: var(--serif); font-size: 34px; line-height: 42px; font-weight: 400; text-wrap: pretty; }
+.tag { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 6px; background: var(--ink); color: #fff; font-family: var(--mono); font-size: 12px; font-weight: 500; line-height: 1; vertical-align: 8px; margin-left: 4px; text-decoration: none; }
+.why { color: var(--ink-2); max-width: 34em; }
+.proofs { display: flex; flex-direction: column; border-top: 1px solid var(--hair); }
+.proofs li { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 4px 8px; padding: 14px 0; border-bottom: 1px solid var(--hair); align-items: start; }
+.proofs .tag { margin: 0; vertical-align: 0; justify-self: start; }
+.proofs .tag.empty { background: none; color: var(--muted); box-shadow: inset 0 0 0 1.5px var(--hair); }
+.proofs a { font-weight: 500; text-underline-offset: 3px; text-decoration-color: var(--hair); }
+.proofs a:hover { text-decoration-color: var(--ink); }
+.proofs li > .tag { grid-column: 1; grid-row: 1; }
+.proofs li > a { grid-column: 2; }
+.proofs li > span:not(.tag) { grid-column: 2; font-size: 14px; color: var(--muted); }
+.handoff { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-top: auto; padding-top: 4px; }
+.handoff p { font-size: 14px; color: var(--muted); }
+.btn { height: 44px; padding: 0 20px; border: 0; border-radius: 8px; background: var(--ink); color: #fff; font-weight: 600; cursor: pointer; transition: background-color 140ms ease, transform 140ms ease; white-space: nowrap; }
+.btn:hover { background: #26323e; } .btn:active { transform: scale(0.97); }
+
+.source { display: flex; flex-direction: column; gap: 12px; min-height: 0; overflow-y: auto; }
+.browser { background: var(--panel); border: 1px solid var(--hair); border-radius: 14px; overflow: hidden; }
+.bar { display: flex; align-items: center; gap: 12px; padding: 10px 14px; background: var(--well); border-bottom: 1px solid var(--hair); }
+.dots { display: flex; gap: 6px; } .dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--hair); display: block; }
+.url { flex: 1; min-width: 0; height: 28px; display: flex; align-items: center; gap: 8px; padding: 0 12px; background: var(--panel); border: 1px solid var(--hair); border-radius: 7px; font-family: var(--mono); font-size: 12px; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.open { font-size: 13px; font-weight: 500; text-underline-offset: 3px; white-space: nowrap; }
+.doc { padding: 28px 36px 32px; font-family: var(--serif); font-size: 17px; line-height: 26px; }
+.doc h3 { font-size: 26px; line-height: 32px; font-weight: 600; margin-bottom: 4px; }
+.doc .addr { color: var(--ink-2); margin-bottom: 20px; }
+.doc h4 { margin: 0 0 4px; font-family: var(--sans); font-size: 14px; font-weight: 600; }
+.hours { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.hours td { padding: 5px 0; border-bottom: 1px solid var(--well); }
+.hours td:first-child { width: 42%; color: var(--ink-2); }
+.hours tr.hit td { border-bottom-color: transparent; }
+.hours tr.hit td:first-child { color: var(--ink); }
+.hit mark, .line mark { background: var(--marker); color: var(--ink); padding: 3px 6px; margin: 0 -6px; border-radius: 3px; box-decoration-break: clone; -webkit-box-decoration-break: clone; font-weight: 600; }
+.hours td.pin { width: 40px; text-align: right; border: 0; }
+.pin .tag { margin: 0; vertical-align: 0; }
+.doc .line { margin-top: 12px; }
+.nothing { margin-top: 20px; padding: 16px 18px; border: 1.5px dashed #b9c1ca; border-radius: 10px; background: repeating-linear-gradient(135deg, transparent 0 9px, rgba(15, 22, 29, 0.035) 9px 10px); font-family: var(--sans); font-size: 14px; line-height: 20px; color: var(--ink-2); }
+.nothing b { display: block; color: var(--stop); font-weight: 600; margin-bottom: 2px; }
+.nothing code { font-family: var(--mono); font-size: 12px; }
+
+footer { padding: 16px 32px 20px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.say { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: center; }
+.say label { font-size: 13px; color: var(--muted); }
+.say input { height: 44px; padding: 0 14px; border-radius: 8px; background: var(--panel); border: 1px solid var(--hair); min-width: 0; }
+.say input::placeholder { color: var(--muted); }
+.say input:focus { outline: none; border-color: var(--ink); }
+.try { display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 14px; color: var(--muted); align-items: center; }
+.try button { background: none; border: 0; padding: 4px 0; min-height: 32px; color: var(--ink-2); text-decoration: underline; text-decoration-color: #b9c1ca; text-underline-offset: 4px; cursor: pointer; text-align: left; }
+.try button:hover, .try button[aria-pressed="true"] { color: var(--ink); text-decoration-color: var(--ink); }
+
+@media (max-width: 900px) {
+  body { display: block; }
+  header, footer { padding-left: 16px; padding-right: 16px; }
+  main { grid-template-columns: minmax(0, 1fr); padding: 0 16px; }
+  .claim { padding: 24px 20px; overflow: visible; } .source { overflow: visible; }
+  .answer { font-size: 26px; line-height: 34px; }
+  .doc { padding: 20px; }
+  .say { grid-template-columns: minmax(0, 1fr) auto; } .say label { grid-column: 1 / -1; }
+}
+</style>
+</head>
+<body data-state="answer">
+<header>
+  <div class="brand"><span class="wordmark">Don't Guess</span><span class="place">Haskett Library front desk</span></div>
+  <span class="sample">Sample data, not live</span>
+</header>
+
+<main>
+  <section class="claim" aria-label="Answer">
+    <div class="s-answer"><p class="label">Caller asked</p><p class="asked">What time does Haskett Library open on Saturdays?</p></div>
+    <div class="s-refuse"><p class="label">Caller asked</p><p class="asked">Can you let me in before opening?</p></div>
+
+    <p class="verdict ok s-answer"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M6.5 10.2l2.4 2.4 4.6-5"/></svg>Proven by 2 public pages</p>
+    <p class="verdict no s-refuse"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M6 10h8"/></svg>No page proves an answer</p>
+
+    <p class="answer s-answer">Haskett Library opens at 10:00 AM on Saturdays and closes at 6:00 PM.<a class="tag" href="#" aria-label="Proof 1">1</a><a class="tag" href="#" aria-label="Proof 2">2</a></p>
+    <div class="s-refuse" style="display: flex; flex-direction: column; gap: 12px">
+      <p class="answer">I won't guess on this one.</p>
+      <p class="why">The library's pages list opening hours. None of them say whether staff can let someone in early, so this goes to a person.</p>
+    </div>
+
+    <ol class="proofs s-answer">
+      <li><span class="tag">1</span><a href="#">Haskett Branch Library: hours and location</a><span>anaheim.net · shown on the right</span></li>
+      <li><span class="tag">2</span><a href="#">Anaheim Public Library: branches</a><span>anaheim.net · says "Sat 10 AM to 6 PM"</span></li>
+    </ol>
+    <ol class="proofs s-refuse">
+      <li><span class="tag empty">0</span><a href="#">Haskett Branch Library: hours and location</a><span>anaheim.net · no matching line</span></li>
+      <li><span class="tag empty">0</span><a href="#">Library policies and conduct</a><span>anaheim.net · no matching line</span></li>
+    </ol>
+
+    <div class="handoff s-refuse">
+      <button type="button" class="btn">Hand off to a librarian</button>
+      <p>Sends the question and both pages to the reference desk</p>
+    </div>
+  </section>
+
+  <section class="source" aria-label="Source page">
+    <div class="browser">
+      <div class="bar">
+        <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="url">anaheim.net/library/haskett</span>
+        <a class="open" href="#">Open page</a>
+      </div>
+      <div class="doc">
+        <h3>Haskett Branch Library</h3>
+        <p class="addr">2650 W. Broadway, Anaheim</p>
+        <h4>Hours</h4>
+        <table class="hours">
+          <tr><td>Monday to Thursday</td><td>10:00 AM to 8:00 PM</td><td class="pin"></td></tr>
+          <tr><td>Friday</td><td>10:00 AM to 6:00 PM</td><td class="pin"></td></tr>
+          <tr class="hit s-answer"><td><mark>Saturday</mark></td><td><mark>10:00 AM to 6:00 PM</mark></td><td class="pin"><span class="tag">1</span></td></tr>
+          <tr class="s-refuse"><td>Saturday</td><td>10:00 AM to 6:00 PM</td><td class="pin"></td></tr>
+          <tr><td>Sunday</td><td>Closed</td><td class="pin"></td></tr>
+        </table>
+        <p class="line">Holiday closures are posted on the library calendar.</p>
+        <div class="nothing s-refuse">
+          <b>Nothing on this page answers the question</b>
+          Looked for <code>early entry</code>, <code>before opening</code>, <code>appointment</code>. No line matches.
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <form class="say" id="say">
+    <label for="q">Caller asks</label>
+    <input id="q" type="text" placeholder="Type a question" autocomplete="off">
+    <button type="submit" class="btn">Ask</button>
+  </form>
+  <div class="try">
+    <span>Try</span>
+    <button type="button" data-set="answer" aria-pressed="true">What time does Haskett Library open on Saturdays?</button>
+    <button type="button" data-set="refuse" aria-pressed="false">Can you let me in before opening?</button>
+  </div>
+</footer>
+
+<script>
+  // Mockup only: the two example questions switch between a proven answer and a refusal.
+  const buttons = document.querySelectorAll("[data-set]");
+  buttons.forEach((b) => b.addEventListener("click", () => {
+    document.body.dataset.state = b.dataset.set;
+    buttons.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+  }));
+  document.getElementById("say").addEventListener("submit", (e) => e.preventDefault());
+</script>
+</body>
+</html>

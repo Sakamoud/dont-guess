@@ -1,0 +1,263 @@
+// Local server for the demo. Run: node server.js   then open http://localhost:3000
+//
+// answer() calls Tavily (search, then extract) and Claude, with keys read from .env here on the server.
+//
+// What POST /api/ask must return (the page depends on this shape):
+// {
+//   status: "answered" | "handoff",
+//   sample: true | false,                      // true shows the "Sample data" badge
+//   tookMs: number,
+//   sources: [{ n, title, url, domain, snippet }],
+//   answer: "Text with [1] markers",           // when answered
+//   reason: "missing" | "conflict",            // when handoff
+//   headline, handoffReason,                   // when handoff
+//   conflicts: [{ claim, source }],            // when reason is "conflict"
+//   contact: { label, value, href }            // optional, taken from a source
+// }
+
+const http = require("node:http");
+const fs = require("node:fs");
+const path = require("node:path");
+
+const PORT = process.env.PORT || 3000;
+const PUBLIC = path.join(__dirname, "public");
+const TYPES = { ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".woff2": "font/woff2" };
+
+// LIVE: Tavily finds and reads the official pages, Claude answers only from that text.
+// Keys come from .env on this machine and never leave the server.
+try { process.loadEnvFile(path.join(__dirname, ".env")); } catch { /* fall through to the check below */ }
+const Anthropic = require("@anthropic-ai/sdk");
+const { tavily } = require("@tavily/core");
+const claude = new Anthropic();
+const tv = tavily({ apiKey: process.env.TAVILY_API_KEY });
+
+const MODEL = process.env.CLAUDE_MODEL || "claude-fable-5-2";
+const BACKUP_MODEL = "claude-opus-5-5";
+const SAVED = path.join(__dirname, "saved-results.json");
+const PLACE = "California";
+// Official sources for this county: the county health agency, the county, the state, and the cities.
+const OFFICIAL = ["ochealthinfo.com", "ocgov.com", "ocagcomm.com", "cdfa.ca.gov", "cdph.ca.gov", "cdtfa.ca.gov", "ca.gov", "cityofirvine.org", "anaheim.net", "santa-ana.org", "newportbeachca.gov", "huntingtonbeachca.gov", "costamesaca.gov", "cityoforange.org", "tustinca.org", "fullertonca.gov", "lagunabeachcity.net"];
+
+const SYSTEM = `You are "Don't Guess", one front door for farmers market permits in California. Every city and county runs this differently, and you show each one's process in the same plain format.
+
+How it works on the ground, for organizing your answer only (still state nothing the excerpts do not say): a market MANAGER or operating company applies to the city, and usually the county, to open a market. VENDORS then apply to that manager, and carry their own paperwork such as a county health permit, a certified producer's certificate, a seller's permit and insurance. A question from a manager is about what the manager must obtain. A question from a vendor is about what the vendor must hold and where to apply.
+
+You are given a question and numbered excerpts from public web pages. Follow these rules exactly.
+
+1. Use ONLY the excerpts. Never use your own knowledge of permits, fees, laws or phone numbers.
+2. Prefer official sources: city, county, state or other government pages. Treat blogs, law-firm marketing and directories as weak. If only weak sources cover the point, hand off.
+3. status "answered" only when the excerpts directly state the answer for the place asked about. Every sentence of the answer ends with one or more markers like [2] naming the source number that states it.
+4. status "handoff" with reason "missing" when the excerpts do not state the answer, cover a different city or county, or are too vague to act on. Say plainly what the pages do cover and what they leave out.
+5. status "handoff" with reason "conflict" when two sources state different things on the point asked. Fill "conflicts" with each differing claim and its source number.
+6. "quotes": for every source you rely on, copy one short passage (under 240 characters) EXACTLY as written in that excerpt, character for character. It will be checked by a program; a quote that is not found verbatim is rejected.
+7. "contact": if an excerpt gives a phone number, email or office for the agency that decides this, put it here so a person can follow up. Otherwise leave both fields empty. Never invent one.
+8. Write for a busy person: plain words, short sentences, no preamble. Start with one sentence. For a "what do I need" question, follow it with one line per requirement starting with "- ": the permit or document, who issues it, and the cost only if an excerpt states it. At most 6 lines and 130 words in all. If the excerpts prove the county's rules but not the city's (or the reverse), answer what is proven and end with one plain sentence, without a marker, naming what the pages do not cover.
+9. Today is ${new Date().toDateString()}. If a fee or rule in an excerpt is tied to a period that has already ended, say that it may be out of date.
+10. "headline" is six words or fewer. For a handoff it names the problem, such as "The pages don't say". For an answer leave it empty.`;
+
+const SCHEMA = {
+  type: "object", additionalProperties: false,
+  required: ["status", "reason", "headline", "answer", "handoffReason", "quotes", "conflicts", "contact"],
+  properties: {
+    status: { type: "string", enum: ["answered", "handoff"] },
+    reason: { type: "string", enum: ["none", "missing", "conflict"] },
+    headline: { type: "string" },
+    answer: { type: "string" },
+    handoffReason: { type: "string" },
+    quotes: { type: "array", items: { type: "object", additionalProperties: false, required: ["source", "quote"], properties: { source: { type: "integer" }, quote: { type: "string" } } } },
+    conflicts: { type: "array", items: { type: "object", additionalProperties: false, required: ["claim", "source"], properties: { claim: { type: "string" }, source: { type: "integer" } } } },
+    contact: { type: "object", additionalProperties: false, required: ["label", "value"], properties: { label: { type: "string" }, value: { type: "string" } } }
+  }
+};
+
+const squash = (t) => String(t || "").toLowerCase().replace(/[\s ]+/g, " ").replace(/[“”]/g, '"').replace(/[‘’]/g, "'").trim();
+const domainOf = (u) => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return ""; } };
+
+async function gather(question, cap = 6000) {
+  // Tavily search: find the pages. Then Tavily extract: read the best ones in full, ranked against the question.
+  // Two searches at once: the open web, and the same question limited to official government sites.
+  const [open, official] = await Promise.all([
+    tv.search(`${question} ${PLACE}`, { searchDepth: "advanced", maxResults: 6 }),
+    tv.search(question, { searchDepth: "advanced", maxResults: 6, includeDomains: OFFICIAL }).catch(() => ({ results: [] }))
+  ]);
+  const isOfficial = (u) => OFFICIAL.some((d) => domainOf(u) === d || domainOf(u).endsWith("." + d)) || /\.gov$/.test(domainOf(u));
+  const seen = new Set();
+  const all = [...(official.results || []), ...(open.results || [])].filter((r) => r.url && !seen.has(r.url) && seen.add(r.url));
+  const found = { results: all };
+  const results = all.sort((a, b) => (isOfficial(b.url) - isOfficial(a.url)) || ((b.score || 0) - (a.score || 0))).slice(0, 6);
+  let extracted = {};
+  try {
+    const ex = await tv.extract(results.map((r) => r.url), { query: question, chunksPerSource: 5, format: "markdown" });
+    for (const r of ex.results || []) extracted[r.url] = r.rawContent || r.raw_content || "";
+  } catch (err) { console.error("extract failed, using search text:", err.message); }
+  const pages = results.map((r, i) => ({
+    n: i + 1, title: r.title || domainOf(r.url), url: r.url, domain: domainOf(r.url), official: isOfficial(r.url),
+    text: [r.content, extracted[r.url]].filter(Boolean).join("\n\n").slice(0, cap)
+  }));
+  return { pages, searched: (found.results || []).length, read: Object.values(extracted).filter(Boolean).length };
+}
+
+async function ask(model, question, pages) {
+  const excerpts = pages.map((p) => `<source n="${p.n}" official="${p.official ? "yes" : "no"}" url="${p.url}" title="${p.title.replace(/"/g, "'")}">\n${p.text}\n</source>`).join("\n\n");
+  const res = await claude.messages.create({
+    model, max_tokens: 8000,
+    system: SYSTEM,
+    output_config: { effort: "low", format: { type: "json_schema", schema: SCHEMA } },
+    messages: [{ role: "user", content: `Question: ${question}\n\nExcerpts from public pages:\n\n${excerpts}` }]
+  });
+  if (res.stop_reason !== "end_turn") throw new Error(`model stopped: ${res.stop_reason}`);
+  const text = res.content.filter((b) => b.type === "text").map((b) => b.text).join("");
+  return JSON.parse(text);
+}
+
+async function answer(question, role) {
+  const { pages, searched, read } = await gather(question);
+  const work = { searched, read, skills: ["Search", "Extract"], official: pages.filter((p) => p.official).length };
+  if (!pages.length) {
+    return { status: "handoff", reason: "missing", headline: "No pages found", handoffReason: "The search found no public pages on this, so there is nothing to answer from.", sources: [], work };
+  }
+  let out, model = MODEL;
+  const asked = role ? `(Asked by a market ${role}.) ${question}` : question;
+  try { out = await ask(MODEL, asked, pages); }
+  catch (err) { console.error(`${MODEL} failed (${err.message}); using ${BACKUP_MODEL}`); model = BACKUP_MODEL; out = await ask(BACKUP_MODEL, asked, pages); }
+  work.model = model;
+
+  // The program checks every quote against the page text. A quote that is not there word for word is thrown away.
+  const proof = new Map();
+  for (const q of out.quotes || []) {
+    const page = pages.find((p) => p.n === q.source);
+    if (page && q.quote && squash(page.text).includes(squash(q.quote)) && !proof.has(page.n)) proof.set(page.n, q.quote.trim());
+  }
+  const cited = [...new Set([...String(out.answer || "").matchAll(/\[(\d+)\]/g)].map((m) => +m[1]))];
+  const unproven = cited.filter((n) => !proof.has(n));
+  work.quotesChecked = (out.quotes || []).length; work.quotesVerified = proof.size;
+
+  if (out.status === "answered" && (cited.length === 0 || unproven.length > 0)) {
+    out = { ...out, status: "handoff", reason: "missing", headline: "Couldn't prove it",
+      handoffReason: "I drafted an answer, but I couldn't match every part of it to the exact words on a public page. An unproven answer is a guess, so this goes to a person." };
+  }
+
+  // Renumber so the slip shows 1, 2, 3 in the order sources are used.
+  const order = out.status === "answered" ? cited : [...new Set([...(out.conflicts || []).map((c) => c.source), ...proof.keys()])].filter((n) => pages.some((p) => p.n === n));
+  const keep = (order.length ? order : pages.slice(0, 2).map((p) => p.n)).slice(0, 6);
+  const renum = new Map(keep.map((n, i) => [n, i + 1]));
+  const sources = keep.map((n) => { const p = pages.find((x) => x.n === n); return { n: renum.get(n), title: p.title, url: p.url, domain: p.domain, snippet: proof.get(n) || "" }; });
+  const c = out.contact && out.contact.value ? out.contact : null;
+  const contact = c ? { label: c.label || "Contact", value: c.value, href: /^https?:\/\//.test(c.value) ? c.value : /@/.test(c.value) ? `mailto:${c.value}` : /\d{3}.*\d{4}/.test(c.value) ? `tel:${c.value.replace(/[^\d+]/g, "")}` : "" } : undefined;
+
+  if (out.status === "answered") {
+    return { status: "answered", answer: out.answer.replace(/\s*\[(\d+)\]/g, (m, n) => renum.has(+n) ? ` [${renum.get(+n)}]` : "").replace(/ +([.,])/g, "$1"), sources, contact, work };
+  }
+  const reason = out.reason === "conflict" && (out.conflicts || []).length >= 2 ? "conflict" : "missing";
+  return {
+    status: "handoff", reason,
+    headline: out.headline || (reason === "conflict" ? "Two pages disagree" : "The pages don't say"),
+    handoffReason: (out.handoffReason || "The public pages I read don't answer this, so it goes to a person.").replace(/\s*\[\d+\]/g, ""),
+    conflicts: reason === "conflict" ? out.conflicts.filter((x) => renum.has(x.source)).map((x) => ({ claim: x.claim, source: renum.get(x.source) })) : undefined,
+    sources, contact, work
+  };
+}
+
+// Offline backup: every live result is saved. If the network fails, the saved copy is served and labeled as saved.
+// ---- Market finder: every certified farmers market the public lists show for a place ----
+const MARKETS_SYSTEM = `You build a directory of farmers markets for vendors in California, from numbered excerpts of public web pages (the state's certified farmers' market list, city pages, market operators' pages).
+
+Rules:
+1. List only markets located in the place the user names (a city, or every city in a county if they name a county). Skip markets elsewhere.
+2. One entry per market. If two sources describe the same market, merge them and prefer the official source.
+3. Fill a field only with what an excerpt states. Leave it as an empty string if no excerpt states it. Never guess a day, a manager, a phone or an address.
+4. "quote" must be copied character for character from one excerpt (under 200 characters) and must contain the market's name or its address. A program checks it, and drops the market if it does not match.
+5. "day" is the weekday name in full (Saturday). "hours" as written. "apply" is how a vendor asks for a stall, only if an excerpt says so.
+6. "note" is one plain sentence on what the pages do not cover (for example that no page lists vendor requirements). Empty if nothing is missing.
+7. At most 12 markets.`;
+const MARKETS_SCHEMA = {
+  type: "object", additionalProperties: false, required: ["markets", "note"],
+  properties: {
+    note: { type: "string" },
+    markets: { type: "array", items: { type: "object", additionalProperties: false,
+      required: ["name", "address", "city", "day", "hours", "season", "manager", "phone", "email", "apply", "source", "quote"],
+      properties: { name: { type: "string" }, address: { type: "string" }, city: { type: "string" }, day: { type: "string" }, hours: { type: "string" }, season: { type: "string" },
+        manager: { type: "string" }, phone: { type: "string" }, email: { type: "string" }, apply: { type: "string" }, source: { type: "integer" }, quote: { type: "string" } } } }
+  }
+};
+async function markets(place) {
+  const started = Date.now();
+  const { pages, searched, read } = await gather(`certified farmers markets in ${place} list with market manager, day, hours and phone`, 9000);
+  const excerpts = pages.map((p) => `<source n="${p.n}" official="${p.official ? "yes" : "no"}" url="${p.url}" title="${p.title.replace(/"/g, "'")}">\n${p.text}\n</source>`).join("\n\n");
+  const call = (model) => claude.messages.create({
+    model, max_tokens: 8000, system: MARKETS_SYSTEM,
+    output_config: { effort: "low", format: { type: "json_schema", schema: MARKETS_SCHEMA } },
+    messages: [{ role: "user", content: `Place: ${place}, California\n\nExcerpts from public pages:\n\n${excerpts}` }]
+  });
+  let res, model = MODEL;
+  try { res = await call(MODEL); if (res.stop_reason !== "end_turn") throw new Error(res.stop_reason); }
+  catch (err) { console.error("markets: backup model:", err.message); model = BACKUP_MODEL; res = await call(BACKUP_MODEL); }
+  const out = JSON.parse(res.content.filter((b) => b.type === "text").map((b) => b.text).join(""));
+  const byN = new Map(pages.map((p) => [p.n, p]));
+  const listed = out.markets || [];
+  const kept = listed.filter((m) => { const p = byN.get(m.source); return p && m.quote && squash(p.text).includes(squash(m.quote)); })
+    .map((m) => { const p = byN.get(m.source); return { ...m, sourceTitle: p.title, sourceUrl: p.url, sourceDomain: p.domain, official: p.official }; });
+  return { place, markets: kept, note: out.note || "", tookMs: Date.now() - started,
+    work: { searched, read, skills: ["Search", "Extract"], model, listed: listed.length, verified: kept.length } };
+}
+
+const key = (q) => squash(q).replace(/[^a-z0-9 ]/g, "");
+const loadSaved = () => { try { return JSON.parse(fs.readFileSync(SAVED, "utf8")); } catch { return {}; } };
+function save(question, out) { const all = loadSaved(); all[key(question)] = { ...out, savedAt: new Date().toISOString() }; fs.writeFileSync(SAVED, JSON.stringify(all, null, 2)); }
+
+function send(res, code, body, type = "application/json") {
+  res.writeHead(code, { "Content-Type": type, "Cache-Control": "no-store" });
+  res.end(body);
+}
+
+http.createServer(async (req, res) => {
+  const url = new URL(req.url, "http://localhost");
+
+  if (req.method === "POST" && url.pathname === "/api/ask") {
+    let raw = "";
+    for await (const chunk of req) { raw += chunk; if (raw.length > 10_000) return send(res, 413, '{"error":"too long"}'); }
+    try {
+      const body = JSON.parse(raw || "{}");
+      const question = String(body.question || "").trim().slice(0, 300);
+      const role = body.role === "manager" || body.role === "vendor" ? body.role : "";
+      if (!question) return send(res, 400, '{"error":"empty question"}');
+      const started = Date.now();
+      try {
+        const out = await answer(question, role);
+        save(question, out);
+        return send(res, 200, JSON.stringify({ sample: false, tookMs: Date.now() - started, ...out }));
+      } catch (err) {
+        console.error("ask failed:", err.message);
+        const saved = loadSaved()[key(question)];
+        if (saved) return send(res, 200, JSON.stringify({ sample: false, saved: true, tookMs: Date.now() - started, ...saved }));
+        return send(res, 502, '{"error":"failed"}');
+      }
+    } catch (err) {
+      return send(res, 400, '{"error":"bad request"}');
+    }
+  }
+
+  if (req.method === "POST" && url.pathname === "/api/markets") {
+    let raw = "";
+    for await (const chunk of req) { raw += chunk; if (raw.length > 2000) return send(res, 413, '{"error":"too long"}'); }
+    let place = "";
+    try { place = String(JSON.parse(raw || "{}").place || "").trim().slice(0, 60); } catch { return send(res, 400, '{"error":"bad request"}'); }
+    if (!place) return send(res, 400, '{"error":"empty place"}');
+    const k = "markets " + place;
+    try {
+      const out = await markets(place);
+      if (out.markets.length) save(k, out);
+      return send(res, 200, JSON.stringify(out));
+    } catch (err) {
+      console.error("markets failed:", err.message);
+      const saved = loadSaved()[key(k)];
+      if (saved) return send(res, 200, JSON.stringify({ ...saved, saved: true }));
+      return send(res, 502, '{"error":"failed"}');
+    }
+  }
+
+  if (req.method !== "GET") return send(res, 405, '{"error":"method"}');
+  const file = path.normalize(path.join(PUBLIC, url.pathname === "/" ? "index.html" : url.pathname));
+  if (!file.startsWith(PUBLIC + path.sep)) return send(res, 403, "Forbidden", "text/plain");
+  fs.readFile(file, (err, data) => err ? send(res, 404, "Not found", "text/plain") : send(res, 200, data, TYPES[path.extname(file)] || "application/octet-stream"));
+}).listen(PORT, "127.0.0.1", () => console.log(`Open http://localhost:${PORT}`));

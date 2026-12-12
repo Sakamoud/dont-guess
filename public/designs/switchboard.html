@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Switchboard design</title>
+<meta name="claude:search" content="A design mockup for a library front desk assistant shown as a phone call in progress. A call transcript runs down the left and a telephone switchboard on the right shows a patch cord going either to the public pages or to a librarian. Two example questions switch between an answered call and a transferred call. Dark, warm, telephone exchange look.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Instrument+Serif&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Layout: the call runs down the left as a transcript; the switchboard on the right shows where the line is patched; the caller's next line is typed along the bottom. */
+:root {
+  color-scheme: dark;
+  --bg: #17110f; --panel: #211815; --raised: #2d221e;
+  --text: #f2e9e0; --text-2: #c6b6a9; --muted: #a08f82; --hair: rgba(242, 233, 224, 0.13);
+  --brass: #dba743; --go: #76d494; --stop: #f2715f;
+  --serif: "Instrument Serif", Georgia, serif;
+  --sans: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { background: var(--bg); color: var(--text); font-family: var(--sans); font-size: 15px; line-height: 22px; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; -webkit-font-smoothing: antialiased; }
+p, h1, h2, ol, ul { margin: 0; } ol, ul { padding: 0; list-style: none; }
+button, input { font: inherit; color: inherit; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; border-radius: 4px; }
+body[data-state="answer"] .s-refuse, body[data-state="refuse"] .s-answer { display: none !important; }
+
+header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 32px; border-bottom: 1px solid var(--hair); }
+.brand { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.wordmark { font-weight: 600; font-size: 17px; }
+.place { color: var(--muted); font-size: 14px; }
+.line { display: flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: 13px; color: var(--text-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.lamp { width: 10px; height: 10px; border-radius: 50%; background: var(--brass); box-shadow: 0 0 0 3px rgba(219, 167, 67, 0.2); flex: none; }
+.lamp.go { background: var(--go); box-shadow: 0 0 0 3px rgba(118, 212, 148, 0.2); }
+.lamp.stop { background: var(--stop); box-shadow: 0 0 0 3px rgba(242, 113, 95, 0.2); }
+.lamp.off { background: transparent; box-shadow: inset 0 0 0 1.5px var(--muted); }
+
+main { display: grid; grid-template-columns: minmax(0, 1fr) 380px; min-height: 0; }
+.call { padding: 40px 48px 32px; overflow-y: auto; display: flex; flex-direction: column; gap: 32px; }
+.turn { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 24px; }
+.who { font-size: 13px; line-height: 20px; color: var(--muted); padding-top: 10px; }
+.who b { display: block; color: var(--text-2); font-weight: 500; }
+.who span { font-family: var(--mono); font-size: 12px; font-variant-numeric: tabular-nums; }
+.said { font-family: var(--serif); font-size: 38px; line-height: 44px; text-wrap: pretty; max-width: 22em; }
+.turn.caller .said { color: var(--text-2); }
+.ref { font-family: var(--mono); font-size: 13px; color: var(--brass); vertical-align: 14px; margin-left: 3px; text-decoration: none; }
+.read { grid-column: 2; display: flex; flex-direction: column; gap: 12px; padding-top: 8px; }
+.read-label { font-size: 13px; color: var(--muted); }
+.page { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 4px 12px; padding: 14px 16px; background: var(--panel); border: 1px solid var(--hair); border-radius: 10px; }
+.page .lamp { margin-top: 6px; }
+.page-title { font-weight: 500; text-decoration: underline; text-decoration-color: var(--hair); text-underline-offset: 3px; }
+.page-title:hover { text-decoration-color: var(--brass); }
+.page-addr { font-family: var(--mono); font-size: 12px; color: var(--muted); margin-left: 8px; }
+.page-quote { grid-column: 2; font-family: var(--serif); font-size: 20px; line-height: 28px; }
+.page-quote u { text-decoration: underline; text-decoration-color: var(--brass); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.page-quote.none { font-family: var(--sans); font-size: 14px; line-height: 20px; color: var(--muted); }
+
+.board { background: var(--panel); border-left: 1px solid var(--hair); padding: 28px 28px 24px; display: flex; flex-direction: column; gap: 20px; overflow-y: auto; }
+.board h2 { font-size: 13px; font-weight: 400; color: var(--muted); }
+.timer { font-family: var(--mono); font-size: 40px; line-height: 44px; font-weight: 500; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+.jacks { width: 100%; height: auto; display: block; }
+.jacks text { font-family: var(--sans); font-size: 14px; fill: var(--text-2); }
+.jacks .sub { font-size: 12px; fill: var(--muted); }
+.jack { fill: var(--bg); stroke: var(--muted); stroke-width: 2; }
+.jack.on { stroke: var(--brass); }
+.cord { fill: none; stroke: var(--brass); stroke-width: 6; stroke-linecap: round; }
+.plug { fill: var(--brass); }
+.verdict { border-top: 1px solid var(--hair); padding-top: 20px; display: flex; flex-direction: column; gap: 8px; }
+.verdict-head { display: flex; align-items: center; gap: 10px; font-size: 18px; line-height: 24px; font-weight: 500; }
+.verdict p { color: var(--text-2); }
+.note { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 16px; font-size: 14px; line-height: 20px; margin: 4px 0 8px; }
+.note dt { color: var(--muted); } .note dd { margin: 0; }
+.btn { height: 44px; padding: 0 20px; border: 0; border-radius: 8px; background: var(--text); color: var(--bg); font-weight: 600; cursor: pointer; transition: background-color 140ms ease, transform 140ms ease; }
+.btn:hover { background: #fff; } .btn:active { transform: scale(0.97); }
+
+footer { border-top: 1px solid var(--hair); padding: 16px 32px 20px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px 32px; align-items: center; }
+.say { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: center; }
+.say label { font-size: 13px; color: var(--muted); }
+.say input { height: 44px; padding: 0 14px; border-radius: 8px; background: var(--panel); border: 1px solid var(--hair); caret-color: var(--brass); min-width: 0; }
+.say input::placeholder { color: var(--muted); }
+.say input:focus { outline: none; border-color: var(--brass); }
+.try { display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 14px; color: var(--muted); }
+.try button { background: none; border: 0; padding: 4px 0; min-height: 32px; color: var(--text-2); text-decoration: underline; text-decoration-color: var(--hair); text-underline-offset: 4px; cursor: pointer; text-align: left; }
+.try button:hover, .try button[aria-pressed="true"] { color: var(--text); text-decoration-color: var(--brass); }
+.sample { font-size: 13px; color: var(--muted); white-space: nowrap; }
+
+@media (max-width: 900px) {
+  body { display: block; }
+  main { grid-template-columns: minmax(0, 1fr); }
+  .call { padding: 24px 20px; gap: 24px; overflow: visible; }
+  .turn { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .read { grid-column: 1; } .who { padding-top: 0; } .who b { display: inline; margin-right: 8px; }
+  .said { font-size: 28px; line-height: 34px; }
+  .board { border-left: 0; border-top: 1px solid var(--hair); padding: 24px 20px; }
+  header, footer { padding-left: 20px; padding-right: 20px; }
+  footer { grid-template-columns: minmax(0, 1fr); }
+  .say { grid-template-columns: minmax(0, 1fr) auto; } .say label { grid-column: 1 / -1; }
+}
+</style>
+</head>
+<body data-state="answer">
+<header>
+  <div class="brand"><span class="wordmark">Don't Guess</span><span class="place">Haskett Library front desk</span></div>
+  <div class="line"><span class="lamp" aria-hidden="true"></span><span>Line 1 · call in progress</span></div>
+</header>
+
+<main>
+  <section class="call" aria-label="Call transcript">
+    <div class="turn caller s-answer">
+      <p class="who"><b>Caller</b><span>0:04</span></p>
+      <p class="said">What time does Haskett Library open on Saturdays?</p>
+    </div>
+    <div class="turn s-answer">
+      <p class="who"><b>Front desk</b><span>0:09</span></p>
+      <p class="said">We open at 10:00 AM on Saturdays and close at 6:00 PM.<a class="ref" href="#p1" aria-label="Source 1">1</a><a class="ref" href="#p2" aria-label="Source 2">2</a></p>
+      <div class="read">
+        <p class="read-label">Read from the library's pages</p>
+        <div class="page" id="p1"><span class="lamp go" aria-hidden="true"></span><div><a class="page-title" href="#">Haskett Branch Library: hours and location</a><span class="page-addr">anaheim.net</span></div><p class="page-quote"><u>Saturday: 10:00 AM to 6:00 PM</u></p></div>
+        <div class="page" id="p2"><span class="lamp go" aria-hidden="true"></span><div><a class="page-title" href="#">Anaheim Public Library: branches</a><span class="page-addr">anaheim.net</span></div><p class="page-quote"><u>Haskett Branch. Sat 10 AM to 6 PM</u></p></div>
+      </div>
+    </div>
+
+    <div class="turn caller s-refuse">
+      <p class="who"><b>Caller</b><span>0:21</span></p>
+      <p class="said">Can you let me in before opening?</p>
+    </div>
+    <div class="turn s-refuse">
+      <p class="who"><b>Front desk</b><span>0:27</span></p>
+      <p class="said">I won't guess on that one. Our pages list the hours, but none of them say whether staff can let you in early. Let me put you through to a librarian.</p>
+      <div class="read">
+        <p class="read-label">Pages checked, nothing found</p>
+        <div class="page"><span class="lamp off" aria-hidden="true"></span><div><a class="page-title" href="#">Haskett Branch Library: hours and location</a><span class="page-addr">anaheim.net</span></div><p class="page-quote none">Lists opening hours only</p></div>
+        <div class="page"><span class="lamp off" aria-hidden="true"></span><div><a class="page-title" href="#">Library policies and conduct</a><span class="page-addr">anaheim.net</span></div><p class="page-quote none">Nothing about entry outside posted hours</p></div>
+      </div>
+    </div>
+  </section>
+
+  <aside class="board" aria-label="Switchboard">
+    <div>
+      <h2>Line 1</h2>
+      <p class="timer"><span class="s-answer">00:12</span><span class="s-refuse">00:31</span></p>
+    </div>
+
+    <svg class="jacks" viewBox="0 0 324 250" role="img" aria-label="Switchboard showing where the call is connected">
+      <!-- caller jack -->
+      <circle class="jack on" cx="44" cy="44" r="16"/><circle cx="44" cy="44" r="6" fill="#dba743"/>
+      <text x="76" y="40">Caller</text><text class="sub" x="76" y="58">incoming, line 1</text>
+      <!-- public pages jack -->
+      <circle class="jack" cx="44" cy="134" r="16"/>
+      <text x="76" y="130">Public pages</text><text class="sub" x="76" y="148">answers with a source</text>
+      <!-- librarian jack -->
+      <circle class="jack" cx="44" cy="214" r="16"/>
+      <text x="76" y="210">Librarian</text><text class="sub" x="76" y="228">reference desk</text>
+      <!-- lamps -->
+      <g class="s-answer"><circle cx="300" cy="134" r="7" fill="#76d494"/><circle cx="300" cy="214" r="7" fill="none" stroke="#a08f82" stroke-width="1.5"/></g>
+      <g class="s-refuse"><circle cx="300" cy="134" r="7" fill="none" stroke="#a08f82" stroke-width="1.5"/><circle cx="300" cy="214" r="7" fill="#f2715f"/></g>
+      <!-- patch cord -->
+      <g class="s-answer"><path class="cord" d="M44 60 C 10 84, 10 110, 44 122"/><circle class="plug" cx="44" cy="134" r="7"/></g>
+      <g class="s-refuse"><path class="cord" d="M44 60 C -8 100, -8 170, 44 202"/><circle class="plug" cx="44" cy="214" r="7"/></g>
+    </svg>
+
+    <div class="verdict s-answer">
+      <p class="verdict-head"><span class="lamp go" aria-hidden="true"></span>Answered from the record</p>
+      <p>Two public pages say the same thing. Nothing was added beyond them.</p>
+    </div>
+    <div class="verdict s-refuse">
+      <p class="verdict-head"><span class="lamp stop" aria-hidden="true"></span>Transferring to a librarian</p>
+      <p>The pages don't say, so the caller gets a person.</p>
+      <dl class="note">
+        <dt>Question</dt><dd>Can you let me in before opening?</dd>
+        <dt>Checked</dt><dd>2 pages on anaheim.net</dd>
+        <dt>Why</dt><dd>No public page answers this</dd>
+      </dl>
+      <button type="button" class="btn">Put the call through</button>
+    </div>
+  </aside>
+</main>
+
+<footer>
+  <form class="say" id="say">
+    <label for="q">Caller says</label>
+    <input id="q" type="text" placeholder="Type what the caller asks" autocomplete="off">
+    <button type="submit" class="btn">Ask</button>
+  </form>
+  <span class="sample">Sample data, not live</span>
+  <div class="try">
+    <span>Try</span>
+    <button type="button" data-set="answer" aria-pressed="true">What time does Haskett Library open on Saturdays?</button>
+    <button type="button" data-set="refuse" aria-pressed="false">Can you let me in before opening?</button>
+  </div>
+</footer>
+
+<script>
+  // Mockup only: the two example questions switch between an answered call and a transferred call.
+  const buttons = document.querySelectorAll("[data-set]");
+  buttons.forEach((b) => b.addEventListener("click", () => {
+    document.body.dataset.state = b.dataset.set;
+    buttons.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+  }));
+  document.getElementById("say").addEventListener("submit", (e) => e.preventDefault());
+</script>
+</body>
+</html>

@@ -1,0 +1,670 @@
+{
+  "what permits do i need to sell food at a farmers market in irvine": {
+    "status": "answered",
+    "answer": "You need a health permit from Orange County Environmental Health, which issues food permits countywide. [1]\n- A Temporary Food Facility (TFF) permit for your booth; the Site-Specific type is for Certified Farmer's Markets. [2]\n- Fee until June 30, 2026: $179 for prepackaged food and sampling, $217 for unpackaged food. [2]\n- Home-made (cottage) food also needs a Class A registration. [3]\n- Canning, juicing or bottling needs a state processing permit. [4]\nThese pages do not list City of Irvine requirements, so check with the city too. [undefined]",
+    "sources": [
+      {
+        "n": 1,
+        "title": "Food Facility Health Permit | Orange County California - Health Care Agency",
+        "url": "https://ochealthinfo.com/about-hca/public-health-services/environmental-health-division/food/food-facility-health-permit",
+        "domain": "ochealthinfo.com",
+        "snippet": "Orange County Environmental Health is the enforcement agency that issues permits which authorize a person to operate a food facility or cottage food operation within Orange County."
+      },
+      {
+        "n": 2,
+        "title": "Food Booths / Temporary Food Facilities at Events | Orange County California - Health Care Agency",
+        "url": "https://www.ochealthinfo.com/services-programs/environmental-health/food-safety-programs/food-booths-temporary-food-facilities",
+        "domain": "ochealthinfo.com",
+        "snippet": "Site-Specific permits are for Certified Farmer's Markets and swap meets."
+      },
+      {
+        "n": 3,
+        "title": "Cottage Food Operations (CFO) | Orange County California - Health Care Agency",
+        "url": "https://www.ochealthinfo.com/services-programs/environmental-health/food-safety-programs/cottage-food",
+        "domain": "ochealthinfo.com",
+        "snippet": "Class A requires the operator to register with the local health department."
+      },
+      {
+        "n": 4,
+        "title": "Overview of TEMPORARY FOOD FACILITY (FOOD BOOTH ...",
+        "url": "https://www.ochealthinfo.com/sites/hca/files/2021-08/TFF%20Application%20Packet%20%28R05.21%29.pdf",
+        "domain": "ochealthinfo.com",
+        "snippet": "Anytime food or drinks is sold or given away to the public at a community event, a health permit is required."
+      }
+    ],
+    "contact": {
+      "label": "Orange County Environmental Health, Special Events Section",
+      "value": "(714) 433-6080",
+      "href": "tel:7144336080"
+    },
+    "work": {
+      "searched": 12,
+      "read": 6,
+      "skills": [
+        "Search",
+        "Extract"
+      ],
+      "official": 6,
+      "model": "claude-fable-5-2",
+      "quotesChecked": 5,
+      "quotesVerified": 5
+    },
+    "savedAt": "2026-12-12T18:15:56.872Z"
+  },
+  "can orange county waive the health permit fee for a new farmers market vendor": {
+    "status": "handoff",
+    "reason": "missing",
+    "headline": "No new-vendor waiver is stated",
+    "handoffReason": "The Orange County, California pages do not say whether the health permit fee can be waived for a new farmers market vendor. The only fee relief they state is for nonprofit charitable food booths, which may operate up to four times per year without paying for a health permit. That rule is written for community events lasting three days or less, not for new vendors. The pages also say site-specific permits are the type used for certified farmers markets. Source 1 is about Orange County, New York, so it was not used. Ask Orange County Environmental Health directly whether any waiver applies to you.",
+    "sources": [
+      {
+        "n": 1,
+        "title": "Food Booths / Temporary Food Facilities at Events | Orange County California - Health Care Agency",
+        "url": "https://www.ochealthinfo.com/services-programs/environmental-health/food-and-pool/food/food-safety-programs/food-booths",
+        "domain": "ochealthinfo.com",
+        "snippet": "A nonprofit charitable temporary food facility (TFF) may operate up to four (4) times per year without having to pay for a health permit."
+      },
+      {
+        "n": 2,
+        "title": "Food Booths / Temporary Food Facilities at Events | Orange County California - Health Care Agency",
+        "url": "https://www.ochealthinfo.com/services-programs/environmental-health/food-safety-programs/food-booths-temporary-food-facilities",
+        "domain": "ochealthinfo.com",
+        "snippet": "Site-Specific permits are for Certified Farmer's Markets and swap meets."
+      }
+    ],
+    "contact": {
+      "label": "Orange County Health Care Agency, Environmental Health (EH) office reception desk",
+      "value": "Reception Desk Hours: 8 a.m. - 5 p.m.",
+      "href": ""
+    },
+    "work": {
+      "searched": 11,
+      "read": 5,
+      "skills": [
+        "Search",
+        "Extract"
+      ],
+      "official": 6,
+      "model": "claude-fable-5-2",
+      "quotesChecked": 2,
+      "quotesVerified": 2
+    },
+    "savedAt": "2026-12-12T18:32:10.529Z"
+  },
+  "do i need a business license to sell at a farmers market in irvine": {
+    "status": "answered",
+    "answer": "Yes. Irvine says any person doing business in the city must get a business license certificate from the Irvine Police Department's Business License section [1]. The City requires all businesses operating in Irvine to keep an active Irvine business license [2]. The pages do not single out market vendors, but the rule covers anyone doing business in the city [1].\n\nIf you run the market itself:\n- An Annual Agricultural Sales Permit is required for farmers markets [3].\n- A City of Irvine Business License is required for that permit [3].",
+    "sources": [
+      {
+        "n": 1,
+        "title": "City of Irvine Website - CRM",
+        "url": "https://legacy.cityofirvine.org/crm/ReqFaq/answers.asp?id=8114",
+        "domain": "legacy.cityofirvine.org",
+        "snippet": "shall apply for and obtain a business license certificate with the Irvine Police Department - Business License section."
+      },
+      {
+        "n": 2,
+        "title": "https://legacy.cityofirvine.org/civica/filebank/blobdload.asp?BlobID=35693",
+        "url": "https://legacy.cityofirvine.org/civica/filebank/blobdload.asp?BlobID=35693",
+        "domain": "legacy.cityofirvine.org",
+        "snippet": "The City of Irvine requires all commercial and residential businesses operating within the City to obtain and maintain an active Irvine business license."
+      },
+      {
+        "n": 3,
+        "title": "Agricultural Sales | City of Irvine",
+        "url": "https://cityofirvine.org/node/69351",
+        "domain": "cityofirvine.org",
+        "snippet": "A City of Irvine Business License is required."
+      }
+    ],
+    "contact": {
+      "label": "City of Irvine Business License Office",
+      "value": "949-724-7128",
+      "href": "tel:9497247128"
+    },
+    "work": {
+      "searched": 12,
+      "read": 2,
+      "skills": [
+        "Search",
+        "Extract"
+      ],
+      "official": 6,
+      "model": "claude-fable-5-2",
+      "quotesChecked": 3,
+      "quotesVerified": 3
+    },
+    "savedAt": "2026-12-12T18:15:48.838Z"
+  },
+  "what health permit does a food vendor need to sell at a certified farmers market in orange county": {
+    "status": "answered",
+    "answer": "You need a Temporary Food Facility (TFF) Permit from Orange County Environmental Health. [1] [2]\n- Certified farmers markets use the Site-Specific TFF permit. [2]\n- Get the permit before you sell or give away food. [1]\n- Cottage food sellers need this permit on top of their registration. [3]\n- Listed Site-Specific fees are $179 for prepackaged food or sampling and $217 for unpackaged food. [2]\nThose fees were posted for the period ending June 30, 2026, so they may be out of date. [2]",
+    "sources": [
+      {
+        "n": 1,
+        "title": "Food Booths / Temporary Food Facilities at Events | Orange County California - Health Care Agency",
+        "url": "https://www.ochealthinfo.com/food/tff",
+        "domain": "ochealthinfo.com",
+        "snippet": "All food vendors in this category are required to apply, meet requirements, and obtain a TFF permit prior to selling or giving away food at an event."
+      },
+      {
+        "n": 2,
+        "title": "Food Booths / Temporary Food Facilities at Events | Orange County California - Health Care Agency",
+        "url": "https://www.ochealthinfo.com/services-programs/environmental-health/food-safety-programs/food-booths-temporary-food-facilities",
+        "domain": "ochealthinfo.com",
+        "snippet": "Site-Specific permits are for Certified Farmer's Markets and swap meets."
+      },
+      {
+        "n": 3,
+        "title": "Cottage Food Operations (CFO) | Orange County California - Health Care Agency",
+        "url": "https://www.ochealthinfo.com/services-programs/environmental-health/food-safety-programs/cottage-food",
+        "domain": "ochealthinfo.com",
+        "snippet": "If you sell your product from a food booth at an event, that location needs a separate permit."
+      }
+    ],
+    "contact": {
+      "label": "Orange County Environmental Health office",
+      "value": "1241 E. Dyer Rd, Suite 120, Santa Ana, CA 92705",
+      "href": "tel:124112092705"
+    },
+    "work": {
+      "searched": 11,
+      "read": 5,
+      "skills": [
+        "Search",
+        "Extract"
+      ],
+      "official": 6,
+      "model": "claude-fable-5-2",
+      "quotesChecked": 3,
+      "quotesVerified": 3
+    },
+    "savedAt": "2026-12-12T18:17:33.806Z"
+  },
+  "is of permit annual": {
+    "status": "handoff",
+    "reason": "missing",
+    "headline": "Question unclear: which permit?",
+    "handoffReason": "Your question doesn't say which permit you mean, so I can't tell what you need to know. The pages cover several different annual permits: the Orange County Annual Temporary Food Facility (food booth) permit for community events, County and Caltrans annual transportation permits for oversize loads, a state hospital building permit, and Cal/OSHA construction permits. Please ask again and name the permit and what you want to know, such as cost, how long it lasts, or how to apply. The contact below is for food booth permits only.",
+    "sources": [
+      {
+        "n": 1,
+        "title": "Food Booths / Temporary Food Facilities at Events | Orange County California - Health Care Agency",
+        "url": "https://www.ochealthinfo.com/services-programs/environmental-health/food-safety-programs/food-booths-temporary-food-facilities",
+        "domain": "ochealthinfo.com",
+        "snippet": "Annual TFF permits are for approved community events in Orange County."
+      },
+      {
+        "n": 2,
+        "title": "Annual Permit | Caltrans",
+        "url": "https://dot.ca.gov/programs/traffic-operations/transportation-permits/annual",
+        "domain": "dot.ca.gov",
+        "snippet": "Annual permits are valid for one (1) year and must be renewed prior to expiration to avoid a lapse in validity."
+      },
+      {
+        "n": 3,
+        "title": "ANNUAL-TRANSPORTATION PERMIT COUNTY OF ORANGE",
+        "url": "https://pwds.oc.gov/sites/ocpwocds/files/2025-12/TE%20Annual%20permit%205-19-25.pdf",
+        "domain": "pwds.oc.gov",
+        "snippet": "Valid certificate of insurance and a copy of valid and current State Annual Permit shall be filed with this department."
+      },
+      {
+        "n": 4,
+        "title": "HCAI-FD-306 Application for Annual Building Permit",
+        "url": "https://hcai.ca.gov/document/form-esp-osh-fd-306-application-for-annual-building-permit",
+        "domain": "hcai.ca.gov",
+        "snippet": "INSTRUCTIONS FOR APPLICATION FOR ANNUAL BUILDING PERMIT"
+      },
+      {
+        "n": 5,
+        "title": "Permit Requirements for Construction Activities - Frequently asked Questions",
+        "url": "https://www.dir.ca.gov/dosh/enforcement-faq.html",
+        "domain": "dir.ca.gov",
+        "snippet": "A separate Annual Permit is required for each of the following eight types of activities:"
+      }
+    ],
+    "contact": {
+      "label": "OC Health Care Agency, EH Special Events (food booth permits)",
+      "value": "(714) 433-6080, EHSpecialEvents@ochca.com",
+      "href": "mailto:(714) 433-6080, EHSpecialEvents@ochca.com"
+    },
+    "work": {
+      "searched": 12,
+      "read": 4,
+      "skills": [
+        "Search",
+        "Extract"
+      ],
+      "official": 6,
+      "model": "claude-fable-5-2",
+      "quotesChecked": 5,
+      "quotesVerified": 5
+    },
+    "savedAt": "2026-12-12T18:17:53.489Z"
+  },
+  "who manages the irvine farmers market and how do i apply to sell there": {
+    "status": "answered",
+    "answer": "The state list shows three certified farmers markets in Irvine, each with its own manager [1].\n- Stonegate Elementary, 100 Honors (Sundays): operated by Mary Ann Senske; to request a vendor application, contact her at 714-733-3167 or info@myoccfm.com [2].\n- Mariner's Church (Saturdays): manager Trish Harrison, market phone (949) 301-9180 [1].\n- Kaiser Permanente Irvine, 6640 Alton Parkway (Wednesdays): manager Gina Bauzon, market phone (562) 754-2328 [1].\n- The state list gives a different phone for the Stonegate market, (714) 497-5317 [1].\nThe pages do not say how to apply to the Mariner's Church or Kaiser markets, or what permits a vendor must hold.",
+    "sources": [
+      {
+        "n": 1,
+        "title": "Certified Farmers' Markets by County as of October 1, 2026",
+        "url": "https://www.cdfa.ca.gov/is/docs/CurrentMrktsCounty.pdf",
+        "domain": "cdfa.ca.gov",
+        "snippet": "Irvine, 92603 Trish Harrison Sat 8am - noon Year Round (949) 301-9180"
+      },
+      {
+        "n": 2,
+        "title": "Farmers Market | City of Irvine",
+        "url": "https://cityofirvine.gov/great-park/farmers-market",
+        "domain": "cityofirvine.gov",
+        "snippet": "The Certified Farmers Market is operated by Mary Ann Senske."
+      }
+    ],
+    "contact": {
+      "label": "Mary Ann Senske, operator of the Certified Farmers Market at Stonegate Elementary",
+      "value": "714-733-3167 or info@myoccfm.com",
+      "href": "mailto:714-733-3167 or info@myoccfm.com"
+    },
+    "work": {
+      "searched": 12,
+      "read": 3,
+      "skills": [
+        "Search",
+        "Extract"
+      ],
+      "official": 6,
+      "model": "claude-fable-5-2",
+      "quotesChecked": 2,
+      "quotesVerified": 2
+    },
+    "savedAt": "2026-12-12T18:30:07.833Z"
+  },
+  "what does the farmers market in irvine california require from vendors who want to sell there and who is the manager to apply to": {
+    "status": "answered",
+    "answer": "The state list shows three certified markets in Irvine, each with its own manager to apply to. [1]\n- Stonegate Elementary (Sundays, the market on the city's page): Mary Ann Senske; request a vendor application at 714-733-3167 or info@myoccfm.com. [2]\n- The state list shows a different phone for Stonegate: (714) 497-5317. [1]\n- Mariner's Church (Saturdays): Trish Harrison, (949) 301-9180. [1]\n- Kaiser Permanente Irvine (Wednesdays): Gina Bauzon, (562) 754-2328. [1]\nThe pages do not say what permits or documents any of these markets require from vendors.",
+    "sources": [
+      {
+        "n": 1,
+        "title": "Certified Farmers' Markets by County as of October 1, 2026",
+        "url": "https://www.cdfa.ca.gov/is/docs/CurrentMrktsCounty.pdf",
+        "domain": "cdfa.ca.gov",
+        "snippet": "Stonegate Elementary CFM Stonegate Elementary School 100 Honors, Irvine CA 92620 Mary Ann Senske Sun 10am - 2pm Year-Round (714) 497-5317"
+      },
+      {
+        "n": 2,
+        "title": "Farmers Market | City of Irvine",
+        "url": "https://cityofirvine.gov/great-park/farmers-market",
+        "domain": "cityofirvine.gov",
+        "snippet": "The Certified Farmers Market is operated by Mary Ann Senske."
+      }
+    ],
+    "contact": {
+      "label": "Mary Ann Senske, operator of the Certified Farmers Market at Stonegate Elementary",
+      "value": "714-733-3167 or info@myoccfm.com",
+      "href": "mailto:714-733-3167 or info@myoccfm.com"
+    },
+    "work": {
+      "searched": 12,
+      "read": 5,
+      "skills": [
+        "Search",
+        "Extract"
+      ],
+      "official": 6,
+      "model": "claude-fable-5-2",
+      "quotesChecked": 2,
+      "quotesVerified": 2
+    },
+    "savedAt": "2026-12-12T18:30:10.569Z"
+  },
+  "what permits and approvals do i need to open a farmers market in anaheim california and who issues each one": {
+    "status": "answered",
+    "answer": "The pages prove two things a market manager needs: a city business license and a county health permit. [1] [2]\n- Business license: issued by the City of Anaheim, required to conduct business in the city. [1]\n- Health permit for a certified farmers market: issued by Orange County Environmental Health. [2]\n- Cost of that permit: $475, but this fee was listed only until June 30, 2026, so it may be out of date. [3]\n- Community Event Organizer permit: required by the Orange County Health Care Agency if the market has temporary food booths and their organizer is not the market operator. [3]\nThe pages do not cover Anaheim's zoning or site approval, or who issues the certified farmers' market certificate.",
+    "sources": [
+      {
+        "n": 1,
+        "title": "License & Permits | Anaheim, CA",
+        "url": "https://www.anaheim.net/624/License-Permits",
+        "domain": "anaheim.net",
+        "snippet": "If you are planning to conduct business in the City of Anaheim, you must obtain a City of Anaheim business license."
+      },
+      {
+        "n": 2,
+        "title": "Food Facility Health Permit | Orange County California - Health Care Agency",
+        "url": "https://ochealthinfo.com/about-hca/public-health-services/environmental-health-division/food/food-facility-health-permit",
+        "domain": "ochealthinfo.com",
+        "snippet": "Orange County Environmental Health is the enforcement agency that issues permits which authorize a person to operate a food facility or cottage food operation within Orange County."
+      },
+      {
+        "n": 3,
+        "title": "Food Booths / Temporary Food Facilities at Events | Orange County California - Health Care Agency",
+        "url": "https://www.ochealthinfo.com/services-programs/environmental-health/food-safety-programs/food-booths-temporary-food-facilities",
+        "domain": "ochealthinfo.com",
+        "snippet": "The Health Services Fees until June 30, 2026, are:"
+      }
+    ],
+    "contact": {
+      "label": "City of Anaheim Planning & Building, Business License",
+      "value": "(714) 765-5194",
+      "href": "tel:7147655194"
+    },
+    "work": {
+      "searched": 11,
+      "read": 4,
+      "skills": [
+        "Search",
+        "Extract"
+      ],
+      "official": 6,
+      "model": "claude-fable-5-2",
+      "quotesChecked": 3,
+      "quotesVerified": 3
+    },
+    "savedAt": "2026-12-12T18:30:11.577Z"
+  },
+  "what permits and approvals do i need to open a farmers market in irvine california and who issues each one": {
+    "status": "answered",
+    "answer": "Irvine requires an Annual Agricultural Sales Permit for a farmers market, and Orange County issues the health permit for a certified market. [1] [2]\n- Annual Agricultural Sales Permit: City of Irvine; apply through the IrvineReady! portal at least three weeks ahead. [1]\n- Encroachment Permit: required for access to undeveloped sites; apply to the city separately. [1]\n- Health permit for a certified farmers' market: Orange County Environmental Health; the listed fee was $475, but only until June 30, 2026, so it may be out of date. [2] [3]\n- Market certification: the state says to contact the County Agricultural Commissioner's Office. [4]\nThe pages do not give the city permit fee or the county certification steps.",
+    "sources": [
+      {
+        "n": 1,
+        "title": "Agricultural Sales | City of Irvine",
+        "url": "https://cityofirvine.org/building-permits-and-inspections/agricultural-sales",
+        "domain": "cityofirvine.org",
+        "snippet": "An Annual Agricultural Sales Permit is required for:"
+      },
+      {
+        "n": 2,
+        "title": "Food Facility Health Permit | Orange County California - Health Care Agency",
+        "url": "https://ochealthinfo.com/about-hca/public-health-services/environmental-health-division/food/food-facility-health-permit",
+        "domain": "ochealthinfo.com",
+        "snippet": "Orange County Environmental Health is the enforcement agency that issues permits which authorize a person to operate a food facility or cottage food operation within Orange County."
+      },
+      {
+        "n": 3,
+        "title": "Food Booths / Temporary Food Facilities at Events | Orange County California - Health Care Agency",
+        "url": "https://www.ochealthinfo.com/services-programs/environmental-health/food-safety-programs/food-booths-temporary-food-facilities",
+        "domain": "ochealthinfo.com",
+        "snippet": "The Health Services Fees until June 30, 2026, are:"
+      },
+      {
+        "n": 4,
+        "title": "CDFA - Certified Farmers' Markets - Direct Marketing Program",
+        "url": "https://www.cdfa.ca.gov/is/i_&_c/cfm.html",
+        "domain": "cdfa.ca.gov",
+        "snippet": "If you are interested in opening a Certified Farmers Market, or in becoming a Certified Producer, please contact the County Agricultural Commissioner"
+      }
+    ],
+    "work": {
+      "searched": 12,
+      "read": 6,
+      "skills": [
+        "Search",
+        "Extract"
+      ],
+      "official": 6,
+      "model": "claude-fable-5-2",
+      "quotesChecked": 4,
+      "quotesVerified": 4
+    },
+    "savedAt": "2026-12-12T18:31:33.345Z"
+  },
+  "markets irvine": {
+    "place": "Irvine",
+    "markets": [
+      {
+        "name": "Kaiser Permanente Irvine Certified Farmers' Market",
+        "address": "6640 Alton Parkway @ Sand Canyon Avenue in parking lot, Irvine, 92618",
+        "city": "Irvine",
+        "day": "Wednesday",
+        "hours": "9am - 2pm",
+        "season": "Year Round",
+        "manager": "Gina Bauzon",
+        "phone": "(562) 754-2328",
+        "email": "",
+        "apply": "",
+        "source": 1,
+        "quote": "Kaiser Permanente Irvine Certified Farmers' Market 6640 Alton Parkway @ Sand Canyon Avenue in parking lot, Irvine, 92618 Gina Bauzon Wed 9am - 2pm Year Round (562) 754-2328",
+        "sourceTitle": "Certified Farmers' Markets by County as of October 1, 2026",
+        "sourceUrl": "https://www.cdfa.ca.gov/is/docs/CurrentMrktsCounty.pdf",
+        "sourceDomain": "cdfa.ca.gov",
+        "official": true
+      },
+      {
+        "name": "Irvine Certified Farmers' Market @ Mariner's Church",
+        "address": "Bonita Canyon Dr. and Turtle Ridge Dr. at Mariner's Church, Irvine, 92603",
+        "city": "Irvine",
+        "day": "Saturday",
+        "hours": "8am - noon",
+        "season": "Year Round",
+        "manager": "Trish Harrison",
+        "phone": "(949) 301-9180",
+        "email": "",
+        "apply": "",
+        "source": 1,
+        "quote": "Irvine Certified Farmers' Market @ Mariner's Church Bonita Canyon Dr. and Turtle Ridge Dr. at Mariner's Church, Irvine, 92603 Trish Harrison Sat 8am - noon Year Round (949) 301-9180",
+        "sourceTitle": "Certified Farmers' Markets by County as of October 1, 2026",
+        "sourceUrl": "https://www.cdfa.ca.gov/is/docs/CurrentMrktsCounty.pdf",
+        "sourceDomain": "cdfa.ca.gov",
+        "official": true
+      },
+      {
+        "name": "Stonegate Elementary CFM",
+        "address": "Stonegate Elementary School 100 Honors, Irvine CA 92620",
+        "city": "Irvine",
+        "day": "Sunday",
+        "hours": "10am - 2pm",
+        "season": "Year-Round",
+        "manager": "Mary Ann Senske",
+        "phone": "(714) 497-5317",
+        "email": "info@myoccfm.com",
+        "apply": "Contact Mary Ann Senske at 714-733-3167 or info@myoccfm.com to request a vendor application",
+        "source": 1,
+        "quote": "Stonegate Elementary CFM Stonegate Elementary School 100 Honors, Irvine CA 92620 Mary Ann Senske Sun 10am - 2pm Year-Round (714) 497-5317",
+        "sourceTitle": "Certified Farmers' Markets by County as of October 1, 2026",
+        "sourceUrl": "https://www.cdfa.ca.gov/is/docs/CurrentMrktsCounty.pdf",
+        "sourceDomain": "cdfa.ca.gov",
+        "official": true
+      }
+    ],
+    "note": "No page lists vendor requirements or stall fees, and only the Stonegate market's page says how to apply; the sources also disagree on that market's phone (state list: (714) 497-5317; city page: 714-733-3167), and older pages still place it at Great Park.",
+    "tookMs": 9678,
+    "work": {
+      "searched": 11,
+      "read": 6,
+      "skills": [
+        "Search",
+        "Extract"
+      ],
+      "model": "claude-fable-5-2",
+      "listed": 3,
+      "verified": 3
+    },
+    "savedAt": "2026-12-12T18:39:49.848Z"
+  },
+  "markets santa ana": {
+    "place": "Santa Ana",
+    "markets": [
+      {
+        "name": "Bodhi Buddharealm Society Farmers Market",
+        "address": "3412 Westminster Ave x Susan Street, Santa Ana CA 92703",
+        "city": "Santa Ana",
+        "day": "Friday",
+        "hours": "5pm - 11pm",
+        "season": "Year-Round",
+        "manager": "Thich, Huyen Chau",
+        "phone": "(714) 328-6087",
+        "email": "",
+        "apply": "",
+        "source": 1,
+        "quote": "Bodhi Buddharealm Society Farmers Market 3412 Westminster Ave x Susan Street, Santa Ana CA 92703 Thich, Huyen Chau Fri 5pm - 11pm Year-Round (714) 328-6087",
+        "sourceTitle": "Certified Farmers' Markets by County as of October 1, 2026",
+        "sourceUrl": "https://www.cdfa.ca.gov/is/docs/CurrentMrktsCounty.pdf",
+        "sourceDomain": "cdfa.ca.gov",
+        "official": true
+      },
+      {
+        "name": "Tianguis Certified Farmers Market",
+        "address": "325 E 4Th St & French St (St @ Calle Cuatro Plz) Santa Ana Ca 92701",
+        "city": "Santa Ana",
+        "day": "",
+        "hours": "",
+        "season": "",
+        "manager": "",
+        "phone": "",
+        "email": "",
+        "apply": "",
+        "source": 3,
+        "quote": "Tianguis Certified Farmers Market Tianguis Certified Farmers Market 325 E 4Th St & French St (St @ Calle Cuatro Plz) Santa Ana Ca 92701 Santa Ana Certified Farmers Market",
+        "sourceTitle": "FOOD ESTABLISHMENTS AT RECURRING SPECIAL EVENTS",
+        "sourceUrl": "https://www.ochealthinfo.com/sites/healthcare/files/2023-10/Recurring_Events_101213.pdf",
+        "sourceDomain": "ochealthinfo.com",
+        "official": true
+      },
+      {
+        "name": "Farmers' Market",
+        "address": "3rd and Spurgeon Ave",
+        "city": "Santa Ana",
+        "day": "Sunday",
+        "hours": "10am- 2pm",
+        "season": "Year Round",
+        "manager": "",
+        "phone": "",
+        "email": "",
+        "apply": "",
+        "source": 2,
+        "quote": "Farmers' Market 3rd and Spurgeon Ave Santa Ana Sun 10am- 2pm Year Round",
+        "sourceTitle": "California W I C and Senior Authorized Farmers' Market List",
+        "sourceUrl": "https://www.cdph.ca.gov/Programs/CFH/DWICSN/CDPH%20Document%20Library/FarmersMarkets/TrainingResources/WICAuthorizedMarkets.pdf",
+        "sourceDomain": "cdph.ca.gov",
+        "official": true
+      }
+    ],
+    "note": "No page states how a vendor applies for a stall or the vendor requirements, and the pages give no day, hours or contact for the Tianguis market and no name, manager or confirmed phone for the Sunday market at 3rd and Spurgeon.",
+    "tookMs": 16322,
+    "work": {
+      "searched": 11,
+      "read": 5,
+      "skills": [
+        "Search",
+        "Extract"
+      ],
+      "model": "claude-fable-5-2",
+      "listed": 3,
+      "verified": 3
+    },
+    "savedAt": "2026-12-12T18:37:13.402Z"
+  },
+  "markets anaheim": {
+    "place": "Anaheim",
+    "markets": [
+      {
+        "name": "Downtown Anaheim Certified Farmers' Market",
+        "address": "201 W. Center St. Promenade, East of Harbor between Lincoln & Broadway, Anaheim, 92866",
+        "city": "Anaheim",
+        "day": "Thursday",
+        "hours": "11am - 3pm / 3pm - 7pm",
+        "season": "Year-Round (Sep - May / Jun - Aug)",
+        "manager": "Sierra Serda",
+        "phone": "(714) 956-3586",
+        "email": "",
+        "apply": "",
+        "source": 3,
+        "quote": "Downtown Anaheim Certified Farmers' Market 201 W. Center St. Promenade, East of Harbor between Lincoln & Broadway, Anaheim, 92866 Sierra Serda Thu 11am - 3pm / 3pm - 7pm",
+        "sourceTitle": "Certified Farmers' Markets by County as of October 1, 2026",
+        "sourceUrl": "https://www.cdfa.ca.gov/is/docs/CurrentMrktsCounty.pdf",
+        "sourceDomain": "cdfa.ca.gov",
+        "official": true
+      },
+      {
+        "name": "Kaiser Permanente Anaheim Certified Farmers' Market",
+        "address": "3440 E. La Palma Ave., E. La Palma & N. Crosby Wy., Anaheim, 92806",
+        "city": "Anaheim",
+        "day": "Friday",
+        "hours": "9am - 2pm",
+        "season": "Year Round",
+        "manager": "Gina Bauzon",
+        "phone": "(562) 754-2328",
+        "email": "",
+        "apply": "",
+        "source": 3,
+        "quote": "Kaiser Permanente Anaheim Certified Farmers' Market 3440 E. La Palma Ave., E. La Palma & N. Crosby Wy., Anaheim, 92806 Gina Bauzon Fri 9am - 2pm Year Round (562) 754-2328",
+        "sourceTitle": "Certified Farmers' Markets by County as of October 1, 2026",
+        "sourceUrl": "https://www.cdfa.ca.gov/is/docs/CurrentMrktsCounty.pdf",
+        "sourceDomain": "cdfa.ca.gov",
+        "official": true
+      },
+      {
+        "name": "Farmers Park Market",
+        "address": "400 S. Anaheim Blvd., Anaheim, CA 92805",
+        "city": "Anaheim",
+        "day": "Friday",
+        "hours": "4:00pm until 8:00pm",
+        "season": "",
+        "manager": "",
+        "phone": "",
+        "email": "",
+        "apply": "",
+        "source": 4,
+        "quote": "Farmers Park Market is back at Anaheim Packing District.",
+        "sourceTitle": "https://www.anaheim.net/calendar.aspx?view=list&year=2016&month=11&day=11",
+        "sourceUrl": "https://www.anaheim.net/calendar.aspx?view=list&year=2016&month=11&day=11",
+        "sourceDomain": "anaheim.net",
+        "official": true
+      }
+    ],
+    "note": "No page gives vendor application steps, stall requirements or email contacts, and the Farmers Park Market details come from a 2016 city calendar listing, so that market may no longer be running.",
+    "tookMs": 20069,
+    "work": {
+      "searched": 12,
+      "read": 4,
+      "skills": [
+        "Search",
+        "Extract"
+      ],
+      "model": "claude-fable-5-2",
+      "listed": 3,
+      "verified": 3
+    },
+    "savedAt": "2026-12-12T18:37:17.164Z"
+  },
+  "how does a vendor apply to sell at stonegate elementary cfm in irvine california who manages it and what paperwork is required": {
+    "status": "answered",
+    "answer": "You apply through the market's operator, Mary Ann Senske, by asking her for a vendor application [1].\n- Manager: Mary Ann Senske operates the market, and the state's certified market list also names her as manager [1] [2].\n- How to apply: call 714-733-3167 or email info@myoccfm.com to request a vendor application [1].\n- Other phone: the state list shows a different market phone, (714) 497-5317 [2].\n- Where and when: Stonegate Elementary, 100 Honors, Irvine, Sundays 10 a.m. to 2 p.m. [1].\nThe pages do not say what paperwork a vendor must hold, such as permits, certificates or insurance, so ask the operator.",
+    "sources": [
+      {
+        "n": 1,
+        "title": "Farmers Market | City of Irvine",
+        "url": "https://cityofirvine.gov/great-park/farmers-market",
+        "domain": "cityofirvine.gov",
+        "snippet": "For questions or to request an application to be a vendor, contact her at 714-733-3167 or info@myoccfm.com (Open in new window)."
+      },
+      {
+        "n": 2,
+        "title": "Certified Farmers' Markets by County as of October 1, 2026",
+        "url": "https://www.cdfa.ca.gov/is/docs/CurrentMrktsCounty.pdf",
+        "domain": "cdfa.ca.gov",
+        "snippet": "Stonegate Elementary CFM Stonegate Elementary School 100 Honors, Irvine CA 92620 Mary Ann Senske Sun 10am - 2pm Year-Round (714) 497-5317"
+      }
+    ],
+    "contact": {
+      "label": "Market operator Mary Ann Senske",
+      "value": "714-733-3167 or info@myoccfm.com",
+      "href": "mailto:714-733-3167 or info@myoccfm.com"
+    },
+    "work": {
+      "searched": 12,
+      "read": 6,
+      "skills": [
+        "Search",
+        "Extract"
+      ],
+      "official": 6,
+      "model": "claude-fable-5-2",
+      "quotesChecked": 2,
+      "quotesVerified": 2
+    },
+    "savedAt": "2026-12-12T18:40:32.300Z"
+  }
+}

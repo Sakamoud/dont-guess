@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Don't Guess: the build from A to Z</title>
+<meta name="claude:search" content="One-page overview of the Don't Guess permit desk, a Build Day entry for the Claude Community x Tavily hackathon in Orange County. Shows the problem, how the app works step by step, an answered example and a refused example, how it maps to the judging criteria, what is built, the clock to the 1 PM deadline, the submission checklist and the demo video outline. Also called a project plan, summary or brief.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: the desk is dark green, every block of the plan is a paper slip on it, and the two verdict stamps (blue, red) carry the meaning. */
+:root{
+  color-scheme: dark;
+  --desk:#14231d; --desk-2:#1b2f27; --rule:#2e463c; --text:#e6ece7; --muted:#9fb0a6;
+  --paper:#f6f1e4; --paper-2:#ece5d3; --ink:#1c211e; --ink-2:#4a524c; --line:#d5ccb6;
+  --blue:#24418f; --red:#b3321f; --mark:#ffe46b;
+  --serif:"IBM Plex Serif",Georgia,serif; --sans:"IBM Plex Sans","Helvetica Neue",Arial,sans-serif; --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box;margin:0}
+body{background:var(--desk);color:var(--text);font-family:var(--sans);font-size:16px;line-height:24px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding:40px 24px 72px;display:flex;flex-direction:column;gap:40px}
+.kicker{font-family:var(--mono);font-size:13px;color:var(--muted)}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(34px,5.4vw,56px);line-height:1.08;text-wrap:balance;margin-top:8px}
+.pitch{font-family:var(--serif);font-size:clamp(19px,2.3vw,24px);line-height:1.45;color:var(--text);max-width:34em;margin-top:16px;text-wrap:pretty}
+h2{font-family:var(--serif);font-weight:400;font-size:26px;line-height:32px;text-wrap:balance}
+.sec{display:flex;flex-direction:column;gap:16px}
+.sec>p.lead{color:var(--muted);max-width:60ch}
+.letter{font-family:var(--mono);font-size:13px;color:var(--muted);display:block;margin-bottom:4px}
+.paper{background:var(--paper);color:var(--ink);border-radius:4px;padding:20px 24px}
+.paper p{color:var(--ink-2)}
+.paper b,.paper strong{color:var(--ink);font-weight:600}
+.label{font-family:var(--mono);font-size:12px;color:var(--ink-2);margin-bottom:6px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media (max-width:860px){.grid2,.grid4{grid-template-columns:minmax(0,1fr)}}
+/* flow */
+.flow{list-style:none;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;counter-reset:s}
+.flow li{background:var(--paper);color:var(--ink);border-radius:4px;padding:16px;position:relative;counter-increment:s;display:flex;flex-direction:column;gap:6px;min-width:0}
+.flow li::before{content:counter(s);font-family:var(--mono);font-size:13px;color:var(--ink-2)}
+.flow h3{font-size:17px;line-height:22px;font-weight:600}
+.flow p{font-size:14px;line-height:20px;color:var(--ink-2)}
+.flow .who{font-family:var(--mono);font-size:12px;color:var(--blue);margin-top:auto;padding-top:6px}
+@media (max-width:980px){.flow{grid-template-columns:minmax(0,1fr)}}
+.ends{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media (max-width:860px){.ends{grid-template-columns:minmax(0,1fr)}}
+.slip{position:relative;padding-top:24px}
+.stamp{display:inline-block;font-family:var(--mono);font-weight:600;font-size:13px;letter-spacing:.04em;text-transform:uppercase;padding:6px 10px;border:2px solid currentColor;border-radius:3px;transform:rotate(-3deg);margin-bottom:14px}
+.stamp.ok{color:var(--blue)} .stamp.no{color:var(--red)}
+.q{font-size:15px;line-height:22px;color:var(--ink-2)}
+.a{font-family:var(--serif);font-size:20px;line-height:29px;color:var(--ink);margin:8px 0 12px;text-wrap:pretty}
+.quote{font-size:14px;line-height:21px;color:var(--ink)}
+.quote mark{background:var(--mark);color:inherit;padding:1px 2px}
+.src{font-family:var(--mono);font-size:12px;color:var(--ink-2);margin-top:6px;overflow-wrap:anywhere}
+/* scoring */
+.score h3{font-size:17px;line-height:22px;font-weight:600;color:var(--ink)}
+.score p{font-size:14.5px;line-height:21px;margin-top:6px}
+.tie{font-family:var(--mono);font-size:11.5px;color:var(--red);display:block;margin-bottom:4px}
+/* status + clock */
+.rows{list-style:none;padding:0;display:flex;flex-direction:column}
+.rows li{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:15px;line-height:22px;color:var(--ink)}
+.rows li:first-child{border-top:0;padding-top:0}
+.pill{font-family:var(--mono);font-size:11.5px;text-align:center;border-radius:3px;padding:1px 0;height:22px;line-height:20px;border:1px solid currentColor}
+.pill.done{color:var(--blue)} .pill.todo{color:var(--red)} .pill.you{color:var(--ink-2)}
+.t{font-family:var(--mono);font-size:14px;color:var(--ink);font-variant-numeric:tabular-nums}
+.rows li.stop{color:var(--red)} .rows li.stop .t{color:var(--red)}
+ol.plain{padding-left:20px;display:flex;flex-direction:column;gap:6px;color:var(--ink);font-size:15px;line-height:22px}
+footer{color:var(--muted);font-size:13.5px;line-height:20px;max-width:70ch}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="kicker">Build Day · Orange County · Saturday, December 12, 2026 · Track 1: City Hall Decoded</div>
+    <h1>Don't Guess: a permit desk that proves every answer</h1>
+    <p class="pitch">A farmers market vendor asks a permit question. The app answers only from official city and county pages and shows the exact sentence. If no page says it, it refuses and tells you who to ask.</p>
+  </header>
+
+  <section class="sec">
+    <h2><span class="letter">A · The problem</span>Every city has a different permit system</h2>
+    <div class="grid2">
+      <div class="paper">
+        <p class="label">Who has it</p>
+        <p><b>You do.</b> You run farmers markets across Southern California. Each city and county has its own permits, paperwork and fees, spread over many web pages.</p>
+      </div>
+      <div class="paper">
+        <p class="label">Why a normal chatbot is risky here</p>
+        <p>A chatbot answers confidently even when it is wrong. <b>A wrong permit answer costs real money:</b> a fine, a closed booth, or a lost market day.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2><span class="letter">B · How it works</span>Five steps, about 15 seconds</h2>
+    <ol class="flow">
+      <li><h3>Vendor asks</h3><p>One question in plain words, typed on one screen.</p><span class="who">You</span></li>
+      <li><h3>Search</h3><p>Two searches at once: the open web, and official government sites only.</p><span class="who">Tavily Search</span></li>
+      <li><h3>Read</h3><p>The best pages are pulled in full, with official ones ranked first.</p><span class="who">Tavily Extract</span></li>
+      <li><h3>Answer</h3><p>Claude answers using only that text and copies the sentence behind each claim.</p><span class="who">Claude Fable 5.2</span></li>
+      <li><h3>Check</h3><p>A program matches every quote to the page, word for word. One miss and the answer is thrown out.</p><span class="who">Our code</span></li>
+    </ol>
+  </section>
+
+  <section class="sec">
+    <h2><span class="letter">C · The two endings</span>Proven, or handed to a person</h2>
+    <p class="lead">These are real results from this morning's tests, shortened.</p>
+    <div class="ends">
+      <div class="paper slip">
+        <span class="stamp ok">On record · 3 quotes verified</span>
+        <p class="q">What health permit does a food vendor need to sell at a certified farmers market in Orange County?</p>
+        <p class="a">A Temporary Food Facility permit from Orange County Environmental Health. The site-specific type is the one for certified farmers markets.</p>
+        <p class="quote"><mark>Site-Specific permits are for Certified Farmer's Markets and swap meets.</mark></p>
+        <p class="src">ochealthinfo.com · Food Booths / Temporary Food Facilities at Events</p>
+      </div>
+      <div class="paper slip">
+        <span class="stamp no">Not on record · needs a person</span>
+        <p class="q">Can Orange County waive the health permit fee for a new farmers market vendor?</p>
+        <p class="a">The pages don't say. They list the fees and one exemption for nonprofit charities, but no waiver for new vendors.</p>
+        <p class="quote"><b>Who to ask:</b> Orange County Environmental Health, taken from the official page. The app writes the note to send, with the pages it already checked.</p>
+        <p class="src">No guess is given</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2><span class="letter">D · How judges score</span>Four scores, 1 to 5 each</h2>
+    <div class="grid4">
+      <div class="paper score"><span class="tie">Breaks ties</span><h3>Local impact</h3><p>A real Orange County problem from a real market operator, answered from Orange County's own pages.</p></div>
+      <div class="paper score"><span class="tie">&nbsp;</span><h3>It works</h3><p>Live answers from live pages. Saved copies of the demo questions if the Wi-Fi fails.</p></div>
+      <div class="paper score"><span class="tie">&nbsp;</span><h3>Real Claude + Tavily</h3><p>Tavily Search and Extract feed Claude's latest model. Each slip prints which ones ran.</p></div>
+      <div class="paper score"><span class="tie">&nbsp;</span><h3>Demo clarity</h3><p>One screen. A blue stamp means proven, a red stamp means handed off.</p></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2><span class="letter">E · Where the build stands</span>Working now, with three things left</h2>
+    <div class="grid2">
+      <div class="paper">
+        <p class="label">The app</p>
+        <ul class="rows">
+          <li><span class="pill done">done</span><span>One-screen app with the paper slip design</span></li>
+          <li><span class="pill done">done</span><span>Live Tavily search and extraction</span></li>
+          <li><span class="pill done">done</span><span>Claude answers with quotes, checked word for word</span></li>
+          <li><span class="pill done">done</span><span>Refusal with who to ask</span></li>
+          <li><span class="pill done">done</span><span>Saved results for offline</span></li>
+          <li><span class="pill todo">optional</span><span>Side-by-side view: one question, three cities</span></li>
+          <li><span class="pill todo">to do</span><span>Final look at the answer and refusal slips</span></li>
+          <li><span class="pill todo">to do</span><span>Put the code on GitHub</span></li>
+        </ul>
+      </div>
+      <div class="paper">
+        <p class="label">The clock, Pacific time</p>
+        <ul class="rows">
+          <li><span class="t">now</span><span>Polish, and the side-by-side view if you want it</span></li>
+          <li class="stop"><span class="t">12:15</span><span><b>Stop building</b></span></li>
+          <li><span class="t">12:15</span><span>Script, then record the video (2 minutes or less)</span></li>
+          <li><span class="t">12:35</span><span>Upload the video, push the code to GitHub</span></li>
+          <li><span class="t">12:45</span><span>Fill in and submit the form</span></li>
+          <li class="stop"><span class="t">1:00</span><span><b>Submissions due</b></span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2><span class="letter">F · To submit</span>One form, ten fields</h2>
+    <div class="grid2">
+      <div class="paper">
+        <p class="label">What the form asks</p>
+        <ul class="rows">
+          <li><span class="pill you">you</span><span>Team name</span></li>
+          <li><span class="pill you">you</span><span>Your name, email and LinkedIn link</span></li>
+          <li><span class="pill done">set</span><span>Track: City Hall Decoded</span></li>
+          <li><span class="pill done">set</span><span>Tavily skills used: Search (plus extraction)</span></li>
+          <li><span class="pill todo">to do</span><span>Repo link on GitHub</span></li>
+          <li><span class="pill todo">to do</span><span>Two or three sentences on what it does</span></li>
+          <li><span class="pill todo">to do</span><span>Video link anyone can open</span></li>
+          <li><span class="pill you">you</span><span>Tick "OK to share publicly"</span></li>
+        </ul>
+      </div>
+      <div class="paper">
+        <p class="label">The video, in under 2 minutes</p>
+        <ol class="plain">
+          <li>Who you are and the problem: every city, a different permit system.</li>
+          <li>Question one: a proven answer. Click the source link.</li>
+          <li>Question two: the refusal, and who to ask.</li>
+          <li>How it works: Tavily finds and reads, Claude answers, every quote is checked.</li>
+          <li>Why it matters: a wrong permit answer costs a market day.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <footer>Example answers come from live tests on ochealthinfo.com this morning and are shortened here. Permit rules change, so the app always links the page it used.</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Civic sign design</title>
+<meta name="claude:search" content="A design mockup for a library front desk assistant styled like public wayfinding signage. The whole screen is a blue sign with the answer in very large type when the sources prove it, and turns into a yellow sign pointing to a librarian when they do not. Two example questions switch between the two. Bold, flat, road sign look.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&family=Overpass+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Layout: the whole screen is one sign. Blue sign means the pages prove it, yellow sign means go to a person. The answer is the biggest thing on screen. */
+:root {
+  color-scheme: light;
+  --blue: #12388a; --blue-deep: #0c2a6b; --yellow: #ffd02e; --black: #101114; --white: #ffffff;
+  --ground: var(--blue); --on: var(--white); --on-2: rgba(255, 255, 255, 0.82); --rule: rgba(255, 255, 255, 0.34); --well: var(--blue-deep);
+  --sans: "Overpass", "Helvetica Neue", Arial, sans-serif;
+  --mono: "Overpass Mono", ui-monospace, Menlo, monospace;
+}
+body[data-state="refuse"] { --ground: var(--yellow); --on: var(--black); --on-2: rgba(16, 17, 20, 0.8); --rule: rgba(16, 17, 20, 0.38); --well: #f2bf12; }
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { background: var(--ground); color: var(--on); font-family: var(--sans); font-size: 16px; line-height: 24px; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; transition: background-color 220ms ease, color 220ms ease; -webkit-font-smoothing: antialiased; }
+p, h1, h2, ol, ul { margin: 0; } ol, ul { padding: 0; list-style: none; }
+button, input { font: inherit; color: inherit; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--on); outline-offset: 3px; border-radius: 4px; }
+body[data-state="answer"] .s-refuse, body[data-state="refuse"] .s-answer { display: none !important; }
+
+header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 40px; border-bottom: 2px solid var(--rule); }
+.brand { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+.wordmark { font-weight: 800; font-size: 20px; letter-spacing: 0.01em; }
+.place { color: var(--on-2); }
+.sample { font-family: var(--mono); font-size: 13px; color: var(--on-2); white-space: nowrap; }
+
+main { padding: 32px 40px 24px; display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 40px; align-items: start; min-height: 0; overflow-y: auto; }
+.sign { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+.asked { font-size: 20px; line-height: 28px; color: var(--on-2); max-width: 30em; }
+.asked b { font-weight: 600; color: var(--on); }
+.big { font-weight: 800; font-size: clamp(56px, 10.5vw, 148px); line-height: 0.95; letter-spacing: -0.02em; text-wrap: balance; }
+.big small { display: block; font-size: 0.3em; line-height: 1.2; letter-spacing: 0; font-weight: 600; margin-bottom: 0.3em; }
+.sub { font-size: 26px; line-height: 34px; font-weight: 600; max-width: 24em; text-wrap: pretty; }
+.arrow { display: flex; align-items: center; gap: 24px; }
+.arrow .big { white-space: nowrap; }
+.arrow svg { flex: none; width: clamp(64px, 9vw, 124px); height: auto; }
+.btn { align-self: flex-start; height: 56px; padding: 0 28px; border: 0; border-radius: 8px; background: var(--black); color: var(--white); font-weight: 800; font-size: 18px; cursor: pointer; transition: transform 140ms ease, background-color 140ms ease; }
+.btn:hover { background: #2a2c33; } .btn:active { transform: scale(0.97); }
+
+.posted { border: 2px solid var(--rule); border-radius: 12px; overflow: hidden; }
+.posted h2 { font-size: 15px; font-weight: 600; padding: 12px 16px; background: var(--well); border-bottom: 2px solid var(--rule); }
+.posted li { padding: 14px 16px; border-bottom: 2px solid var(--rule); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; }
+.posted li:last-child { border-bottom: 0; }
+.posted a { font-weight: 600; text-underline-offset: 4px; text-decoration-thickness: 2px; text-decoration-color: var(--rule); }
+.posted a:hover { text-decoration-color: var(--on); }
+.posted svg { grid-row: 1 / span 2; grid-column: 2; align-self: center; }
+.posted span { font-family: var(--mono); font-size: 13px; color: var(--on-2); }
+.posted q { quotes: none; display: block; grid-column: 1; font-size: 15px; line-height: 22px; }
+.posted q b { background: var(--yellow); color: var(--black); padding: 1px 5px; border-radius: 3px; font-weight: 600; }
+
+footer { padding: 16px 40px 24px; border-top: 2px solid var(--rule); display: grid; gap: 10px; }
+.say { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: center; }
+.say label { font-size: 15px; font-weight: 600; }
+.say input { height: 52px; padding: 0 16px; border-radius: 8px; background: var(--white); color: var(--black); border: 2px solid var(--black); min-width: 0; font-size: 17px; }
+.say input::placeholder { color: #5d616b; }
+.say .btn { height: 52px; align-self: auto; }
+.try { display: flex; flex-wrap: wrap; gap: 4px 24px; font-size: 15px; color: var(--on-2); align-items: center; }
+.try button { background: none; border: 0; padding: 4px 0; min-height: 32px; color: var(--on); text-decoration: underline; text-decoration-thickness: 2px; text-decoration-color: var(--rule); text-underline-offset: 4px; cursor: pointer; text-align: left; }
+.try button:hover, .try button[aria-pressed="true"] { text-decoration-color: var(--on); }
+
+@media (max-width: 900px) {
+  body { display: block; }
+  header, footer { padding-left: 20px; padding-right: 20px; }
+  main { grid-template-columns: minmax(0, 1fr); padding: 24px 20px; gap: 28px; overflow: visible; }
+  .sub { font-size: 20px; line-height: 28px; }
+  .say { grid-template-columns: minmax(0, 1fr) auto; } .say label { grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: reduce) { body { transition: none; } }
+</style>
+</head>
+<body data-state="answer">
+<header>
+  <div class="brand"><span class="wordmark">Don't Guess</span><span class="place">Haskett Library front desk</span></div>
+  <span class="sample">Sample data, not live</span>
+</header>
+
+<main>
+  <section class="sign s-answer" aria-label="Answer">
+    <p class="asked">Caller asked <b>What time does Haskett Library open on Saturdays?</b></p>
+    <p class="big"><small>Saturday, opens</small>10:00 AM</p>
+    <p class="sub">Closes 6:00 PM. Two of the library's own pages say so.</p>
+  </section>
+  <section class="sign s-refuse" aria-label="Not answered">
+    <p class="asked">Caller asked <b>Can you let me in before opening?</b></p>
+    <div class="arrow">
+      <p class="big"><small>The pages don't say</small>Ask a<br>librarian</p>
+      <svg viewBox="0 0 120 120" fill="none" stroke="#101114" stroke-width="14" stroke-linecap="square" aria-hidden="true"><path d="M14 60h86"/><path d="M62 20l40 40-40 40"/></svg>
+    </div>
+    <p class="sub">The library's pages list opening hours, not early entry. I won't guess, so this goes to a person.</p>
+    <button type="button" class="btn">Hand off to a librarian</button>
+  </section>
+
+  <aside class="posted s-answer" aria-label="Sources">
+    <h2>Posted on</h2>
+    <ol>
+      <li><a href="#">Haskett Branch Library: hours and location</a><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 14L14 6M7 6h7v7"/></svg><span>anaheim.net</span><q><b>Saturday: 10:00 AM to 6:00 PM</b></q></li>
+      <li><a href="#">Anaheim Public Library: branches</a><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 14L14 6M7 6h7v7"/></svg><span>anaheim.net</span><q><b>Haskett Branch. Sat 10 AM to 6 PM</b></q></li>
+    </ol>
+  </aside>
+  <aside class="posted s-refuse" aria-label="Pages checked">
+    <h2>Checked, nothing posted</h2>
+    <ol>
+      <li><a href="#">Haskett Branch Library: hours and location</a><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 14L14 6M7 6h7v7"/></svg><span>anaheim.net</span><q>Lists opening hours only</q></li>
+      <li><a href="#">Library policies and conduct</a><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 14L14 6M7 6h7v7"/></svg><span>anaheim.net</span><q>Nothing about entry outside posted hours</q></li>
+    </ol>
+  </aside>
+</main>
+
+<footer>
+  <form class="say" id="say">
+    <label for="q">Caller asks</label>
+    <input id="q" type="text" placeholder="Type a question" autocomplete="off">
+    <button type="submit" class="btn">Ask</button>
+  </form>
+  <div class="try">
+    <span>Try</span>
+    <button type="button" data-set="answer" aria-pressed="true">What time does Haskett Library open on Saturdays?</button>
+    <button type="button" data-set="refuse" aria-pressed="false">Can you let me in before opening?</button>
+  </div>
+</footer>
+
+<script>
+  // Mockup only: the two example questions switch between the blue answer sign and the yellow "ask a person" sign.
+  const buttons = document.querySelectorAll("[data-set]");
+  buttons.forEach((b) => b.addEventListener("click", () => {
+    document.body.dataset.state = b.dataset.set;
+    buttons.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+  }));
+  document.getElementById("say").addEventListener("submit", (e) => e.preventDefault());
+</script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "dont-guess",
+  "version": "1.0.0",
+  "description": "One front door for farmers market permits in California. Tavily finds and reads official pages, Claude answers only from that text, and every quote is checked word for word.",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.20.0",
+    "@tavily/core": "^1.1.0"
+  },
+  "private": true
+}
