@@ -239,7 +239,14 @@
     if (e.target.id !== "dirFilter") return;
     const q = e.target.value.trim().toLowerCase(); let n = 0;
     box.querySelectorAll(".mk.op").forEach((c) => { const on = !q || c.textContent.toLowerCase().includes(q); c.hidden = !on; if (on) n += 1; });
-    $("#dirCount").textContent = q ? `${n} shown` : "";
+    $("#dirCount").innerHTML = !q ? "" : n ? `${n} shown` : `<button type="button" class="btn small" data-lookup="${esc(e.target.value.trim())}">Search the web for “${esc(e.target.value.trim())}”</button>`;
+  });
+  box.addEventListener("click", async (e) => {
+    const b = e.target.closest("[data-lookup]"); if (!b) return;
+    const name = b.dataset.lookup, view = state.view;
+    window.lookupName = name;
+    try { await window.findMarkets(view, state.data[view].place); } finally { window.lookupName = ""; }
+    const f = $("#dirFilter"); if (f) { f.value = name.split(" ")[0]; f.dispatchEvent(new Event("input", { bubbles: true })); }
   });
   chips.addEventListener("click", (e) => { const b = e.target.closest("[data-day]"); if (!b) return; state.day = b.dataset.day; draw(); });
   box.addEventListener("click", (e) => {
@@ -271,7 +278,7 @@
       box.innerHTML = `<div class="mk-loading">${window.loaderHtml(kind === "vendors" ? "Searching for market vendors" : "Searching for market operators")}</div><div class="mk-grid" id="opGrid"></div>`;
       const grid = $("#opGrid");
       try {
-        const res = await fetch("/api/operators", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ area: value, kind: noun }) });
+        const res = await fetch("/api/operators", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ area: value, kind: noun, name: window.lookupName || "" }) });
         if (!res.ok || !res.body) throw new Error("failed");
         const reader = res.body.getReader(), dec = new TextDecoder(); let buf = "";
         for (;;) {

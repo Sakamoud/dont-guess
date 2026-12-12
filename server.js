@@ -381,11 +381,15 @@ async function findSite(o) {
   return "";
 }
 const opKey = (n) => squash(n).replace(/\b(inc|llc|co|company|the|corp|corporation)\b/g, "").replace(/[^a-z0-9]/g, "");
-async function operators(area, onBatch = () => {}, kind = "operators") {
+async function operators(area, onBatch = () => {}, kind = "operators", name = "") {
   const started = Date.now();
   const seenOps = new Set(), seenUrls = new Set(), all = [];
   let pagesRead = 0, listed = 0;
-  await Promise.all((kind === "vendors" ? vendorQueries(area) : operatorQueries(area)).map(async (q) => {
+  const queries = name
+    ? [`"${name}" ${area} California`, `${name} farmers market ${area}`, `${name} ${area} ${kind === "vendors" ? "products where to buy" : "market operator"}`]
+    : (kind === "vendors" ? vendorQueries(area) : operatorQueries(area));
+  const extra = name ? `\n\nThe user is looking for one business by name: "${name}". List it if a source shows it is a real ${kind === "vendors" ? "food, farm or goods business" : "market operator"} in or near the area, even when the source names no farmers market. Do not list unrelated businesses.` : "";
+  await Promise.all(queries.map(async (q) => {
     try {
       const found = await tv.search(q, { searchDepth: "advanced", maxResults: 8 });
       const results = (found.results || []).filter((r) => r.url && !seenUrls.has(r.url) && seenUrls.add(r.url));
@@ -394,7 +398,7 @@ async function operators(area, onBatch = () => {}, kind = "operators") {
       const pages = results.map((r, i) => ({ n: i + 1, title: r.title || domainOf(r.url), url: r.url, domain: domainOf(r.url), text: String(r.content || "").slice(0, 2500) }));
       const excerpts = pages.map((p) => `<source n="${p.n}" url="${p.url}" title="${p.title.replace(/"/g, "'")}">\n${p.text}\n</source>`).join("\n\n");
       const res = await claude.messages.create({
-        model: SUGGEST_MODEL, max_tokens: 4000, system: kind === "vendors" ? VENDORS_SYSTEM : OPS_SYSTEM,
+        model: SUGGEST_MODEL, max_tokens: 4000, system: (kind === "vendors" ? VENDORS_SYSTEM : OPS_SYSTEM) + extra,
         output_config: { effort: "low", format: { type: "json_schema", schema: OPS_SCHEMA } },
         messages: [{ role: "user", content: `Area: ${area}, California\n\nExcerpts from public pages:\n\n${excerpts}` }]
       });
@@ -479,13 +483,14 @@ http.createServer(async (req, res) => {
     for await (const chunk of req) { raw += chunk; if (raw.length > 2000) return send(res, 413, '{"error":"too long"}'); }
     let area = "";
     let kind = "operators";
-    try { const b = JSON.parse(raw || "{}"); area = String(b.area || "").trim().slice(0, 60); if (b.kind === "vendors") kind = "vendors"; } catch { return send(res, 400, '{"error":"bad request"}'); }
+    let name = "";
+    try { const b = JSON.parse(raw || "{}"); area = String(b.area || "").trim().slice(0, 60); if (b.kind === "vendors") kind = "vendors"; name = String(b.name || "").replace(/["\n]/g, " ").trim().slice(0, 60); } catch { return send(res, 400, '{"error":"bad request"}'); }
     if (!area) return send(res, 400, '{"error":"empty area"}');
     const k = kind + " " + area;
     // Streams one JSON line per batch so operators appear on the page as they are found
     res.writeHead(200, { "Content-Type": "application/x-ndjson; charset=utf-8", "Cache-Control": "no-store", "X-Accel-Buffering": "no" });
     try {
-      const out = await operators(area, (batch) => res.write(JSON.stringify({ operators: batch }) + "\n"), kind);
+      const out = await operators(area, (batch) => res.write(JSON.stringify({ operators: batch }) + "\n"), kind, name);
       // Live web search returns slightly different pages each run, so results are added to what was found
       // before for this area. The list only grows, and the count stays steady between searches.
       const before = (loadSaved()[key(k)] || {}).operators || [];

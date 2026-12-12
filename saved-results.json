@@ -282,7 +282,7 @@
   },
   "what does the farmers market in irvine california require from vendors who want to sell there and who is the manager to apply to": {
     "status": "answered",
-    "answer": "The City of Irvine's Certified Farmers Market is operated by Mary Ann Senske, and you request a vendor application from her [1].\n- Vendor application: ask Mary Ann Senske at 714-733-3167 or info@myoccfm.com [1].\n- Where and when: Stonegate Elementary, 100 Honors, Sundays 10 a.m. to 2 p.m. [1].\n- The state list names the same manager but a different market phone, (714) 497-5317 [2].\n- Another Irvine market: Mariner's Church, manager Trish Harrison, (949) 301-9180 [2].\n- Another Irvine market: Kaiser Permanente Irvine, manager Gina Bauzon, (562) 754-2328 [2].",
+    "answer": "Apply to Mary Ann Senske, who operates the City of Irvine's Certified Farmers Market at Stonegate Elementary, 100 Honors. [1] [2]\n- Vendor application: request it from her at 714-733-3167 or info@myoccfm.com. [1]\n- Vendor requirements: the application is the only step the city page names. [1]\n- Second phone: the state list shows a different market number, (714) 497-5317. [2]\n- Market hours: Sundays, 10 a.m. to 2 p.m. [1]\n- Other Irvine markets on the state list: Mariner's Church (manager Trish Harrison, (949) 301-9180) and Kaiser Permanente Irvine (manager Gina Bauzon, (562) 754-2328). [2]",
     "sources": [
       {
         "n": 1,
@@ -296,11 +296,11 @@
         "title": "Certified Farmers' Markets by County as of October 1, 2026",
         "url": "https://www.cdfa.ca.gov/is/docs/CurrentMrktsCounty.pdf",
         "domain": "cdfa.ca.gov",
-        "snippet": "Mary Ann Senske Sun 10am - 2pm Year-Round (714) 497-5317"
+        "snippet": "Stonegate Elementary CFM Stonegate Elementary School 100 Honors, Irvine CA 92620 Mary Ann Senske Sun 10am - 2pm Year-Round (714) 497-5317"
       }
     ],
     "contact": {
-      "label": "Mary Ann Senske, operator of the Certified Farmers Market",
+      "label": "Mary Ann Senske, market operator (Certified Farmers Market at Stonegate Elementary)",
       "value": "714-733-3167 or info@myoccfm.com",
       "href": "mailto:714-733-3167 or info@myoccfm.com"
     },
@@ -317,10 +317,10 @@
       "quotesVerified": 2
     },
     "ask": [
-      "What permits, certificates and insurance must vendors hold?",
-      "What are the stall and application fees?",
-      "Which phone number for the market is current?",
-      "Are you accepting new vendors now?"
+      "What permits and certificates must vendors hold?",
+      "Is liability insurance required?",
+      "What are the stall fees?",
+      "Which phone number is current?"
     ],
     "forms": [
       {
@@ -331,7 +331,7 @@
         "official": true
       },
       {
-        "title": "<u>APPLICATION FOR CERTIFIED FARMERS MARKET PERMIT</u>",
+        "title": "APPLICATION FOR CERTIFIED FARMERS MARKET PERMIT",
         "url": "https://www.placer.ca.gov/DocumentCenter/View/8985/Certified-Farmers-Market-Application-PDF-Fillable-Form",
         "domain": "placer.ca.gov",
         "pdf": false,
@@ -343,16 +343,9 @@
         "domain": "cityofirvine.org",
         "pdf": false,
         "official": true
-      },
-      {
-        "title": "What Farmers Market Managers Want in Vendor Applications",
-        "url": "https://findhomegrown.com/blog/what-farmers-market-managers-want-vendor-application",
-        "domain": "findhomegrown.com",
-        "pdf": false,
-        "official": false
       }
     ],
-    "savedAt": "2026-12-12T19:50:30.165Z"
+    "savedAt": "2026-12-12T19:51:24.412Z"
   },
   "what permits and approvals do i need to open a farmers market in anaheim california and who issues each one": {
     "status": "answered",
@@ -2886,17 +2879,18 @@
       {
         "name": "Backyard Mary Bloody Mary Mix",
         "area": "Dana Point Farmers Market",
-        "about": "Bloody Mary mix sold at the Dana Point farmers market.",
-        "website": "",
+        "about": "Sells Bloody Mary mix at the Dana Point market.",
+        "website": "https://backyardmary.com",
         "source": 1,
         "quote": "Vendors include Gourmet Tamales, Backyard Mary Bloody Mary Mix, Nature's Nectar Juices, Julian Apple Pies and more.",
         "sourceUrl": "https://enjoyorangecounty.com?p=656",
-        "sourceDomain": "enjoyorangecounty.com"
+        "sourceDomain": "enjoyorangecounty.com",
+        "siteFound": true
       },
       {
         "name": "Bella's Treasures",
         "area": "Dana Point Farmers Market",
-        "about": "Handmade crafts sold at the Dana Point farmers market.",
+        "about": "Craft vendor at the Dana Point market.",
         "website": "",
         "source": 1,
         "quote": "Craft vendors include Bella's Treasures, Giggling Ninja, Natural Paradise OC, and many more.",
@@ -2906,7 +2900,7 @@
       {
         "name": "Black Sheep Farms",
         "area": "Orange Homegrown Farmers & Artisans Market, Orange",
-        "about": "Sells fresh produce.",
+        "about": "Fresh produce.",
         "website": "",
         "source": 2,
         "quote": "Black Sheep Farms started their company in 2013 and has been selling fresh produce ever since.",
@@ -2916,39 +2910,39 @@
       {
         "name": "BLT Leatherworks",
         "area": "Buena Park Farmers' Marketplace, Buena Park",
-        "about": "Makes and sells handmade leather goods.",
+        "about": "Handmade leather goods.",
         "website": "",
         "source": 2,
-        "quote": "Bob Turnbull at his stand, BLT Leatherworks, at the Buena Park Farmers’ Marketplace in Buena Park",
+        "quote": "Bob Turnbull at his stand, BLT Leatherworks, at the Buena Park Farmers’ Marketplace in Buena Park, Calif., on Saturday, April 12, 2025. Turnbull makes and sells handmade leather goods.",
         "sourceUrl": "https://voiceofoc.org/2025/06/roaming-oc-farmers-markets",
         "sourceDomain": "voiceofoc.org"
       },
       {
         "name": "Bread Artisan Bakery",
-        "area": "Ladera Ranch Farmers' Market",
-        "about": "Sells pastries such as danishes and croissants.",
+        "area": "Ladera Ranch Farmers’ Market",
+        "about": "Pastries such as danishes and croissants.",
         "website": "",
-        "source": 4,
-        "quote": "you can also find local favorites such as Bread Artisan Bakery",
+        "source": 2,
+        "quote": "Authentic pastries like danishes and croissants at Bread Artisan Bakery tend to sell out fast",
         "sourceUrl": "http://voiceofoc.org/2021/04/oc-farmers-markets-come-out-strong-after-a-year-of-limbo",
         "sourceDomain": "voiceofoc.org"
       },
       {
         "name": "Buy Ranch Direct",
-        "area": "Farmakis Farms market, San Juan Capistrano",
-        "about": "Grass-fed meat sold at the Farmakis Farms market.",
+        "area": "Farmakis Farms, San Juan Capistrano",
+        "about": "Sells 100% grass-fed meat.",
         "website": "",
-        "source": 7,
+        "source": 5,
         "quote": "It has my favorite fresh fish vendor, OC Wild Seafood, and my favorite 100% grass-fed meat vendor, Buy Ranch Direct.",
         "sourceUrl": "https://www.linkedin.com/pulse/best-farmers-markets-orange-county-verso-homes",
         "sourceDomain": "linkedin.com"
       },
       {
         "name": "Dang Brother Pizza",
-        "area": "Ladera Ranch Farmers' Market",
-        "about": "Sells wood-fired pizza cooked in a fire truck oven.",
+        "area": "Ladera Ranch Farmers’ Market",
+        "about": "Wood-fired pizza cooked in a converted fire truck.",
         "website": "",
-        "source": 4,
+        "source": 2,
         "quote": "Dang Brother Pizza offers fresh, wood-fired pizza cooked in a real fire truck.",
         "sourceUrl": "http://voiceofoc.org/2021/04/oc-farmers-markets-come-out-strong-after-a-year-of-limbo",
         "sourceDomain": "voiceofoc.org"
@@ -2966,17 +2960,18 @@
       {
         "name": "Farmakis Farms",
         "area": "San Juan Capistrano",
-        "about": "",
-        "website": "",
-        "source": 1,
-        "quote": "Farmakis Farms",
-        "sourceUrl": "https://www.orangecounty.net/html/shop-produce.html",
-        "sourceDomain": "orangecounty.net"
+        "about": "Sells Christmas trees along with handmade cards, soaps, jewelry, candles and art.",
+        "website": "https://farmakisfarms.com",
+        "source": 5,
+        "quote": "## 7. Farmakis Farms",
+        "sourceUrl": "https://www.linkedin.com/pulse/best-farmers-markets-orange-county-verso-homes",
+        "sourceDomain": "linkedin.com",
+        "siteFound": true
       },
       {
         "name": "Giggling Ninja",
         "area": "Dana Point Farmers Market",
-        "about": "Crafts sold at the Dana Point farmers market.",
+        "about": "Craft vendor at the Dana Point market.",
         "website": "",
         "source": 1,
         "quote": "Craft vendors include Bella's Treasures, Giggling Ninja, Natural Paradise OC, and many more.",
@@ -2986,7 +2981,7 @@
       {
         "name": "Gourmet Tamales",
         "area": "Dana Point Farmers Market",
-        "about": "Tamales sold at the Dana Point farmers market.",
+        "about": "Sells tamales at the Dana Point market.",
         "website": "",
         "source": 1,
         "quote": "Vendors include Gourmet Tamales, Backyard Mary Bloody Mary Mix, Nature's Nectar Juices, Julian Apple Pies and more.",
@@ -2996,29 +2991,41 @@
       {
         "name": "Jav's BBQ",
         "area": "Anaheim Downtown Farmers Market",
-        "about": "Barbecue food sold at the Anaheim Downtown farmers market.",
-        "website": "",
+        "about": "Sells barbecue food at the Anaheim market.",
+        "website": "https://javsbbq.co",
         "source": 1,
         "quote": "dining booths and vendors including Zen Tea, The Poisoned Apples, Me Gusta Tamales, Jav's BBQ and more.",
         "sourceUrl": "https://enjoyorangecounty.com?p=656",
-        "sourceDomain": "enjoyorangecounty.com"
+        "sourceDomain": "enjoyorangecounty.com",
+        "siteFound": true
       },
       {
         "name": "Julian Apple Pies",
         "area": "Dana Point Farmers Market",
-        "about": "Apple pies sold at the Dana Point farmers market.",
-        "website": "",
+        "about": "Sells apple pies at the Dana Point market.",
+        "website": "https://julianapplealley.com",
         "source": 1,
         "quote": "Vendors include Gourmet Tamales, Backyard Mary Bloody Mary Mix, Nature's Nectar Juices, Julian Apple Pies and more.",
         "sourceUrl": "https://enjoyorangecounty.com?p=656",
-        "sourceDomain": "enjoyorangecounty.com"
+        "sourceDomain": "enjoyorangecounty.com",
+        "siteFound": true
+      },
+      {
+        "name": "Manny O’Campo’s Eternity Handmade Jewelry",
+        "area": "Downtown Anaheim Farmers’ Market",
+        "about": "Handcrafted jewelry, crystals and gemstones.",
+        "website": "",
+        "source": 2,
+        "quote": "Manny O’Campo runs Eternity Handmade Jewelry, selling thoughtfully handcrafted jewelry, crystals and gemstones.",
+        "sourceUrl": "http://voiceofoc.org/2021/04/oc-farmers-markets-come-out-strong-after-a-year-of-limbo",
+        "sourceDomain": "voiceofoc.org"
       },
       {
         "name": "Me Gusta Mexican Food Specialties",
-        "area": "Downtown Anaheim Farmers' Market",
-        "about": "Sells pupusas and Mexican food.",
+        "area": "Downtown Anaheim Farmers’ Market",
+        "about": "Mexican foods such as tamales and pupusas.",
         "website": "",
-        "source": 4,
+        "source": 2,
         "quote": "pupusas (Me Gusta Mexican Food Specialties)",
         "sourceUrl": "http://voiceofoc.org/2021/04/oc-farmers-markets-come-out-strong-after-a-year-of-limbo",
         "sourceDomain": "voiceofoc.org"
@@ -3035,10 +3042,10 @@
       },
       {
         "name": "Mom’s Specialty Foods",
-        "area": "Downtown Anaheim Farmers' Market",
-        "about": "Sells hummus.",
+        "area": "Downtown Anaheim Farmers’ Market",
+        "about": "Hummus and other specialty foods.",
         "website": "",
-        "source": 4,
+        "source": 2,
         "quote": "hummus (Mom’s Specialty Foods)",
         "sourceUrl": "http://voiceofoc.org/2021/04/oc-farmers-markets-come-out-strong-after-a-year-of-limbo",
         "sourceDomain": "voiceofoc.org"
@@ -3046,7 +3053,7 @@
       {
         "name": "Natural Paradise OC",
         "area": "Dana Point Farmers Market",
-        "about": "Crafts sold at the Dana Point farmers market.",
+        "about": "Craft vendor at the Dana Point market.",
         "website": "",
         "source": 1,
         "quote": "Craft vendors include Bella's Treasures, Giggling Ninja, Natural Paradise OC, and many more.",
@@ -3056,19 +3063,20 @@
       {
         "name": "Nature's Nectar Juices",
         "area": "Dana Point Farmers Market",
-        "about": "Juices sold at the Dana Point farmers market.",
-        "website": "",
+        "about": "Sells juices at the Dana Point market.",
+        "website": "https://naturesnectarr.com",
         "source": 1,
         "quote": "Vendors include Gourmet Tamales, Backyard Mary Bloody Mary Mix, Nature's Nectar Juices, Julian Apple Pies and more.",
         "sourceUrl": "https://enjoyorangecounty.com?p=656",
-        "sourceDomain": "enjoyorangecounty.com"
+        "sourceDomain": "enjoyorangecounty.com",
+        "siteFound": true
       },
       {
         "name": "OC Wild Seafood",
-        "area": "Farmakis Farms market, San Juan Capistrano",
-        "about": "Fresh fish sold at the Farmakis Farms market.",
+        "area": "Farmakis Farms, San Juan Capistrano",
+        "about": "Sells fresh fish.",
         "website": "",
-        "source": 7,
+        "source": 5,
         "quote": "It has my favorite fresh fish vendor, OC Wild Seafood, and my favorite 100% grass-fed meat vendor, Buy Ranch Direct.",
         "sourceUrl": "https://www.linkedin.com/pulse/best-farmers-markets-orange-county-verso-homes",
         "sourceDomain": "linkedin.com"
@@ -3084,9 +3092,19 @@
         "sourceDomain": "yelp.com"
       },
       {
+        "name": "The Poisoned Apples",
+        "area": "Anaheim Downtown Farmers Market",
+        "about": "Dining booth vendor at the Anaheim market.",
+        "website": "",
+        "source": 1,
+        "quote": "dining booths and vendors including Zen Tea, The Poisoned Apples, Me Gusta Tamales, Jav's BBQ and more.",
+        "sourceUrl": "https://enjoyorangecounty.com?p=656",
+        "sourceDomain": "enjoyorangecounty.com"
+      },
+      {
         "name": "Zen Tea",
         "area": "Anaheim Downtown Farmers Market",
-        "about": "Tea sold at the Anaheim Downtown farmers market dining booths.",
+        "about": "Sells tea at the Anaheim dining booths.",
         "website": "",
         "source": 1,
         "quote": "dining booths and vendors including Zen Tea, The Poisoned Apples, Me Gusta Tamales, Jav's BBQ and more.",
@@ -3097,7 +3115,7 @@
     "markets": [],
     "requirements": [],
     "note": "",
-    "tookMs": 11882,
+    "tookMs": 11555,
     "work": {
       "searched": 21,
       "read": 21,
@@ -3105,10 +3123,10 @@
         "Search"
       ],
       "model": "claude-haiku-5-5",
-      "listed": 22,
-      "verified": 21
+      "listed": 28,
+      "verified": 23
     },
-    "savedAt": "2026-12-12T19:38:08.594Z"
+    "savedAt": "2026-12-12T19:56:46.852Z"
   },
   "vendors anaheim": {
     "place": "Anaheim",
@@ -3778,9 +3796,20 @@
     "place": "Orange County",
     "operators": [
       {
+        "name": "Downtown Anaheim Certified Farmers' Market",
+        "area": "Anaheim, Orange County",
+        "about": "Runs the Downtown Anaheim Certified Farmers' Market on Thursdays.",
+        "website": "https://downtownanaheim.com",
+        "source": 5,
+        "quote": "### Downtown Anaheim CFM",
+        "sourceUrl": "https://ocerac.ocpublicworks.com/node/211",
+        "sourceDomain": "ocerac.ocpublicworks.com",
+        "siteFound": true
+      },
+      {
         "name": "Dreamers Markets",
-        "area": "Orange County, Newport Beach, Tustin",
-        "about": "Runs more than 70 markets a year, including a small set of venues in Orange County.",
+        "area": "Orange County (Newport Beach, Tustin and other OC venues)",
+        "about": "Runs 70+ markets a year across the region, including several Orange County venues.",
         "website": "https://www.dreamersmarkets.com",
         "source": 1,
         "quote": "\"Dreamers Markets in OC\" is not one place — it is a small set of venues we return to",
@@ -3790,19 +3819,19 @@
       {
         "name": "McGlynn Events, Inc",
         "area": "Orange County, California",
-        "about": "Has managed certified farmers' markets across the Orange County area since 2008.",
-        "website": "https://myoccfm.com",
-        "source": 3,
-        "quote": "Since 2008, McGlynn Events, Inc has been managing certified farmers’ markets throughout the Orange County area.",
-        "sourceUrl": "https://myoccfm.com/who-we-are",
+        "about": "Manages an established group of state-certified farmers markets in Orange County, referred to as My OC Certified Farmers Markets.",
+        "website": "https://myoccfm.com/become-a-vendor",
+        "source": 1,
+        "quote": "Our Farmers' Markets are managed by an established team that has been successfully producing award-winning farmers' markets in the Orange County area for over 14 years.",
+        "sourceUrl": "https://myoccfm.com/become-a-vendor",
         "sourceDomain": "myoccfm.com"
       },
       {
         "name": "My OC Certified Farmers Markets",
         "area": "Orange County, CA",
-        "about": "Operates multiple farmers markets in Orange County, connecting to more than 200 vendors.",
+        "about": "Operates multiple farmers markets in Orange County.",
         "website": "https://myoccfm.com",
-        "source": 8,
+        "source": 3,
         "quote": "My OC Certified Farmers Markets operate multiple farmers markets in Orange County, CA.",
         "sourceUrl": "https://myoccfm.com/our-mission-and-strategy",
         "sourceDomain": "myoccfm.com"
@@ -3810,37 +3839,47 @@
       {
         "name": "Orange County Farm Bureau",
         "area": "Orange County, California",
-        "about": "Runs nine farmers' markets in Orange County.",
-        "website": "https://www.ocfarmbureau.org",
-        "source": 2,
-        "quote": "Orange County Farm Bureau only allows agricultural products, food, and handmade crafts to be sold at the organization’s nine farmers’ markets.",
-        "sourceUrl": "https://www.ocfarmbureau.org/sell-at-farmer-s-markets",
-        "sourceDomain": "ocfarmbureau.org"
+        "about": "Operates 9 certified farmers' markets across Orange County.",
+        "website": "ocfarmbureau.org",
+        "source": 8,
+        "quote": "The Orange County Farm Bureau operates 9 certified farmers' markets.",
+        "sourceUrl": "https://www.facebook.com/ocfarmbureaufarmersmarkets",
+        "sourceDomain": "facebook.com"
       },
       {
         "name": "Orange Home Grown Foundation",
-        "area": "Orange, California",
-        "about": "Runs the Orange Home Grown Farmers and Artisans Market in Orange.",
+        "area": "Orange County",
+        "about": "Runs the Orange Home Grown Farmers and Artisan Market in Orange.",
         "website": "https://www.orangehomegrown.org",
-        "source": 4,
-        "quote": "When you choose to shop at the Orange Home Grown Farmers and Artisans market you are not only using your dollars to support small local family farmers and artisans",
+        "source": 2,
+        "quote": "When you choose to shop at the Orange Home Grown Farmers and Artisans market you are not only using your dollars",
         "sourceUrl": "https://www.orangehomegrown.org/ohg-farmers-market",
         "sourceDomain": "orangehomegrown.org"
+      },
+      {
+        "name": "Placentia Certified Farmers' Market",
+        "area": "Placentia and Yorba Linda, Orange County",
+        "about": "Operates the Placentia CFM at Placentia Town Center on Thursdays.",
+        "website": "www.myoccfm.com",
+        "source": 5,
+        "quote": "### Placentia CFM",
+        "sourceUrl": "https://ocerac.ocpublicworks.com/node/211",
+        "sourceDomain": "ocerac.ocpublicworks.com"
       },
       {
         "name": "Surf City Nights",
         "area": "Huntington Beach, Orange County",
         "about": "Runs a weekly Tuesday street fair and certified farmers market in Huntington Beach.",
         "website": "www.hbdowntown.com",
-        "source": 1,
-        "quote": "Surf City Nights is a Weekly Street Fair and Certified Farmers Market",
-        "sourceUrl": "https://www.orangecounty.net/html/shop-produce.html",
-        "sourceDomain": "orangecounty.net"
+        "source": 5,
+        "quote": "Huntington Beach Surf City Nights Downtown Street Fair Certified Farmers' Market",
+        "sourceUrl": "https://ocerac.ocpublicworks.com/node/211",
+        "sourceDomain": "ocerac.ocpublicworks.com"
       },
       {
         "name": "Bodhi Buddharealm Society",
         "area": "Santa Ana, Orange County",
-        "about": "Runs the Bodhi Buddharealm Society Farmers Market in Santa Ana on Friday evenings.",
+        "about": "Runs a Friday evening farmers market in Santa Ana.",
         "website": "",
         "source": 2,
         "quote": "Bodhi Buddharealm Society Farmers Market: Fridays from 5 to 11 p.m., year round.",
@@ -3850,7 +3889,7 @@
       {
         "name": "Farmakis Farms",
         "area": "San Juan Capistrano, Orange County",
-        "about": "Operates a certified farmers market at its San Juan Capistrano farm location on Fridays.",
+        "about": "Operates the Farmakis Farms Certified Farmers' Market in San Juan Capistrano on Fridays.",
         "website": "",
         "source": 3,
         "quote": "Farmakis Farms Certified Farmers' Market 29932 Camino Capistrano, San Juan Capistrano",
@@ -3858,9 +3897,39 @@
         "sourceDomain": "cdfa.ca.gov"
       },
       {
+        "name": "Garden Grove Certified Farmers' Market",
+        "area": "Garden Grove, Orange County",
+        "about": "Operates the Garden Grove Certified Farmers' Market on Sundays.",
+        "website": "",
+        "source": 1,
+        "quote": "Operated by Local Harvest Garden Grove Certified Farmers' Market.",
+        "sourceUrl": "https://www.orangecounty.net/html/shop-produce.html",
+        "sourceDomain": "orangecounty.net"
+      },
+      {
+        "name": "Local Harvest",
+        "area": "Garden Grove, Orange County",
+        "about": "Operates the Garden Grove Certified Farmers' Market.",
+        "website": "",
+        "source": 1,
+        "quote": "Operated by Local Harvest Garden Grove Certified Farmers' Market.",
+        "sourceUrl": "https://www.orangecounty.net/html/shop-produce.html",
+        "sourceDomain": "orangecounty.net"
+      },
+      {
+        "name": "SoCo at the OC Mix",
+        "area": "Costa Mesa, Orange County",
+        "about": "Runs a year-round Saturday farmers market with over 30 vendors.",
+        "website": "",
+        "source": 3,
+        "quote": "SoCo at the OC Mix hosts a year-round farmers market every Saturday with over 30 vendors.",
+        "sourceUrl": "https://enjoyorangecounty.com?p=656",
+        "sourceDomain": "enjoyorangecounty.com"
+      },
+      {
         "name": "Southland Farmers' Market Association",
         "area": "Orange County, California",
-        "about": "Affiliated with the Anaheim Kaiser Permanente certified farmers market.",
+        "about": "Affiliated with the Anaheim Kaiser Permanente certified farmers market at 3440 E. La Palma Ave.",
         "website": "",
         "source": 1,
         "quote": "Affiliated with Southland Farmers' Market Association.",
@@ -3871,7 +3940,7 @@
     "markets": [],
     "requirements": [],
     "note": "",
-    "tookMs": 9753,
+    "tookMs": 7077,
     "work": {
       "searched": 25,
       "read": 25,
@@ -3879,9 +3948,97 @@
         "Search"
       ],
       "model": "claude-haiku-5-5",
-      "listed": 13,
-      "verified": 9
+      "listed": 12,
+      "verified": 14
     },
-    "savedAt": "2026-12-12T19:49:50.664Z"
+    "savedAt": "2026-12-12T19:54:34.309Z"
+  },
+  "what does a market operator need to open a new farmers market in anaheim california list everything in one checklist what the city requires what its county requires health permit and what the state requires certification and who issues each one also name the city department or person in an": {
+    "status": "answered",
+    "answer": "The pages prove these general requirements; none is a rule written specifically for farmers markets in Anaheim. [1] [2]\n- City business license: City of Anaheim, required to conduct business in the city. [1]\n- Zoning check: Anaheim Planning Department identifies where your business can operate. [3]\n- Health permit: Orange County Health Care Agency, if you prepare or sell food of any type; new food facilities call 714-433-6026. [1]\n- Certified Farmers' Market certificate: state CDFA form, signed by the County Agricultural Commissioner; include a map and proof of qualification. [2]\n- Operator type on the state form: certified producer, local government agency or nonprofit. [2]\n- A past Anaheim market proposal also listed an Event Coordinator Permit and a Fire Permit (if applicable); it names no issuers. [4]",
+    "sources": [
+      {
+        "n": 1,
+        "title": "License & Permits | Anaheim, CA",
+        "url": "https://www.anaheim.net/624/License-Permits",
+        "domain": "anaheim.net",
+        "snippet": "If you are planning to conduct business in the City of Anaheim, you must obtain a City of Anaheim business license."
+      },
+      {
+        "n": 2,
+        "title": "Certified Farmers' Market Application-Certificate",
+        "url": "http://www.cdfa.ca.gov/is/docs/51-047AP-CFMCertifDownload.pdf",
+        "domain": "cdfa.ca.gov",
+        "snippet": "A map that clearly locates and identifies the defined marketing area where only agricultural products may be sold"
+      },
+      {
+        "n": 3,
+        "title": "Business Startup Checklist",
+        "url": "https://www.anaheim.net/DocumentCenter/View/1185/Business-Start-Up-Checklist",
+        "domain": "anaheim.net",
+        "snippet": "Identify the zone(s) where your business can operate"
+      },
+      {
+        "n": 4,
+        "title": "Exhibit \"C\" D%Vkii HOVAIN",
+        "url": "https://local.anaheim.net/docs_agend/questys_pub/7774/7804/7805/9144/9183/4.%20Exhibit%20C9183.pdf",
+        "domain": "local.anaheim.net",
+        "snippet": "Health Permit, Event Coordinator Permit, Fire Permit (if applicable)"
+      }
+    ],
+    "contact": {
+      "label": "City of Anaheim Planning & Building, Business License",
+      "value": "(714) 765-5194",
+      "href": "tel:7147655194"
+    },
+    "work": {
+      "searched": 12,
+      "read": 6,
+      "skills": [
+        "Search",
+        "Extract"
+      ],
+      "official": 6,
+      "model": "claude-fable-5-2",
+      "quotesChecked": 4,
+      "quotesVerified": 4
+    },
+    "ask": [
+      "Which city department or person approves a new farmers market?",
+      "Is an event or fire permit required for my site?",
+      "What are the current fees for each permit?",
+      "Does the Orange County Agricultural Commissioner take the state application?"
+    ],
+    "forms": [
+      {
+        "title": "California Certified Farmers’ Market Program",
+        "url": "https://www.cdfa.ca.gov/is/i_&_c/pdfs/51-071_Mobile_CFM_Registration_Remittance.pdf",
+        "domain": "cdfa.ca.gov",
+        "pdf": true,
+        "official": true
+      },
+      {
+        "title": "APPLICATION FOR CERTIFIED FARMERS MARKET PERMIT",
+        "url": "https://www.placer.ca.gov/DocumentCenter/View/8985/Certified-Farmers-Market-Application-PDF-Fillable-Form",
+        "domain": "placer.ca.gov",
+        "pdf": false,
+        "official": true
+      },
+      {
+        "title": "Application page",
+        "url": "https://www.anaheim.net/DocumentCenter/View/1997/Z209---Regulatory-Permit-Application-?bidId=",
+        "domain": "anaheim.net",
+        "pdf": false,
+        "official": true
+      },
+      {
+        "title": "CITY OF ANAHEIM",
+        "url": "https://www.anaheim.net/DocumentCenter/View/5351/Carnival-Application?bidId=",
+        "domain": "anaheim.net",
+        "pdf": false,
+        "official": true
+      }
+    ],
+    "savedAt": "2026-12-12T19:57:10.053Z"
   }
 }

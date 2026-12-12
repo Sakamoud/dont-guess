@@ -36,7 +36,7 @@
   form.addEventListener("submit", (e) => { e.preventDefault(); ask(input.value, document.body.dataset.view === "askop" ? "manager" : "vendor"); });
   // The two doors: a manager applies to the city, a vendor applies to the manager. Each door asks the matching question for the city typed.
   const DOORS = {
-    manager: (city, site) => `What does a market operator${site ? ` (${site})` : ""} need to open a new farmers market in ${city}, California? List everything in one checklist: what the city requires, what its county requires (health permit) and what the state requires (certification), and who issues each one.`,
+    manager: (city, site) => `What does a market operator${site ? ` (${site})` : ""} need to open a new farmers market in ${city}, California? List everything in one checklist: what the city requires, what its county requires (health permit) and what the state requires (certification), and who issues each one. Also name the city department or person in ${city} responsible for approving farmers markets or special events, with their phone or email, and give that as the contact.`,
     vendor: (city) => `What does the farmers market in ${city}, California require from vendors who want to sell there, and who is the manager to apply to?`
   };
   $("#doorForm").addEventListener("submit", (e) => {
@@ -114,7 +114,9 @@
 
     try {
       const [res] = await Promise.all([
-        fetch("/api/ask", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question, role: role || "" }) }),
+        // One quiet retry, so a brief server hiccup does not show an error
+        (async () => { const go = () => fetch("/api/ask", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question, role: role || "" }) });
+          try { const r = await go(); if (r.ok) return r; throw new Error("retry"); } catch { await wait(4000); return go(); } })(),
         wait(2000) // long enough to read the lines on video
       ]);
       if (!res.ok) throw new Error("Server said " + res.status);
@@ -177,7 +179,7 @@
     flush();
     return out.join("");
   }
-  const contactRow = (d) => d.contact && d.contact.value ? `<section class="row"><p class="label">Who to ask</p><p class="contact">${esc(d.contact.label)}<br>${d.contact.href ? `<a href="${esc(d.contact.href)}" target="_blank" rel="noopener">${esc(d.contact.value)}</a>` : esc(d.contact.value)}</p></section>` : "";
+  const contactRow = (d) => d.contact && d.contact.value ? `<section class="row"><p class="label">${shownTitle && /^Open a farmers market/i.test(shownTitle) ? "Who is responsible" : "Who to ask"}</p><p class="contact">${esc(d.contact.label)}<br>${d.contact.href ? `<a href="${esc(d.contact.href)}" target="_blank" rel="noopener">${esc(d.contact.value)}</a>` : esc(d.contact.value)}</p></section>` : "";
   const pageLink = (s) => `<a class="rec-title" href="${esc(safeUrl(s.url))}" target="_blank" rel="noopener">${esc(s.title)}</a><span class="rec-domain">${esc(pageRef(s))}</span>`;
 
   function records(sources, highlight) {

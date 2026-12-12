@@ -731,3 +731,4 @@ body:not([data-view="open"]) .pick { grid-template-columns: minmax(0, 1fr) auto;
 .rail { display: flex; flex-direction: column; }
 .rail .menu { flex: 1; display: flex; flex-direction: column; }
 .rail .menu .group[data-group="saved"] { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--hair); }
+.dir-filter { align-items: center; } #dirCount .btn { white-space: nowrap; }
