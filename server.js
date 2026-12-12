@@ -53,17 +53,21 @@ You are given a question and numbered excerpts from public web pages. Follow the
 7. "contact": if an excerpt gives a phone number, email or office for the agency that decides this, put it here so a person can follow up. Otherwise leave both fields empty. Never invent one.
 8. Write for a busy person: plain words, short sentences, no preamble. Start with one sentence. For a "what do I need" question, follow it with one line per requirement starting with "- ": the permit or document, who issues it, and the cost only if an excerpt states it. At most 6 lines and 130 words in all. If the excerpts prove the county's rules but not the city's (or the reverse), answer what is proven and end with one plain sentence, without a marker, naming what the pages do not cover.
 9. Today is ${new Date().toDateString()}. If a fee or rule in an excerpt is tied to a period that has already ended, say that it may be out of date.
+11. The result is shown as a checklist. If the excerpts prove a useful part of what was asked, use status "answered": give the proven part as checklist lines and put what is missing into "ask". Use "handoff" only when the excerpts prove nothing useful for this place. Do not add a closing sentence about what the pages do not cover; that belongs in "ask".
+12. "ask": up to 4 short questions (each under 14 words) the person should ask the office or the market operator to get what the pages do not say, such as "What is the current permit fee?". Empty list if nothing is missing.
+13. For a handoff, "handoffReason" is at most two short sentences, about 30 words, in plain words. No list of everything the pages do cover.
 10. "headline" is six words or fewer. For a handoff it names the problem, such as "The pages don't say". For an answer leave it empty.`;
 
 const SCHEMA = {
   type: "object", additionalProperties: false,
-  required: ["status", "reason", "headline", "answer", "handoffReason", "quotes", "conflicts", "contact"],
+  required: ["status", "reason", "headline", "answer", "handoffReason", "ask", "quotes", "conflicts", "contact"],
   properties: {
     status: { type: "string", enum: ["answered", "handoff"] },
     reason: { type: "string", enum: ["none", "missing", "conflict"] },
     headline: { type: "string" },
     answer: { type: "string" },
     handoffReason: { type: "string" },
+    ask: { type: "array", items: { type: "string" } },
     quotes: { type: "array", items: { type: "object", additionalProperties: false, required: ["source", "quote"], properties: { source: { type: "integer" }, quote: { type: "string" } } } },
     conflicts: { type: "array", items: { type: "object", additionalProperties: false, required: ["claim", "source"], properties: { claim: { type: "string" }, source: { type: "integer" } } } },
     contact: { type: "object", additionalProperties: false, required: ["label", "value"], properties: { label: { type: "string" }, value: { type: "string" } } }
@@ -146,7 +150,7 @@ async function answer(question, role) {
   const contact = c ? { label: c.label || "Contact", value: c.value, href: /^https?:\/\//.test(c.value) ? c.value : /@/.test(c.value) ? `mailto:${c.value}` : /\d{3}.*\d{4}/.test(c.value) ? `tel:${c.value.replace(/[^\d+]/g, "")}` : "" } : undefined;
 
   if (out.status === "answered") {
-    return { status: "answered", answer: out.answer.replace(/\s*\[(\d+)\]/g, (m, n) => renum.has(+n) ? ` [${renum.get(+n)}]` : "").replace(/ +([.,])/g, "$1"), sources, contact, work };
+    return { status: "answered", answer: out.answer.replace(/\s*\[(\d+)\]/g, (m, n) => renum.has(+n) ? ` [${renum.get(+n)}]` : "").replace(/ +([.,])/g, "$1"), sources, contact, work, ask: (out.ask || []).slice(0, 4) };
   }
   const reason = out.reason === "conflict" && (out.conflicts || []).length >= 2 ? "conflict" : "missing";
   return {
@@ -154,7 +158,7 @@ async function answer(question, role) {
     headline: out.headline || (reason === "conflict" ? "Two pages disagree" : "The pages don't say"),
     handoffReason: (out.handoffReason || "The public pages I read don't answer this, so it goes to a person.").replace(/\s*\[\d+\]/g, ""),
     conflicts: reason === "conflict" ? out.conflicts.filter((x) => renum.has(x.source)).map((x) => ({ claim: x.claim, source: renum.get(x.source) })) : undefined,
-    sources, contact, work
+    sources, contact, work, ask: (out.ask || []).slice(0, 4)
   };
 }
 
@@ -169,7 +173,7 @@ Rules:
 4. "quote" must be copied character for character from one excerpt (under 200 characters) and must contain the market's name or its address. A program checks it, and drops the market if it does not match.
 5. "day" is the weekday name in full (Saturday). "hours" as written. "apply" is how a vendor asks for a stall, only if an excerpt says so.
 6. "note" is one plain sentence on what the pages do not cover (for example that no page lists vendor requirements). Empty if nothing is missing.
-7. At most 12 markets.`;
+7. At most 15 markets.`;
 const MARKETS_SCHEMA = {
   type: "object", additionalProperties: false, required: ["markets", "note"],
   properties: {
@@ -180,25 +184,39 @@ const MARKETS_SCHEMA = {
         manager: { type: "string" }, phone: { type: "string" }, email: { type: "string" }, apply: { type: "string" }, source: { type: "integer" }, quote: { type: "string" } } } }
   }
 };
-async function markets(place) {
+// One Claude call per page, all at once, so results can be sent to the screen as each page finishes.
+async function perPage(pages, system, schema, head, maxTokens, onOut) {
+  await Promise.all(pages.map(async (p) => {
+    try {
+      const excerpt = `<source n="${p.n}" official="${p.official ? "yes" : "no"}" url="${p.url}" title="${p.title.replace(/"/g, "'")}">\n${p.text}\n</source>`;
+      const call = (model) => claude.messages.create({
+        model, max_tokens: maxTokens, system,
+        output_config: { effort: "low", format: { type: "json_schema", schema } },
+        messages: [{ role: "user", content: `${head}\n\nExcerpt from a public page:\n\n${excerpt}` }]
+      });
+      let res;
+      try { res = await call(MODEL); if (res.stop_reason !== "end_turn") throw new Error(res.stop_reason); }
+      catch (err) { console.error("page: backup model:", err.message); res = await call(BACKUP_MODEL); }
+      onOut(JSON.parse(res.content.filter((x) => x.type === "text").map((x) => x.text).join("")), p);
+    } catch (err) { console.error("page failed:", err.message); }
+  }));
+}
+const mkKey = (m) => squash(m.name).replace(/certified|farmers'?|market|cfm|[^a-z0-9]/g, "") + "|" + squash(m.day).slice(0, 3);
+const withSrc = (x, p) => ({ ...x, sourceTitle: p.title, sourceUrl: p.url, sourceDomain: p.domain, official: p.official });
+const provenOn = (x, p) => x.quote && squash(p.text).includes(squash(x.quote));
+
+async function markets(place, onEvent = () => {}) {
   const started = Date.now();
   const { pages, searched, read } = await gather(`certified farmers markets in ${place} list with market manager, day, hours and phone`, 9000);
-  const excerpts = pages.map((p) => `<source n="${p.n}" official="${p.official ? "yes" : "no"}" url="${p.url}" title="${p.title.replace(/"/g, "'")}">\n${p.text}\n</source>`).join("\n\n");
-  const call = (model) => claude.messages.create({
-    model, max_tokens: 8000, system: MARKETS_SYSTEM,
-    output_config: { effort: "low", format: { type: "json_schema", schema: MARKETS_SCHEMA } },
-    messages: [{ role: "user", content: `Place: ${place}, California\n\nExcerpts from public pages:\n\n${excerpts}` }]
+  onEvent({ step: `Reading ${pages.length} pages` });
+  const seen = new Set(), kept = []; let listed = 0;
+  await perPage(pages, MARKETS_SYSTEM, MARKETS_SCHEMA, `Place: ${place}, California`, 6000, (out, p) => {
+    listed += (out.markets || []).length;
+    const fresh = (out.markets || []).filter((m) => m.name && provenOn(m, p)).filter((m) => { const k = mkKey(m); return !seen.has(k) && seen.add(k); }).map((m) => withSrc(m, p));
+    if (fresh.length) { kept.push(...fresh); onEvent({ markets: fresh }); }
   });
-  let res, model = MODEL;
-  try { res = await call(MODEL); if (res.stop_reason !== "end_turn") throw new Error(res.stop_reason); }
-  catch (err) { console.error("markets: backup model:", err.message); model = BACKUP_MODEL; res = await call(BACKUP_MODEL); }
-  const out = JSON.parse(res.content.filter((b) => b.type === "text").map((b) => b.text).join(""));
-  const byN = new Map(pages.map((p) => [p.n, p]));
-  const listed = out.markets || [];
-  const kept = listed.filter((m) => { const p = byN.get(m.source); return p && m.quote && squash(p.text).includes(squash(m.quote)); })
-    .map((m) => { const p = byN.get(m.source); return { ...m, sourceTitle: p.title, sourceUrl: p.url, sourceDomain: p.domain, official: p.official }; });
-  return { place, markets: kept, note: out.note || "", tookMs: Date.now() - started,
-    work: { searched, read, skills: ["Search", "Extract"], model, listed: listed.length, verified: kept.length } };
+  return { place, markets: kept, note: "", tookMs: Date.now() - started,
+    work: { searched, read, skills: ["Search", "Extract"], model: MODEL, listed, verified: kept.length } };
 }
 
 // ---- Company finder: the markets one operating company runs, and what it asks of vendors ----
@@ -221,27 +239,97 @@ const COMPANY_SCHEMA = {
     markets: MARKETS_SCHEMA.properties.markets
   }
 };
-async function company(name) {
+async function company(name, onEvent = () => {}) {
   const started = Date.now();
   const { pages, searched, read } = await gather(`${name} farmers markets locations days hours and vendor application requirements`, 9000, true);
-  const excerpts = pages.map((p) => `<source n="${p.n}" url="${p.url}" title="${p.title.replace(/"/g, "'")}">\n${p.text}\n</source>`).join("\n\n");
-  const call = (model) => claude.messages.create({
-    model, max_tokens: 12000, system: COMPANY_SYSTEM,
-    output_config: { effort: "low", format: { type: "json_schema", schema: COMPANY_SCHEMA } },
-    messages: [{ role: "user", content: `Company: ${name}\n\nExcerpts from public pages:\n\n${excerpts}` }]
+  onEvent({ step: `Reading ${pages.length} pages` });
+  const seen = new Set(), seenReq = new Set(), kept = [], keptReqs = [];
+  const prof = { company: name, website: "", phone: "", email: "", apply: "" };
+  let listed = 0, reqListed = 0;
+  await perPage(pages, COMPANY_SYSTEM, COMPANY_SCHEMA, `Company: ${name}`, 8000, (out, p) => {
+    let changed = false;
+    for (const f of ["website", "phone", "email", "apply"]) if (!prof[f] && out[f]) { prof[f] = out[f]; changed = true; }
+    if (out.company && prof.company === name && squash(out.company).includes(squash(name).split(" ")[0])) prof.company = out.company;
+    if (changed) onEvent({ profile: { ...prof } });
+    reqListed += (out.requirements || []).length;
+    const reqs = (out.requirements || []).filter((r) => r.text && provenOn(r, p) && keptReqs.length < 10)
+      .filter((r) => { const k = squash(r.text).replace(/[^a-z]/g, "").slice(0, 28); return !seenReq.has(k) && seenReq.add(k); }).map((r) => withSrc(r, p)).slice(0, 10 - keptReqs.length);
+    if (reqs.length) { keptReqs.push(...reqs); onEvent({ requirements: reqs }); }
+    listed += (out.markets || []).length;
+    const fresh = (out.markets || []).filter((m) => m.name && provenOn(m, p)).filter((m) => { const k = mkKey(m); return !seen.has(k) && seen.add(k); }).map((m) => withSrc(m, p));
+    if (fresh.length) { kept.push(...fresh); onEvent({ markets: fresh }); }
   });
-  let res, model = MODEL;
-  try { res = await call(MODEL); if (res.stop_reason !== "end_turn") throw new Error(res.stop_reason); }
-  catch (err) { console.error("company: backup model:", err.message); model = BACKUP_MODEL; res = await call(BACKUP_MODEL); }
-  const out = JSON.parse(res.content.filter((b) => b.type === "text").map((b) => b.text).join(""));
-  const byN = new Map(pages.map((p) => [p.n, p]));
-  const proven = (x) => { const p = byN.get(x.source); return p && x.quote && squash(p.text).includes(squash(x.quote)); };
-  const src = (x) => { const p = byN.get(x.source); return { ...x, sourceTitle: p.title, sourceUrl: p.url, sourceDomain: p.domain, official: p.official }; };
-  const listed = out.markets || [], reqs = out.requirements || [];
-  const kept = listed.filter(proven).map(src), keptReqs = reqs.filter(proven).map(src);
-  return { place: out.company || name, company: out.company || name, website: out.website || "", phone: out.phone || "", email: out.email || "", apply: out.apply || "",
-    requirements: keptReqs, markets: kept, note: out.note || "", tookMs: Date.now() - started,
-    work: { searched, read, skills: ["Search", "Extract"], model, listed: listed.length, verified: kept.length, reqListed: reqs.length, reqVerified: keptReqs.length } };
+  return { place: prof.company, ...prof, requirements: keptReqs, markets: kept, note: "", tookMs: Date.now() - started,
+    work: { searched, read, skills: ["Search", "Extract"], model: MODEL, listed, verified: kept.length, reqListed, reqVerified: keptReqs.length } };
+}
+
+// ---- Operator directory: the companies and associations that run farmers markets in an area ----
+const OPS_SYSTEM = `You build a directory of farmers market operators in an area of California: the companies, nonprofits and associations that run one or more farmers markets. You are given numbered excerpts from public web pages.
+
+Rules:
+1. List only organizations the excerpts show operate or manage farmers markets inside the area named. Skip any whose markets are all outside it. Skip single vendors, farms, grocery chains, government agencies that only regulate, and directories or news sites.
+2. One entry per operator. "name" as the excerpts write it.
+3. "area" is where it runs markets, in a few words. "about" is one short plain sentence on what it runs (for example how many markets, or which ones), only from the excerpts. "website" only if an excerpt shows it. Leave a field as an empty string if no excerpt states it.
+4. "quote" must be copied character for character from one excerpt (under 200 characters) and must contain the operator's name. A program checks it and drops the operator if it does not match.
+5. At most 10 operators.`;
+const OPS_SCHEMA = { type: "object", additionalProperties: false, required: ["operators"], properties: { operators: { type: "array", items: {
+  type: "object", additionalProperties: false, required: ["name", "area", "about", "website", "source", "quote"],
+  properties: { name: { type: "string" }, area: { type: "string" }, about: { type: "string" }, website: { type: "string" }, source: { type: "integer" }, quote: { type: "string" } } } } } };
+// Runs many searches at once and hands each batch of proven operators to onBatch as soon as it is ready,
+// so the page can show operators one after another while the search is still going.
+const VENDORS_SYSTEM = `You build a directory of vendors who sell at farmers markets in an area of California: farms, growers, bakers, food makers, florists and craft sellers. You are given numbered excerpts from public web pages.
+
+Rules:
+1. List only businesses the excerpts show sell at farmers markets in or near the area named. Skip market operators, associations, government agencies, grocery chains, directories and news sites.
+2. One entry per vendor. "name" as the excerpts write it.
+3. "area" is the city or market where it sells or is based, in a few words. "about" is one short plain sentence on what it sells, only from the excerpts. "website" only if an excerpt shows it. Leave a field as an empty string if no excerpt states it.
+4. "quote" must be copied character for character from one excerpt (under 200 characters) and must contain the vendor's name. A program checks it and drops the vendor if it does not match.
+5. At most 12 vendors.`;
+function vendorQueries(area) {
+  const subs = /southern california/i.test(area) ? ["Los Angeles", "Orange County", "San Diego", "Ventura County", "Inland Empire", "Long Beach"] : [area];
+  const qs = [];
+  for (const p of subs) { qs.push(`farmers market vendor list ${p} California farms bakers food vendors`); qs.push(`meet our vendors farmers market ${p} California`); }
+  if (subs.length === 1) { qs.push(`${area} certified farmers market vendors farms and food booths`); qs.push(`${area} farmers market "our vendors"`); qs.push(`vendors selling at farmers markets near ${area} California`); }
+  return qs.slice(0, 12);
+}
+function operatorQueries(area) {
+  const subs = /southern california/i.test(area) ? ["Los Angeles County", "Orange County", "San Diego County", "Ventura County", "Riverside County", "San Bernardino County", "Santa Barbara County", "San Fernando Valley", "Long Beach South Bay", "Pasadena San Gabriel Valley", "Santa Monica Westside", "Irvine Anaheim Santa Ana", "North County San Diego", "Coachella Valley Palm Springs"]
+    : /bay area/i.test(area) ? ["San Francisco", "Oakland East Bay", "San Jose South Bay", "Marin Sonoma", "Peninsula San Mateo"] : [area];
+  const qs = [];
+  for (const p of subs) { qs.push(`companies and nonprofits that operate certified farmers markets in ${p} California`); qs.push(`farmers market association ${p} California our markets become a vendor`); }
+  qs.push(`farmers market management company ${area} California vendor application markets we run`);
+  qs.push(`list of farmers market operators ${area} California`);
+  return qs.slice(0, 30);
+}
+const opKey = (n) => squash(n).replace(/\b(inc|llc|co|company|the|corp|corporation)\b/g, "").replace(/[^a-z0-9]/g, "");
+async function operators(area, onBatch = () => {}, kind = "operators") {
+  const started = Date.now();
+  const seenOps = new Set(), seenUrls = new Set(), all = [];
+  let pagesRead = 0, listed = 0;
+  await Promise.all((kind === "vendors" ? vendorQueries(area) : operatorQueries(area)).map(async (q) => {
+    try {
+      const found = await tv.search(q, { searchDepth: "advanced", maxResults: 8 });
+      const results = (found.results || []).filter((r) => r.url && !seenUrls.has(r.url) && seenUrls.add(r.url));
+      if (!results.length) return;
+      pagesRead += results.length;
+      const pages = results.map((r, i) => ({ n: i + 1, title: r.title || domainOf(r.url), url: r.url, domain: domainOf(r.url), text: String(r.content || "").slice(0, 2500) }));
+      const excerpts = pages.map((p) => `<source n="${p.n}" url="${p.url}" title="${p.title.replace(/"/g, "'")}">\n${p.text}\n</source>`).join("\n\n");
+      const res = await claude.messages.create({
+        model: SUGGEST_MODEL, max_tokens: 4000, system: kind === "vendors" ? VENDORS_SYSTEM : OPS_SYSTEM,
+        output_config: { effort: "low", format: { type: "json_schema", schema: OPS_SCHEMA } },
+        messages: [{ role: "user", content: `Area: ${area}, California\n\nExcerpts from public pages:\n\n${excerpts}` }]
+      });
+      const out = JSON.parse(res.content.filter((x) => x.type === "text").map((x) => x.text).join(""));
+      const byN = new Map(pages.map((p) => [p.n, p]));
+      listed += (out.operators || []).length;
+      const fresh = (out.operators || []).filter((o) => { const p = byN.get(o.source); return p && o.name && o.quote && squash(p.title + " " + p.text).includes(squash(o.quote)); })
+        .filter((o) => { const k = opKey(o.name); return k && !seenOps.has(k) && seenOps.add(k); })
+        .map((o) => { const p = byN.get(o.source); return { ...o, sourceUrl: p.url, sourceDomain: p.domain }; });
+      if (fresh.length) { all.push(...fresh); onBatch(fresh); }
+    } catch (err) { console.error("operators batch failed:", err.message); }
+  }));
+  return { place: area, operators: all, markets: [], requirements: [], note: "", tookMs: Date.now() - started,
+    work: { searched: pagesRead, read: pagesRead, skills: ["Search"], model: SUGGEST_MODEL, listed, verified: all.length } };
 }
 
 // ---- Suggestions while typing: Tavily finds real businesses, a fast Claude model turns the results into a clean list ----
@@ -305,6 +393,30 @@ http.createServer(async (req, res) => {
     }
   }
 
+  if (req.method === "POST" && url.pathname === "/api/operators") {
+    let raw = "";
+    for await (const chunk of req) { raw += chunk; if (raw.length > 2000) return send(res, 413, '{"error":"too long"}'); }
+    let area = "";
+    let kind = "operators";
+    try { const b = JSON.parse(raw || "{}"); area = String(b.area || "").trim().slice(0, 60); if (b.kind === "vendors") kind = "vendors"; } catch { return send(res, 400, '{"error":"bad request"}'); }
+    if (!area) return send(res, 400, '{"error":"empty area"}');
+    const k = kind + " " + area;
+    // Streams one JSON line per batch so operators appear on the page as they are found
+    res.writeHead(200, { "Content-Type": "application/x-ndjson; charset=utf-8", "Cache-Control": "no-store", "X-Accel-Buffering": "no" });
+    try {
+      const out = await operators(area, (batch) => res.write(JSON.stringify({ operators: batch }) + "\n"), kind);
+      if (out.operators.length) save(k, out);
+      else { const saved = loadSaved()[key(k)]; if (saved) res.write(JSON.stringify({ operators: saved.operators, saved: true }) + "\n"); }
+      res.write(JSON.stringify({ done: true, place: area, tookMs: out.tookMs, work: out.work }) + "\n");
+    } catch (err) {
+      console.error("operators failed:", err.message);
+      const saved = loadSaved()[key(k)];
+      if (saved) res.write(JSON.stringify({ operators: saved.operators, saved: true }) + "\n");
+      res.write(JSON.stringify({ done: true, place: area, tookMs: 0, work: (saved && saved.work) || { read: 0, listed: 0, verified: 0, skills: ["Search"] } }) + "\n");
+    }
+    return res.end();
+  }
+
   if (req.method === "POST" && url.pathname === "/api/company") {
     let raw = "";
     for await (const chunk of req) { raw += chunk; if (raw.length > 2000) return send(res, 413, '{"error":"too long"}'); }
@@ -312,16 +424,19 @@ http.createServer(async (req, res) => {
     try { name = String(JSON.parse(raw || "{}").company || "").trim().slice(0, 80); } catch { return send(res, 400, '{"error":"bad request"}'); }
     if (!name) return send(res, 400, '{"error":"empty company"}');
     const k = "company " + name;
+    res.writeHead(200, { "Content-Type": "application/x-ndjson; charset=utf-8", "Cache-Control": "no-store", "X-Accel-Buffering": "no" });
+    const line = (o) => res.write(JSON.stringify(o) + "\n");
+    const replay = (sv) => { line({ profile: { company: sv.company, website: sv.website, phone: sv.phone, email: sv.email, apply: sv.apply }, saved: true }); if ((sv.requirements || []).length) line({ requirements: sv.requirements }); line({ markets: sv.markets }); line({ done: true, place: sv.place, tookMs: 0, work: sv.work, saved: true }); };
     try {
-      const out = await company(name);
-      if (out.markets.length) save(k, out);
-      return send(res, 200, JSON.stringify(out));
+      const out = await company(name, line);
+      if (out.markets.length) { save(k, out); line({ done: true, place: out.place, tookMs: out.tookMs, work: out.work }); }
+      else { const sv = loadSaved()[key(k)]; if (sv) replay(sv); else line({ done: true, place: out.place, tookMs: out.tookMs, work: out.work }); }
     } catch (err) {
       console.error("company failed:", err.message);
-      const saved = loadSaved()[key(k)];
-      if (saved) return send(res, 200, JSON.stringify({ ...saved, saved: true }));
-      return send(res, 502, '{"error":"failed"}');
+      const sv = loadSaved()[key(k)];
+      if (sv) replay(sv); else line({ error: true });
     }
+    return res.end();
   }
 
   if (req.method === "POST" && url.pathname === "/api/markets") {
@@ -331,16 +446,19 @@ http.createServer(async (req, res) => {
     try { place = String(JSON.parse(raw || "{}").place || "").trim().slice(0, 60); } catch { return send(res, 400, '{"error":"bad request"}'); }
     if (!place) return send(res, 400, '{"error":"empty place"}');
     const k = "markets " + place;
+    res.writeHead(200, { "Content-Type": "application/x-ndjson; charset=utf-8", "Cache-Control": "no-store", "X-Accel-Buffering": "no" });
+    const line = (o) => res.write(JSON.stringify(o) + "\n");
+    const replay = (sv) => { line({ profile: { company: sv.company, website: sv.website, phone: sv.phone, email: sv.email, apply: sv.apply }, saved: true }); if ((sv.requirements || []).length) line({ requirements: sv.requirements }); line({ markets: sv.markets }); line({ done: true, place: sv.place, tookMs: 0, work: sv.work, saved: true }); };
     try {
-      const out = await markets(place);
-      if (out.markets.length) save(k, out);
-      return send(res, 200, JSON.stringify(out));
+      const out = await markets(place, line);
+      if (out.markets.length) { save(k, out); line({ done: true, place: out.place, tookMs: out.tookMs, work: out.work }); }
+      else { const sv = loadSaved()[key(k)]; if (sv) replay(sv); else line({ done: true, place: out.place, tookMs: out.tookMs, work: out.work }); }
     } catch (err) {
       console.error("markets failed:", err.message);
-      const saved = loadSaved()[key(k)];
-      if (saved) return send(res, 200, JSON.stringify({ ...saved, saved: true }));
-      return send(res, 502, '{"error":"failed"}');
+      const sv = loadSaved()[key(k)];
+      if (sv) replay(sv); else line({ error: true });
     }
+    return res.end();
   }
 
   if (req.method === "GET" && url.pathname === "/api/suggest") {

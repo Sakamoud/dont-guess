@@ -20,20 +20,44 @@
   window.loaderHtml = (text) => `<div class="loader" role="status"><span class="spin" aria-hidden="true"></span><span class="loader-text">${esc(text)}</span><span class="loader-bar" aria-hidden="true"><i></i></span></div>`;
   window.loaderSay = (root, text) => { const t = root.querySelector(".loader-text"); if (!t) return; t.classList.add("out"); setTimeout(() => { t.textContent = text; t.classList.remove("out"); }, 220); };
   const VIEWS = {
-    company: { title: "Markets by company", sub: "Pick a market company. See every market it runs, the days and hours, and what it asks of vendors.", btn: "Show markets", label: "Market company", list: "companyList", start: "Farm Habit" },
-    find: { title: "Markets by city", sub: "Pick a city. See each farmers market there, with its day, hours and who to contact.", btn: "Show markets", label: "City or county", list: "cityList", start: "Irvine" },
+    vendors: { title: "Find vendors", sub: "Browse farms, bakers and food makers that sell at farmers markets in an area, so you can invite them to yours.", btn: "Show vendors", label: "Area", start: "Orange County" },
+    saved: { title: "My checklists", sub: "Saved on this computer. Tick each step off as you get it done." },
+    directory: { title: "Operator directory", sub: "Browse the companies that run farmers markets in an area. Open one to see all its markets.", btn: "Show operators", label: "Area", start: "Southern California" },
+    company: { title: "Find markets", sub: "Search by city or by market operator. See each market, its day and hours, and how to apply.", btn: "Show markets", label: "Market operator", list: "companyList", start: "Farm Habit" },
+    find: { title: "Find markets", sub: "Search by city or by market operator. See each market, its day and hours, and how to apply.", btn: "Show markets", label: "City or county", list: "cityList", start: "Irvine" },
     sell: { title: "Apply requirements", sub: "Pick a city or a market. See the permits and paperwork a vendor needs, and who to apply to.", btn: "Show requirements", label: "City or market", list: "cityList", start: "Irvine" },
-    open: { title: "City requirements", sub: "Pick the city where you want to open a farmers market. See what the city and county require, and who issues each permit.", btn: "Show requirements", label: "City", list: "cityList", start: "Irvine" },
-    ask: { title: "Ask a question", sub: "Ask anything about permits. You get an answer with its source, or the right office to call." }
+    open: { title: "Open a new market", sub: "Type the city where you want to open. We find what the city, the county and the state each require, in one checklist.", btn: "Build my checklist", label: "Where do you want to open?", start: "Irvine" },
+    county: { title: "County requirements", sub: "Pick a county. See the health permit, certification and fees it requires from a market operator.", btn: "Show requirements", label: "County", start: "Orange County" },
+    askop: { title: "Ask a question", sub: "Ask anything about opening or running a market. You get a checklist with its sources, or the right office to call." },
+    ask: { title: "Ask a question", sub: "Ask anything about selling at a market. You get a checklist with its sources, or the right office to call." }
   };
   const DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
   const state = { view: "company", data: {}, answer: {}, day: "All", value: {} };
-  const listView = () => state.view === "find" || state.view === "company";
+  const dirView = (v) => v === "directory" || v === "vendors";
+  const listView = () => state.view === "find" || state.view === "company" || dirView(state.view) || state.view === "saved";
 
   function tiles(list) {
     $("#stats").innerHTML = list.map((t) => `<article class="stat"><div><p class="stat-label">${esc(t.label)}</p><p class="stat-num">${esc(t.value)}</p><p class="stat-sub">${esc(t.sub)}</p></div><span class="stat-ic">${t.icon}</span></article>`).join("");
   }
   function stats() {
+    if (state.view === "saved") {
+      const l = loadLists(), all = l.flatMap((c) => c.items), done = all.filter((x) => x.done).length;
+      return tiles([
+        { label: "Checklists", value: l.length, sub: "Saved on this computer", icon: IC.list },
+        { label: "Steps", value: all.length, sub: "Across all checklists", icon: IC.file },
+        { label: "Done", value: done, sub: "Ticked off", icon: IC.shield },
+        { label: "Left to do", value: all.length - done, sub: all.length && done === all.length ? "All done" : "Still open", icon: IC.clock || IC.list }
+      ]);
+    }
+    if (dirView(state.view)) {
+      const d = state.data[state.view], o = d ? d.operators : [], noun = state.view === "vendors" ? "Vendors" : "Operators";
+      return tiles([
+        { label: noun + " found", value: d ? o.length : "–", sub: d ? `in ${d.place}` : "Pick an area to start", icon: IC.users },
+        { label: "With a website", value: d ? o.filter((x) => x.website).length : "–", sub: "Where vendors apply", icon: IC.file },
+        { label: "Pages checked", value: d ? d.work.read : "–", sub: "Found by Tavily", icon: IC.list },
+        { label: "Search", value: d ? (d.streaming ? "Running" : "Done") : "–", sub: d && !d.streaming && d.tookMs ? `Finished in ${(d.tookMs / 1000).toFixed(0)}s` : "Results appear as found", icon: IC.shield }
+      ]);
+    }
     if (listView()) {
       const d = state.data[state.view], m = d ? d.markets : [];
       const days = new Set(m.map((x) => dayKey(x.day)).filter(Boolean));
@@ -51,8 +75,8 @@
     const a = state.answer[state.view], w = a && a.work || {};
     const steps = a && a.answer ? (a.answer.match(/^\s*[-•]\s+/gm) || []).length : 0;
     tiles([
-      { label: "Answer", value: a ? (a.status === "answered" ? "Found" : "Not found") : "–", sub: a ? (a.status === "answered" ? "Proven by official pages" : "Sent to a person, no guess") : "Nothing asked yet", icon: IC.shield },
-      { label: "Requirements", value: a ? steps || "–" : "–", sub: a && steps ? "Each one with its source" : "Listed with their sources", icon: IC.list },
+      { label: "Checklist", value: a ? (a.status === "answered" ? "Ready" : "To ask") : "–", sub: a ? (a.status === "answered" ? "From official pages" : "Not published online") : "Nothing asked yet", icon: IC.shield },
+      { label: "Steps", value: a ? (steps + ((a.ask || []).length)) || "–" : "–", sub: a && (a.ask || []).length ? `${(a.ask || []).length} to ask in person` : "Each one with its source", icon: IC.list },
       { label: "Pages read", value: a ? w.read || (a.sources || []).length : "–", sub: a && w.searched ? `${w.searched} results found by Tavily` : "Search, then full text", icon: IC.file },
       { label: "Quotes matched", value: a && w.quotesChecked ? `${w.quotesVerified}/${w.quotesChecked}` : "–", sub: a && a.tookMs ? `Checked in ${(a.tookMs / 1000).toFixed(0)}s` : "Word for word", icon: IC.clock }
     ]);
@@ -70,7 +94,10 @@
       const f = $("#city"); f.value = state.value[view] ?? v.start;
     }
     state.day = "All"; if (listView()) draw();
-    document.querySelectorAll(".menu [data-go]").forEach((b) => b.setAttribute("aria-current", b.dataset.go === view ? "page" : "false"));
+    if (dirView(view) && !state.data[view] && window.findMarkets) window.findMarkets(view, $("#city").value.trim() || v.start);
+    document.querySelectorAll("#seg [data-seg]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.seg === view)));
+    document.querySelectorAll(".menu [data-go]").forEach((b) => b.setAttribute("aria-current", b.dataset.go === (view === "find" ? "company" : view) ? "page" : "false"));
+    persist();
     document.querySelectorAll(".menu .group").forEach((g) => {
       const has = !!g.querySelector('[data-go][aria-current="page"]');
       g.classList.toggle("active", has);
@@ -81,7 +108,19 @@
   document.querySelectorAll(".menu [data-go]").forEach((b) => b.addEventListener("click", () => go(b.dataset.go)));
   // Group rows open and close their submenu, like the console's side menu
   document.querySelectorAll(".menu .group-btn:not(.solo)").forEach((b) => b.addEventListener("click", () => b.setAttribute("aria-expanded", b.getAttribute("aria-expanded") === "true" ? "false" : "true")));
-  window.onAnswer = (data) => { state.answer[state.view] = data; stats(); };
+  window.onAnswer = (data) => { state.answer[state.view] = data; stats(); setTimeout(() => window.keepDesk(), 0); };
+  // ---- Saved on this computer (browser storage), so a refresh keeps everything ----
+  const LS = "marketpass.checklists", LS_STATE = "marketpass.state", LS_DESK = "marketpass.desk";
+  const loadLists = () => { try { return JSON.parse(localStorage.getItem(LS)) || []; } catch { return []; } };
+  const storeLists = (l) => { try { localStorage.setItem(LS, JSON.stringify(l)); } catch {} const c = $("#savedCount"); if (c) c.textContent = l.length || ""; };
+  window.saveChecklist = (c) => { const l = loadLists(); l.unshift({ id: Date.now().toString(36), when: new Date().toISOString(), title: c.title, contact: c.contact || "", items: c.items.map((t) => ({ text: t, done: false })) }); storeLists(l); };
+  window.keepDesk = () => { try { localStorage.setItem(LS_DESK, JSON.stringify({ view: state.view, html: $("#result").innerHTML })); } catch {} };
+  function persist() {
+    try {
+      const data = {}; for (const k of Object.keys(state.data)) { const x = state.data[k]; if (x && !x.streaming) data[k] = x; }
+      localStorage.setItem(LS_STATE, JSON.stringify({ view: state.view, value: state.value, data, answer: state.answer }));
+    } catch {}
+  }
 
   // ---- Market finder ----
   const box = $("#markets"), chips = $("#chips");
@@ -98,7 +137,7 @@
         ${m.phone ? `<li>${IC.phone}<a href="tel:${esc(tel)}">${esc(m.phone)}</a></li>` : ""}
       </ul>
       ${m.apply ? `<p class="mk-apply">${esc(m.apply)}</p>` : ""}
-      <p class="mk-proof"><mark>${esc(String(m.quote).replace(/\[([^\]]*)\]\([^)]*\)?/g, "$1").replace(/[#*_`|>]+/g, " ").replace(/\s+/g, " ").trim())}</mark></p>
+      <p class="mk-proof"><mark>${esc(String(m.quote || "").replace(/\[([^\]]*)\]\([^)]*\)?/g, "$1").replace(/[#*_`|>]+/g, " ").replace(/\s+/g, " ").trim())}</mark></p>
       <footer class="mk-foot">
         <a class="mk-src" href="${esc(/^https?:/.test(m.sourceUrl) ? m.sourceUrl : "#")}" target="_blank" rel="noopener">${m.official ? IC.shield : ""}${esc(m.sourceDomain)}</a>
         <button type="button" class="btn small" data-apply="${esc(m.name)}" data-city="${esc(m.city)}">How to apply ${IC.arrow}</button>
@@ -110,7 +149,7 @@
     const site = /^https?:\/\//.test(d.website) ? d.website : d.website ? "https://" + d.website.replace(/^\/+/, "") : "";
     return `<article class="co">
       <div class="co-head">
-        <div><p class="stat-label">Market company</p><h2 class="co-name">${esc(d.company)}</h2></div>
+        <div class="op-head big">${logo(d.website, d.company)}<div><p class="stat-label">Market operator</p><h2 class="co-name">${esc(d.company)}</h2></div></div>
         <p class="co-links">${site ? `<a href="${esc(site)}" target="_blank" rel="noopener">${esc(site.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, ""))}</a>` : ""}${d.phone ? `<a href="tel:${esc(d.phone.replace(/[^\d+]/g, ""))}">${esc(d.phone)}</a>` : ""}${d.email ? `<a href="mailto:${esc(d.email)}">${esc(d.email)}</a>` : ""}</p>
       </div>
       ${d.apply ? `<p class="mk-apply"><strong>How to apply.</strong> ${esc(d.apply)}</p>` : ""}
@@ -118,9 +157,48 @@
       ${d.requirements.length ? `<ul class="co-reqs">${d.requirements.map((r) => `<li><span>${esc(r.text)}</span><a href="${esc(/^https?:/.test(r.sourceUrl) ? r.sourceUrl : "#")}" target="_blank" rel="noopener" title="${esc(r.quote)}">${esc(r.sourceDomain)}</a></li>`).join("")}</ul>` : `<p class="co-none">The company's public pages don't list vendor requirements. Ask the company directly.</p>`}
     </article>`;
   }
+  // Logo from the operator's own website icon, with its initials underneath as the fallback
+  const logo = (site, name) => {
+    const host = site ? String(site).replace(/^https?:\/\//, "").replace(/\/.*$/, "") : "";
+    const ini = String(name).replace(/[^A-Za-z ]/g, " ").split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join("");
+    return `<span class="logo" aria-hidden="true"><b>${esc(ini)}</b>${host ? `<img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(host)}&sz=128" alt="" loading="lazy" onerror="this.remove()">` : ""}</span>`;
+  };
+  const opSite = (w) => /^https?:\/\//.test(w) ? w : "https://" + w.replace(/^\/+/, "");
+  const opCard = (o, place, view) => `<article class="mk op">
+      <p class="mk-day">${IC.pin}${esc(o.area || place)}</p>
+      <div class="op-head">${logo(o.website, o.name)}<h3 class="mk-name">${esc(o.name)}</h3></div>
+      ${o.about ? `<p class="op-about">${esc(o.about)}</p>` : ""}
+      <footer class="mk-foot">
+        ${o.website ? `<a class="mk-src" href="${esc(opSite(o.website))}" target="_blank" rel="noopener">${esc(o.website.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, ""))}</a>` : `<a class="mk-src" href="${esc(o.sourceUrl)}" target="_blank" rel="noopener">${esc(o.sourceDomain)}</a>`}
+        ${view === "vendors" ? (o.website ? `<a class="btn small" href="${esc(opSite(o.website))}" target="_blank" rel="noopener">Visit ${IC.arrow}</a>` : "") : `<button type="button" class="btn small" data-open="${esc(o.name)}">See markets ${IC.arrow}</button>`}
+      </footer></article>`;
   function draw() {
+    if (state.view === "saved") {
+      chips.hidden = true;
+      const l = loadLists();
+      box.innerHTML = l.length ? `<div class="saved-grid">${l.map((c) => { const n = c.items.filter((x) => x.done).length; return `<article class="saved" data-id="${esc(c.id)}">
+          <header class="saved-head"><div><p class="stat-label">${esc(new Date(c.when).toLocaleDateString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }))}</p><h3 class="mk-name">${esc(c.title)}</h3></div><button type="button" class="btn-quiet" data-del="${esc(c.id)}">Remove</button></header>
+          <div class="prog"><i style="width:${c.items.length ? Math.round(100 * n / c.items.length) : 0}%"></i></div><p class="prog-text">${n} of ${c.items.length} done</p>
+          <ul class="reqs">${c.items.map((x, i) => `<li class="${x.done ? "ticked" : ""}" role="checkbox" tabindex="0" aria-checked="${x.done}" data-tick="${i}">${esc(x.text)}</li>`).join("")}</ul>
+          ${c.contact ? `<p class="saved-contact"><strong>Who to ask.</strong> ${esc(c.contact)}</p>` : ""}
+        </article>`; }).join("")}</div>`
+        : `<div class="mk-empty"><h3>No checklists yet</h3><p>Run a search under Vendors or Market operators, then press Create checklist on the result. It is saved here, on this computer.</p></div>`;
+      return;
+    }
     const d = state.data[state.view];
     if (!d) { chips.hidden = true; box.innerHTML = START; return; }
+    if (dirView(state.view)) {
+      const noun = state.view === "vendors" ? "vendors" : "operators";
+      chips.hidden = true;
+      if (d.streaming) return; // the stream is filling the grid itself
+      box.innerHTML = d.operators.length
+        ? `<div class="dir-filter"><input type="search" id="dirFilter" placeholder="Filter these ${d.operators.length} ${noun} by city or name, for example Irvine" autocomplete="off"><span id="dirCount"></span></div>
+           <div class="mk-grid still">${d.operators.map((o) => opCard(o, d.place, state.view)).join("")}</div>
+           <p class="mk-work">Tavily Search · ${d.work.read} pages checked · ${d.operators.length} ${noun} matched to the source text${d.saved ? " · saved result" : d.tookMs ? ` · ${(d.tookMs / 1000).toFixed(1)}s` : ""}</p>`
+        : `<div class="mk-empty"><h3>No ${noun} found for ${esc(d.place)}</h3><p>The pages Tavily found don't name any there. Try a bigger area.</p></div>`;
+      return;
+    }
+    if (d.streaming) return; // the stream is filling the grid itself
     const co = state.view === "company";
     const list = d.markets.filter((m) => state.day === "All" || dayKey(m.day) === state.day);
     const days = DAYS.filter((x) => d.markets.some((m) => dayKey(m.day) === x));
@@ -129,17 +207,31 @@
     box.innerHTML = d.markets.length
       ? `${d.note ? `<p class="mk-note"><strong>Not on the public pages</strong>${esc(d.note)}</p>` : ""}
          ${co ? profile(d) : ""}
-         <div class="mk-grid">${list.map(card).join("")}</div>
+         <div class="mk-grid still">${list.map(card).join("")}</div>
          <p class="mk-work">Tavily ${esc(d.work.skills.join(" + "))} · ${d.work.searched} results found, ${d.work.read} pages read · ${d.work.verified} of ${d.work.listed} markets matched to the source text${d.saved ? " · saved result" : ` · ${(d.tookMs / 1000).toFixed(1)}s`}</p>`
       : `<div class="mk-empty"><h3>Nothing found for ${esc(d.place)}</h3><p>The public pages Tavily read don't show a farmers market for it, so nothing is listed. ${esc(d.note)}</p><p>${co ? "Check the spelling of the company name." : "Try the county name."}</p></div>`;
   }
+  box.addEventListener("input", (e) => {
+    if (e.target.id !== "dirFilter") return;
+    const q = e.target.value.trim().toLowerCase(); let n = 0;
+    box.querySelectorAll(".mk.op").forEach((c) => { const on = !q || c.textContent.toLowerCase().includes(q); c.hidden = !on; if (on) n += 1; });
+    $("#dirCount").textContent = q ? `${n} shown` : "";
+  });
   chips.addEventListener("click", (e) => { const b = e.target.closest("[data-day]"); if (!b) return; state.day = b.dataset.day; draw(); });
   box.addEventListener("click", (e) => {
+    const t = e.target.closest("[data-tick]"), del = e.target.closest("[data-del]");
+    if (t || del) {
+      const l = loadLists(), id = (t || del).closest(".saved").dataset.id, c = l.find((x) => x.id === id); if (!c) return;
+      if (del) l.splice(l.indexOf(c), 1); else c.items[+t.dataset.tick].done = !c.items[+t.dataset.tick].done;
+      storeLists(l); draw(); stats(); return;
+    }
+    const o = e.target.closest("[data-open]");
+    if (o) { go("company"); $("#city").value = o.dataset.open; window.findMarkets("company", o.dataset.open); return; }
     const b = e.target.closest("[data-apply]"); if (!b) return;
     const name = b.dataset.apply, city = b.dataset.city;
     const by = state.view === "company" && state.data.company ? ` (run by ${state.data.company.company})` : "";
     go("sell"); $("#city").value = name;
-    window.askDesk(`How does a vendor apply to sell at ${name}${by}${city ? " in " + city : ""}, California, who runs it, and what paperwork is required?`, "vendor");
+    window.askDesk(`How does a vendor apply to sell at ${name}${by}${city ? " in " + city : ""}, California, who runs it, and what paperwork is required?`, "vendor", `Apply to sell at ${name}`);
   });
 
   let finding = false;
@@ -147,28 +239,92 @@
     if (finding) return; finding = true;
     const co = kind === "company";
     const btn = $("#doorBtn"); btn.disabled = true; btn.textContent = "Searching";
+    if (dirView(kind)) {
+      const noun = kind === "vendors" ? "vendors" : "operators";
+      // Operators arrive in batches while the search is still running, and each one is added to the grid as it lands
+      const d = { place: value, operators: [], markets: [], requirements: [], work: { read: 0, listed: 0, verified: 0, skills: ["Search"] }, streaming: true };
+      state.data[kind] = d; chips.hidden = true;
+      box.innerHTML = `<div class="mk-loading">${window.loaderHtml(kind === "vendors" ? "Searching for market vendors" : "Searching for market operators")}</div><div class="mk-grid" id="opGrid"></div>`;
+      const grid = $("#opGrid");
+      try {
+        const res = await fetch("/api/operators", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ area: value, kind: noun }) });
+        if (!res.ok || !res.body) throw new Error("failed");
+        const reader = res.body.getReader(), dec = new TextDecoder(); let buf = "";
+        for (;;) {
+          const { done, value: chunk } = await reader.read(); if (done) break;
+          buf += dec.decode(chunk, { stream: true });
+          let nl;
+          while ((nl = buf.indexOf("\n")) >= 0) {
+            const line = buf.slice(0, nl).trim(); buf = buf.slice(nl + 1); if (!line) continue;
+            const msg = JSON.parse(line);
+            if (msg.operators) {
+              if (msg.saved) d.saved = true;
+              for (const o of msg.operators) { o.name = o.name.replace(/&amp;/g, "&").replace(/&#39;|&rsquo;/g, "\u2019"); d.operators.push(o); if (state.view === kind && grid.isConnected) grid.insertAdjacentHTML("beforeend", opCard(o, d.place, kind)); }
+              d.work.verified = d.operators.length;
+              if (state.view === kind) { window.loaderSay(box, `${d.operators.length} ${noun} found so far, still searching`); stats(); }
+            }
+            if (msg.done) { d.work = msg.work; d.tookMs = msg.tookMs; }
+          }
+        }
+        d.streaming = false;
+        if (state.view === kind) draw();
+      } catch {
+        d.streaming = false;
+        if (state.view === kind && !d.operators.length) { state.data[kind] = null; box.innerHTML = `<div class="mk-empty"><h3>Couldn't reach the search</h3><p>Nothing was looked up, so there is nothing to show. Check the connection and try again.</p></div>`; }
+        else if (state.view === kind) draw();
+      } finally { finding = false; btn.disabled = false; btn.textContent = VIEWS[state.view].btn || "Search"; stats(); persist(); }
+      return;
+    }
     state.day = "All"; chips.hidden = true;
-    const steps = co
-      ? ["Finding the company's pages", "Reading the pages", "Listing its markets and vendor rules", "Checking every market against its source"]
-      : ["Searching the state and city market lists", "Reading the pages", "Building the list", "Checking every market against its source"];
-    let i = 0;
-    box.innerHTML = `<div class="mk-loading">${window.loaderHtml(steps[0])}</div><div class="mk-grid skel">${"<div class='mk sk'><i></i><i></i><i></i><i></i></div>".repeat(3)}</div>`;
-    const timer = setInterval(() => { if (i < steps.length - 1) { i += 1; window.loaderSay(box, steps[i]); } }, 5000);
+    // Markets and company details arrive page by page and are added to the screen as they land
+    const d = { place: value, company: value, website: "", phone: "", email: "", apply: "", markets: [], requirements: [], note: "", work: { searched: 0, read: 0, listed: 0, verified: 0, skills: ["Search", "Extract"] }, streaming: true };
+    state.data[kind] = d; state.day = "All"; chips.hidden = true;
+    box.innerHTML = `<div class="mk-loading">${window.loaderHtml(co ? "Finding the company's pages" : "Searching the state and city market lists")}</div><div id="coBox"></div><div class="mk-grid" id="mkGrid"></div>`;
+    const grid = $("#mkGrid"), coBox = $("#coBox");
+    const live = () => state.view === kind && grid.isConnected;
     try {
       const res = await fetch(co ? "/api/company" : "/api/markets", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(co ? { company: value } : { place: value }) });
-      if (!res.ok) throw new Error("failed");
-      const d = await res.json(); d.requirements = d.requirements || [];
-      state.data[kind] = d;
+      if (!res.ok || !res.body) throw new Error("failed");
+      const reader = res.body.getReader(), dec = new TextDecoder(); let buf = "", failed = false;
+      for (;;) {
+        const { done, value: chunk } = await reader.read(); if (done) break;
+        buf += dec.decode(chunk, { stream: true });
+        let nl;
+        while ((nl = buf.indexOf("\n")) >= 0) {
+          const line = buf.slice(0, nl).trim(); buf = buf.slice(nl + 1); if (!line) continue;
+          const msg = JSON.parse(line);
+          if (msg.error) failed = true;
+          if (msg.step && live()) window.loaderSay(box, msg.step);
+          if (msg.profile) { Object.assign(d, msg.profile); if (msg.profile.company) d.place = msg.profile.company; if (co && live()) coBox.innerHTML = profile(d); }
+          if (msg.requirements) { d.requirements.push(...msg.requirements); if (co && live()) coBox.innerHTML = profile(d); }
+          if (msg.markets) {
+            for (const m of msg.markets) { d.markets.push(m); if (live()) grid.insertAdjacentHTML("beforeend", card(m)); }
+            if (co && live() && !coBox.innerHTML) coBox.innerHTML = profile(d);
+            if (live()) { window.loaderSay(box, `${d.markets.length} markets found so far, still reading`); stats(); }
+          }
+          if (msg.done) { d.work = msg.work; d.tookMs = msg.tookMs; if (msg.saved) d.saved = true; if (msg.place) d.place = msg.place; }
+        }
+      }
+      d.streaming = false;
+      if (failed && !d.markets.length) throw new Error("failed");
       if (state.view === kind) draw();
     } catch {
-      if (state.view === kind) box.innerHTML = `<div class="mk-empty"><h3>Couldn't reach the search</h3><p>Nothing was looked up, so there is nothing to show. Check the connection and try again.</p></div>`;
-    } finally {
-      clearInterval(timer); finding = false; btn.disabled = false; btn.textContent = VIEWS[state.view].btn || "Search"; stats();
-    }
+      d.streaming = false;
+      if (!d.markets.length) { state.data[kind] = null; if (state.view === kind) box.innerHTML = `<div class="mk-empty"><h3>Couldn't reach the search</h3><p>Nothing was looked up, so there is nothing to show. Check the connection and try again.</p></div>`; }
+      else if (state.view === kind) draw();
+    } finally { finding = false; btn.disabled = false; btn.textContent = VIEWS[state.view].btn || "Search"; stats(); persist(); }
   };
 
   // Like the console: today's date under the product name
   $("#brandPlace").textContent = new Date().toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" });
-  window.dashState = state;
-  go("company");
+  window.dashState = state; window.goView = go;
+  document.querySelectorAll("#seg [data-seg]").forEach((b) => b.addEventListener("click", () => go(b.dataset.seg)));
+  storeLists(loadLists());
+  let start = "find";
+  try {
+    const saved = JSON.parse(localStorage.getItem(LS_STATE));
+    if (saved) { Object.assign(state.data, saved.data || {}); Object.assign(state.value, saved.value || {}); Object.assign(state.answer, saved.answer || {}); if (VIEWS[saved.view]) start = saved.view; }
+  } catch {}
+  go(start);
+  try { const k = JSON.parse(localStorage.getItem(LS_DESK)); if (k && k.view === start && k.html) $("#result").innerHTML = k.html; } catch {}
 })();

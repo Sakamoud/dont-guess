@@ -414,6 +414,78 @@
     "place": "Irvine",
     "markets": [
       {
+        "name": "Irvine CFM",
+        "address": "0 BONITA CYN & TURTLE RD",
+        "city": "Irvine",
+        "day": "Saturday",
+        "hours": "08:00 AM - 12:00 PM",
+        "season": "Year Round",
+        "manager": "",
+        "phone": "",
+        "email": "",
+        "apply": "",
+        "source": 2,
+        "quote": "|Orange|Irvine CFM|0 BONITA CYN & TURTLE RD|Irvine|Saturday|08:00 AM - 12:00 PM|Year Round|",
+        "sourceTitle": "Authorized Markets",
+        "sourceUrl": "https://www.cdfa.ca.gov/SeniorFarmersMrktNutritionPrgm/docs/SFMNP-List_of_WIC-markets.pdf",
+        "sourceDomain": "cdfa.ca.gov",
+        "official": true
+      },
+      {
+        "name": "Irvine Certified Farmers Market: Mariners Church",
+        "address": "BONITA CANYON TURTLERIDGE",
+        "city": "Irvine",
+        "day": "",
+        "hours": "",
+        "season": "",
+        "manager": "",
+        "phone": "",
+        "email": "",
+        "apply": "",
+        "source": 5,
+        "quote": "Irvine Certified Farmers Market: Mariners Church Gourmet Tamales BONITA CANYON TURTLERIDGE IRVINE 92603",
+        "sourceTitle": "Event ID Permit ID Event Name Booth ...",
+        "sourceUrl": "https://www.ochealthinfo.com/sites/healthcare/files/2024-06/Food%20Establishments%20-%20Recurring%20Special%20Events_0.pdf",
+        "sourceDomain": "ochealthinfo.com",
+        "official": true
+      },
+      {
+        "name": "OC Great Park Certified Farmers Market",
+        "address": "GREAT PARK HANGER # 244",
+        "city": "Irvine",
+        "day": "",
+        "hours": "",
+        "season": "",
+        "manager": "",
+        "phone": "",
+        "email": "",
+        "apply": "",
+        "source": 5,
+        "quote": "OC Great Park Certified Farmers Market Daily Kombucha GREAT PARK HANGER # 244 IRVINE 92606",
+        "sourceTitle": "Event ID Permit ID Event Name Booth ...",
+        "sourceUrl": "https://www.ochealthinfo.com/sites/healthcare/files/2024-06/Food%20Establishments%20-%20Recurring%20Special%20Events_0.pdf",
+        "sourceDomain": "ochealthinfo.com",
+        "official": true
+      },
+      {
+        "name": "Kaiser Permanente Irvine Certified Farmers Market",
+        "address": "6640 Alton Pkwy",
+        "city": "Irvine",
+        "day": "",
+        "hours": "",
+        "season": "",
+        "manager": "",
+        "phone": "",
+        "email": "",
+        "apply": "",
+        "source": 5,
+        "quote": "Kaiser Permanente Irvine Certified Farmers Market Smoothology 6640 Alton Pkwy Irvine 92618-3734",
+        "sourceTitle": "Event ID Permit ID Event Name Booth ...",
+        "sourceUrl": "https://www.ochealthinfo.com/sites/healthcare/files/2024-06/Food%20Establishments%20-%20Recurring%20Special%20Events_0.pdf",
+        "sourceDomain": "ochealthinfo.com",
+        "official": true
+      },
+      {
         "name": "Kaiser Permanente Irvine Certified Farmers' Market",
         "address": "6640 Alton Parkway @ Sand Canyon Avenue in parking lot, Irvine, 92618",
         "city": "Irvine",
@@ -425,7 +497,7 @@
         "email": "",
         "apply": "",
         "source": 1,
-        "quote": "6640 Alton Parkway @ Sand Canyon Avenue in parking lot, Irvine, 92618 Gina Bauzon Wed 9am - 2pm Year Round (562) 754-2328",
+        "quote": "Kaiser Permanente Irvine Certified Farmers' Market 6640 Alton Parkway @ Sand Canyon Avenue in parking lot, Irvine, 92618 Gina Bauzon Wed 9am - 2pm Year Round (562) 754-2328",
         "sourceTitle": "Certified Farmers' Markets by County as of October 1, 2026",
         "sourceUrl": "https://www.cdfa.ca.gov/is/docs/CurrentMrktsCounty.pdf",
         "sourceDomain": "cdfa.ca.gov",
@@ -443,7 +515,7 @@
         "email": "",
         "apply": "",
         "source": 1,
-        "quote": "Bonita Canyon Dr. and Turtle Ridge Dr. at Mariner's Church, Irvine, 92603 Trish Harrison Sat 8am - noon Year Round (949) 301-9180",
+        "quote": "Irvine Certified Farmers' Market @ Mariner's Church Bonita Canyon Dr. and Turtle Ridge Dr. at Mariner's Church, Irvine, 92603 Trish Harrison Sat 8am - noon Year Round (949) 301-9180",
         "sourceTitle": "Certified Farmers' Markets by County as of October 1, 2026",
         "sourceUrl": "https://www.cdfa.ca.gov/is/docs/CurrentMrktsCounty.pdf",
         "sourceDomain": "cdfa.ca.gov",
@@ -466,28 +538,10 @@
         "sourceUrl": "https://www.cdfa.ca.gov/is/docs/CurrentMrktsCounty.pdf",
         "sourceDomain": "cdfa.ca.gov",
         "official": true
-      },
-      {
-        "name": "OC Great Park Certified Farmers Market",
-        "address": "GREAT PARK HANGER # 244 IRVINE 92606",
-        "city": "Irvine",
-        "day": "",
-        "hours": "",
-        "season": "",
-        "manager": "",
-        "phone": "",
-        "email": "",
-        "apply": "",
-        "source": 5,
-        "quote": "OC Great Park Certified Farmers Market Koko Moo GREAT PARK HANGER # 244 IRVINE 92606",
-        "sourceTitle": "Event ID Permit ID Event Name Booth ...",
-        "sourceUrl": "https://www.ochealthinfo.com/sites/healthcare/files/2024-06/Food%20Establishments%20-%20Recurring%20Special%20Events_0.pdf",
-        "sourceDomain": "ochealthinfo.com",
-        "official": true
       }
     ],
-    "note": "No page says how a vendor applies for a stall or gives an email or vendor requirements, and the OC Great Park market appears only in county health permit lists, with no day, hours, manager or phone.",
-    "tookMs": 22449,
+    "note": "",
+    "tookMs": 7740,
     "work": {
       "searched": 11,
       "read": 5,
@@ -496,10 +550,10 @@
         "Extract"
       ],
       "model": "claude-fable-5-2",
-      "listed": 4,
-      "verified": 4
+      "listed": 11,
+      "verified": 7
     },
-    "savedAt": "2026-12-12T19:10:01.698Z"
+    "savedAt": "2026-12-12T19:33:18.449Z"
   },
   "markets santa ana": {
     "place": "Santa Ana",
@@ -957,8 +1011,62 @@
     "website": "https://www.farmhabit.com",
     "phone": "",
     "email": "",
-    "apply": "Fill out the appropriate vendor application (farmer, food or artisan) on the Become a Vendor page of the Farm Habit website; review can take a couple of months.",
+    "apply": "Fill out the appropriate vendor application on the Become a Vendor page of the Farm Habit website.",
     "requirements": [
+      {
+        "text": "Food vendors need a health department permit for the county where their market is located.",
+        "source": 5,
+        "quote": "Please find details to help you acquire the necessary health department permits for our events.",
+        "sourceTitle": "Farm Habit TFF Guidelines — Farm Habit",
+        "sourceUrl": "https://www.farmhabit.com/tff",
+        "sourceDomain": "farmhabit.com",
+        "official": false
+      },
+      {
+        "text": "In Los Angeles County, vendors must complete the Community Event Temporary Food Facility Application and submit it to the Specialized Food Services Program.",
+        "source": 5,
+        "quote": "Vendors are to complete the Community Event Temporary Food Facility Application and submit to S.F.S. for approval.",
+        "sourceTitle": "Farm Habit TFF Guidelines — Farm Habit",
+        "sourceUrl": "https://www.farmhabit.com/tff",
+        "sourceDomain": "farmhabit.com",
+        "official": false
+      },
+      {
+        "text": "Vendors must show where food is prepared by providing an active Public Health Permit or a shared facility agreement form.",
+        "source": 5,
+        "quote": "Vendors must indicate the location of their food preparation site by providing their active Public Health Permit",
+        "sourceTitle": "Farm Habit TFF Guidelines — Farm Habit",
+        "sourceUrl": "https://www.farmhabit.com/tff",
+        "sourceDomain": "farmhabit.com",
+        "official": false
+      },
+      {
+        "text": "A copy of the applicant's government-issued ID must be attached to the permit application.",
+        "source": 5,
+        "quote": "A copy of the applicant’s government-issued identification must be attached to the application.",
+        "sourceTitle": "Farm Habit TFF Guidelines — Farm Habit",
+        "sourceUrl": "https://www.farmhabit.com/tff",
+        "sourceDomain": "farmhabit.com",
+        "official": false
+      },
+      {
+        "text": "In Orange County, vendors submit a TFF application to the OC Health Department by email or in person by appointment.",
+        "source": 5,
+        "quote": "OR by setting up an appointment to meet them in person.",
+        "sourceTitle": "Farm Habit TFF Guidelines — Farm Habit",
+        "sourceUrl": "https://www.farmhabit.com/tff",
+        "sourceDomain": "farmhabit.com",
+        "official": false
+      },
+      {
+        "text": "Vendors who already hold an Orange County Annual Permit should send a copy and have it on site at their first market.",
+        "source": 5,
+        "quote": "If you already have the OC \"Annual\" Permit that allows you into any market, please respond with it attached (and please have on site at your first market!)",
+        "sourceTitle": "Farm Habit TFF Guidelines — Farm Habit",
+        "sourceUrl": "https://www.farmhabit.com/tff",
+        "sourceDomain": "farmhabit.com",
+        "official": false
+      },
       {
         "text": "Submit a vendor application.",
         "source": 1,
@@ -978,54 +1086,18 @@
         "official": false
       },
       {
-        "text": "Farmers need a Certified Producer's Certificate and food vendors need a Temporary Food Facility permit.",
+        "text": "Obtain the necessary permits: a Certified Producer's Certificate for farmers, a Temporary Food Facility permit for food vendors.",
         "source": 1,
-        "quote": "Obtain necessary permits (Farmers - Certified Producer’s Certificate, Food - Temporary Food Facility permit)",
+        "quote": "Farmers - Certified Producer’s Certificate, Food - Temporary Food Facility permit",
         "sourceTitle": "Become a Vendor — Farm Habit",
         "sourceUrl": "http://www.farmhabit.com/becomeavendor",
         "sourceDomain": "farmhabit.com",
         "official": false
       },
       {
-        "text": "Submit general liability insurance naming Farm Habit as additional insured.",
+        "text": "Submit insurance with Farm Habit added as additional insured on your General Liability policy.",
         "source": 1,
-        "quote": "Submit insurance (Farm Habit added as additional insured to your General Liability Insurance policy)",
-        "sourceTitle": "Become a Vendor — Farm Habit",
-        "sourceUrl": "http://www.farmhabit.com/becomeavendor",
-        "sourceDomain": "farmhabit.com",
-        "official": false
-      },
-      {
-        "text": "Artisans pay a $5 application fee and a $35 onboarding fee once invited.",
-        "source": 1,
-        "quote": "Artisans - $5 fee for reviewing and processing the application.",
-        "sourceTitle": "Become a Vendor — Farm Habit",
-        "sourceUrl": "http://www.farmhabit.com/becomeavendor",
-        "sourceDomain": "farmhabit.com",
-        "official": false
-      },
-      {
-        "text": "Food vendors pay a $10 application fee and a $25 onboarding fee once invited.",
-        "source": 1,
-        "quote": "Food - $10 fee for reviewing and processing the application. $25 processing fee for onboarding (once invited to participate.)",
-        "sourceTitle": "Become a Vendor — Farm Habit",
-        "sourceUrl": "http://www.farmhabit.com/becomeavendor",
-        "sourceDomain": "farmhabit.com",
-        "official": false
-      },
-      {
-        "text": "Vendors pay a daily fee based on a percentage of sales, with a minimum of $40 to $140 per market.",
-        "source": 1,
-        "quote": "Minimum fees range from $40 - $140 per market.",
-        "sourceTitle": "Become a Vendor — Farm Habit",
-        "sourceUrl": "http://www.farmhabit.com/becomeavendor",
-        "sourceDomain": "farmhabit.com",
-        "official": false
-      },
-      {
-        "text": "Prepackaged food vendors must operate under Cottage Food Law or produce in a commercial kitchen.",
-        "source": 1,
-        "quote": "Prepackaged food vendors must operate under Cottage Food Law, or produce in a commercial kitchen, ideally here in Southern California.",
+        "quote": "Farm Habit added as additional insured to your General Liability Insurance policy",
         "sourceTitle": "Become a Vendor — Farm Habit",
         "sourceUrl": "http://www.farmhabit.com/becomeavendor",
         "sourceDomain": "farmhabit.com",
@@ -1033,6 +1105,78 @@
       }
     ],
     "markets": [
+      {
+        "name": "Wilshire / La Brea Station",
+        "address": "",
+        "city": "",
+        "day": "Sunday",
+        "hours": "10am-2pm",
+        "season": "Open every week",
+        "manager": "",
+        "phone": "",
+        "email": "",
+        "apply": "",
+        "source": 6,
+        "quote": "Wilshire / La Brea Station",
+        "sourceTitle": "Farm Habit Metro — Farm Habit",
+        "sourceUrl": "https://www.farmhabit.com/metro",
+        "sourceDomain": "farmhabit.com",
+        "official": false
+      },
+      {
+        "name": "Wilshire / Fairfax Station",
+        "address": "",
+        "city": "",
+        "day": "Tuesday",
+        "hours": "3-7pm",
+        "season": "Open every week",
+        "manager": "",
+        "phone": "",
+        "email": "",
+        "apply": "",
+        "source": 6,
+        "quote": "Wilshire / Fairfax Station",
+        "sourceTitle": "Farm Habit Metro — Farm Habit",
+        "sourceUrl": "https://www.farmhabit.com/metro",
+        "sourceDomain": "farmhabit.com",
+        "official": false
+      },
+      {
+        "name": "North Hollywood Station",
+        "address": "",
+        "city": "North Hollywood",
+        "day": "Monday",
+        "hours": "3-7pm",
+        "season": "Also Thursdays; opening Spring 2027",
+        "manager": "",
+        "phone": "",
+        "email": "",
+        "apply": "",
+        "source": 6,
+        "quote": "North Hollywood Station",
+        "sourceTitle": "Farm Habit Metro — Farm Habit",
+        "sourceUrl": "https://www.farmhabit.com/metro",
+        "sourceDomain": "farmhabit.com",
+        "official": false
+      },
+      {
+        "name": "Farm Habit CFM at Cedars Sinai",
+        "address": "8730 Alden Dr x S George Burns Rd",
+        "city": "Los Angeles",
+        "day": "Wednesday",
+        "hours": "11am - 2pm",
+        "season": "Year-round",
+        "manager": "Mark Anderson",
+        "phone": "(831) 777-6887",
+        "email": "",
+        "apply": "",
+        "source": 2,
+        "quote": "Farm Habit CFM at Cedars Sinai 8730 Alden Dr x S George Burns Rd, Los Angeles CA 90048 Mark Anderson Wed 11am - 2pm Year-round (831) 777-6887",
+        "sourceTitle": "Certified Farmers' Markets by County as of October 1, 2026",
+        "sourceUrl": "https://www.cdfa.ca.gov/is/docs/CurrentMrktsCounty.pdf",
+        "sourceDomain": "cdfa.ca.gov",
+        "official": true
+      },
       {
         "name": "Playa Vista",
         "address": "",
@@ -1045,7 +1189,7 @@
         "email": "",
         "apply": "",
         "source": 3,
-        "quote": "## Playa Vista\n\n  Sat 9-2",
+        "quote": "## Playa Vista",
         "sourceTitle": "Farm Habit",
         "sourceUrl": "http://www.farmermark.com/existing-vendor-portal",
         "sourceDomain": "farmermark.com",
@@ -1063,7 +1207,7 @@
         "email": "",
         "apply": "",
         "source": 3,
-        "quote": "## Newport Beach\n\n  Sun 9-1",
+        "quote": "## Newport Beach",
         "sourceTitle": "Farm Habit",
         "sourceUrl": "http://www.farmermark.com/existing-vendor-portal",
         "sourceDomain": "farmermark.com",
@@ -1081,29 +1225,29 @@
         "email": "",
         "apply": "",
         "source": 3,
-        "quote": "## West Hollywood\n\n  Mon 9-2",
+        "quote": "## West Hollywood",
         "sourceTitle": "Farm Habit",
         "sourceUrl": "http://www.farmermark.com/existing-vendor-portal",
         "sourceDomain": "farmermark.com",
         "official": false
       },
       {
-        "name": "Farm Habit CFM at Cedars Sinai",
-        "address": "8730 Alden Dr x S George Burns Rd",
-        "city": "Los Angeles",
+        "name": "Cedars Sinai",
+        "address": "",
+        "city": "",
         "day": "Wednesday",
-        "hours": "11am - 2pm (company site says 10-2)",
-        "season": "Year-round",
-        "manager": "Mark Anderson",
-        "phone": "(831) 777-6887",
+        "hours": "10-2",
+        "season": "",
+        "manager": "",
+        "phone": "",
         "email": "",
         "apply": "",
-        "source": 2,
-        "quote": "Farm Habit CFM at Cedars Sinai 8730 Alden Dr x S George Burns Rd, Los Angeles CA 90048 Mark Anderson Wed 11am - 2pm Year-round (831) 777-6887",
-        "sourceTitle": "Certified Farmers' Markets by County as of October 1, 2026",
-        "sourceUrl": "https://www.cdfa.ca.gov/is/docs/CurrentMrktsCounty.pdf",
-        "sourceDomain": "cdfa.ca.gov",
-        "official": true
+        "source": 3,
+        "quote": "## Cedars Sinai",
+        "sourceTitle": "Farm Habit",
+        "sourceUrl": "http://www.farmermark.com/existing-vendor-portal",
+        "sourceDomain": "farmermark.com",
+        "official": false
       },
       {
         "name": "Westwood Village",
@@ -1117,7 +1261,7 @@
         "email": "",
         "apply": "",
         "source": 3,
-        "quote": "## Westwood Village\n\n  Thurs 12-5",
+        "quote": "## Westwood Village",
         "sourceTitle": "Farm Habit",
         "sourceUrl": "http://www.farmermark.com/existing-vendor-portal",
         "sourceDomain": "farmermark.com",
@@ -1135,7 +1279,7 @@
         "email": "",
         "apply": "",
         "source": 3,
-        "quote": "## Costa Mesa\n\n  Sat 9-2",
+        "quote": "## Costa Mesa",
         "sourceTitle": "Farm Habit",
         "sourceUrl": "http://www.farmermark.com/existing-vendor-portal",
         "sourceDomain": "farmermark.com",
@@ -1153,7 +1297,7 @@
         "email": "",
         "apply": "",
         "source": 3,
-        "quote": "## Social District\n\n  Sat 9-2",
+        "quote": "## Social District",
         "sourceTitle": "Farm Habit",
         "sourceUrl": "http://www.farmermark.com/existing-vendor-portal",
         "sourceDomain": "farmermark.com",
@@ -1171,7 +1315,7 @@
         "email": "",
         "apply": "",
         "source": 3,
-        "quote": "## Inglewood\n\n  Sat 10-2",
+        "quote": "## Inglewood",
         "sourceTitle": "Farm Habit",
         "sourceUrl": "http://www.farmermark.com/existing-vendor-portal",
         "sourceDomain": "farmermark.com",
@@ -1183,13 +1327,13 @@
         "city": "",
         "day": "Wednesday",
         "hours": "4-8",
-        "season": "Seasonal; back for the 2026 season",
+        "season": "",
         "manager": "",
         "phone": "",
         "email": "",
         "apply": "",
         "source": 3,
-        "quote": "## Playa Vista Nights\n\n  Weds 4-8",
+        "quote": "## Playa Vista Nights",
         "sourceTitle": "Farm Habit",
         "sourceUrl": "http://www.farmermark.com/existing-vendor-portal",
         "sourceDomain": "farmermark.com",
@@ -1207,33 +1351,33 @@
         "email": "",
         "apply": "",
         "source": 3,
-        "quote": "## Mesa Verde\n\n  Sun 10-2",
+        "quote": "## Mesa Verde",
         "sourceTitle": "Farm Habit",
         "sourceUrl": "http://www.farmermark.com/existing-vendor-portal",
         "sourceDomain": "farmermark.com",
         "official": false
       },
       {
-        "name": "Wilshire-Fairfax Farmers' Market",
-        "address": "6026 Wilshire Blvd x Fairfax Ave",
-        "city": "Los Angeles",
+        "name": "Wilshire/Fairfax",
+        "address": "",
+        "city": "",
         "day": "Tuesday",
-        "hours": "3:30pm - 7:30pm (metro page says 3-7pm)",
-        "season": "Mar 24 - Feb 23",
-        "manager": "Natalie Labejof",
-        "phone": "(831) 777-6887",
+        "hours": "3:30-7:30",
+        "season": "",
+        "manager": "",
+        "phone": "",
         "email": "",
         "apply": "",
-        "source": 2,
-        "quote": "Wilshire-Fairfax Farmers' Market 6026 Wilshire Blvd x Fairfax Ave, Los Angeles CA 90036 Natalie Labejof Tue 3:30pm - 7:30pm Mar 24 - Feb 23 (831) 777-6887",
-        "sourceTitle": "Certified Farmers' Markets by County as of October 1, 2026",
-        "sourceUrl": "https://www.cdfa.ca.gov/is/docs/CurrentMrktsCounty.pdf",
-        "sourceDomain": "cdfa.ca.gov",
-        "official": true
+        "source": 3,
+        "quote": "## Wilshire/Fairfax",
+        "sourceTitle": "Farm Habit",
+        "sourceUrl": "http://www.farmermark.com/existing-vendor-portal",
+        "sourceDomain": "farmermark.com",
+        "official": false
       },
       {
         "name": "Wilshire/La Brea",
-        "address": "Wilshire / La Brea Station",
+        "address": "",
         "city": "",
         "day": "Sunday",
         "hours": "10-2",
@@ -1243,33 +1387,15 @@
         "email": "",
         "apply": "",
         "source": 3,
-        "quote": "## Wilshire/La Brea\n\n  Sun 10-2",
+        "quote": "## Wilshire/La Brea",
         "sourceTitle": "Farm Habit",
         "sourceUrl": "http://www.farmermark.com/existing-vendor-portal",
         "sourceDomain": "farmermark.com",
         "official": false
-      },
-      {
-        "name": "North Hollywood Station",
-        "address": "North Hollywood Station",
-        "city": "",
-        "day": "Monday",
-        "hours": "3-7pm",
-        "season": "Also Thursdays; opening Spring 2027",
-        "manager": "",
-        "phone": "",
-        "email": "",
-        "apply": "",
-        "source": 6,
-        "quote": "[North Hollywood Station](https://maps.app.goo.gl/oG3jP3sVB6fhnr4G7) Mondays & Thursdays 3-7pm",
-        "sourceTitle": "Farm Habit Metro — Farm Habit",
-        "sourceUrl": "https://www.farmhabit.com/metro",
-        "sourceDomain": "farmhabit.com",
-        "official": false
       }
     ],
-    "note": "The pages do not give street addresses, managers or contact details for most markets, the company's email is hidden, and the hours for Cedars Sinai and Wilshire/Fairfax differ between sources.",
-    "tookMs": 29422,
+    "note": "",
+    "tookMs": 11768,
     "work": {
       "searched": 8,
       "read": 6,
@@ -1278,12 +1404,12 @@
         "Extract"
       ],
       "model": "claude-fable-5-2",
-      "listed": 13,
-      "verified": 13,
-      "reqListed": 8,
-      "reqVerified": 8
+      "listed": 16,
+      "verified": 16,
+      "reqListed": 22,
+      "reqVerified": 10
     },
-    "savedAt": "2026-12-12T19:13:01.697Z"
+    "savedAt": "2026-12-12T19:28:47.447Z"
   },
   "company raw inspiration": {
     "place": "Raw Inspiration",
@@ -1291,17 +1417,8 @@
     "website": "www.rawinspiration.org",
     "phone": "(818) 591-8161",
     "email": "info@rawinspiration.org",
-    "apply": "Fill out the application available at www.rawinspiration.org or by calling the office at 818-591-8161, then turn in the packet by hand, mail or email; the new 2025 markets take sign-ups through a Google Form.",
+    "apply": "Fill out an application from www.rawinspiration.org or call the office at 818-591-8161, then turn in the packet by hand, mail or email; the new 2025 markets and special events take sign-ups through a Google Form.",
     "requirements": [
-      {
-        "text": "Every farmer and vendor must be pre-approved by Raw Inspiration before selling.",
-        "source": 5,
-        "quote": "All farmers and vendors must be pre-approved by Raw Inspiration to participate in the Farmers Market.",
-        "sourceTitle": "https://nebula.wsimg.com/7a45ca6dac5c4fe6a9b8a79e308af913?AccessKeyId=F869A769B8D71D1E7FFB&disposition=0&alloworigin=1",
-        "sourceUrl": "https://nebula.wsimg.com/7a45ca6dac5c4fe6a9b8a79e308af913?AccessKeyId=F869A769B8D71D1E7FFB&disposition=0&alloworigin=1",
-        "sourceDomain": "nebula.wsimg.com",
-        "official": false
-      },
       {
         "text": "Provide a copy of your seller's permit under the same company name you apply with.",
         "source": 3,
@@ -1312,16 +1429,16 @@
         "official": false
       },
       {
-        "text": "Provide an insurance certificate or sign an agreement to pay for daily insurance at the market.",
+        "text": "Provide a copy of your insurance certificate, or sign an agreement to pay for daily insurance at the market.",
         "source": 3,
-        "quote": "A copy of your Insurance Certificate (sample available at www.rawinspiration.org) or singed agreement to pay for the daily insurance at the market.",
+        "quote": "A copy of your Insurance Certificate (sample available at www.rawinspiration.org)",
         "sourceTitle": "https://nebula.wsimg.com/83782793cd10c64a008d92e59c5cec49?AccessKeyId=F869A769B8D71D1E7FFB&disposition=0&alloworigin=1",
         "sourceUrl": "https://nebula.wsimg.com/83782793cd10c64a008d92e59c5cec49?AccessKeyId=F869A769B8D71D1E7FFB&disposition=0&alloworigin=1",
         "sourceDomain": "nebula.wsimg.com",
         "official": false
       },
       {
-        "text": "Bring a white 10 by 10 foot fire retardant canopy and submit proof of its flame certificate or tag.",
+        "text": "Use a white 10 ft by 10 ft fire-retardant canopy and submit proof of its flame certificate or tag.",
         "source": 3,
         "quote": "We require every vendor to have a 10 ft. b 10 ft. fire retardant canopy. Mandatory White Tents ONLY.",
         "sourceTitle": "https://nebula.wsimg.com/83782793cd10c64a008d92e59c5cec49?AccessKeyId=F869A769B8D71D1E7FFB&disposition=0&alloworigin=1",
@@ -1330,16 +1447,16 @@
         "official": false
       },
       {
-        "text": "Submit photos of your products and your booth setup.",
+        "text": "Submit a signed original copy of the Market Rules and Policies.",
         "source": 3,
-        "quote": "Photos of your product and Photos of your booth setup",
+        "quote": "Signed Original copy of Market Rules and Policies (available at www.rawinspiration.org)",
         "sourceTitle": "https://nebula.wsimg.com/83782793cd10c64a008d92e59c5cec49?AccessKeyId=F869A769B8D71D1E7FFB&disposition=0&alloworigin=1",
         "sourceUrl": "https://nebula.wsimg.com/83782793cd10c64a008d92e59c5cec49?AccessKeyId=F869A769B8D71D1E7FFB&disposition=0&alloworigin=1",
         "sourceDomain": "nebula.wsimg.com",
         "official": false
       },
       {
-        "text": "Submit signed originals of the Booth Concession Rental Agreement and the Market Rules and Policies.",
+        "text": "Submit a signed original copy of the Farmers Market Booth Concession Rental Agreement.",
         "source": 3,
         "quote": "Signed Original copy of Farmers Market Booth Concession Rental Agreement (available at www.rawinspiration.org)",
         "sourceTitle": "https://nebula.wsimg.com/83782793cd10c64a008d92e59c5cec49?AccessKeyId=F869A769B8D71D1E7FFB&disposition=0&alloworigin=1",
@@ -1348,18 +1465,27 @@
         "official": false
       },
       {
-        "text": "Farmers must provide the required agricultural certificates, permits, insurance and pictures.",
+        "text": "Submit photos of your product and your booth setup.",
         "source": 3,
-        "quote": "you must provide all necessary and required agricultural certificates, permits, insurance and pictures",
+        "quote": "Photos of your product and Photos of your booth setup",
         "sourceTitle": "https://nebula.wsimg.com/83782793cd10c64a008d92e59c5cec49?AccessKeyId=F869A769B8D71D1E7FFB&disposition=0&alloworigin=1",
         "sourceUrl": "https://nebula.wsimg.com/83782793cd10c64a008d92e59c5cec49?AccessKeyId=F869A769B8D71D1E7FFB&disposition=0&alloworigin=1",
         "sourceDomain": "nebula.wsimg.com",
         "official": false
       },
       {
-        "text": "Prepared food vendors must show proof of a working 3 compartment sink.",
+        "text": "Prepared food vendors must show proof of a working three-compartment sink.",
         "source": 3,
         "quote": "Proof of a working 3 compartment sink",
+        "sourceTitle": "https://nebula.wsimg.com/83782793cd10c64a008d92e59c5cec49?AccessKeyId=F869A769B8D71D1E7FFB&disposition=0&alloworigin=1",
+        "sourceUrl": "https://nebula.wsimg.com/83782793cd10c64a008d92e59c5cec49?AccessKeyId=F869A769B8D71D1E7FFB&disposition=0&alloworigin=1",
+        "sourceDomain": "nebula.wsimg.com",
+        "official": false
+      },
+      {
+        "text": "Farmers must provide all required agricultural certificates, permits, insurance and pictures.",
+        "source": 3,
+        "quote": "you must provide all necessary and required agricultural certificates, permits, insurance and pictures",
         "sourceTitle": "https://nebula.wsimg.com/83782793cd10c64a008d92e59c5cec49?AccessKeyId=F869A769B8D71D1E7FFB&disposition=0&alloworigin=1",
         "sourceUrl": "https://nebula.wsimg.com/83782793cd10c64a008d92e59c5cec49?AccessKeyId=F869A769B8D71D1E7FFB&disposition=0&alloworigin=1",
         "sourceDomain": "nebula.wsimg.com",
@@ -1369,7 +1495,7 @@
     "markets": [
       {
         "name": "Bunker Hill Farmers Market",
-        "address": "333 S. Hope St",
+        "address": "333 S. Hope St, Los Angeles CA 90012",
         "city": "Los Angeles",
         "day": "Tuesday",
         "hours": "10am-2pm",
@@ -1386,30 +1512,12 @@
         "official": false
       },
       {
-        "name": "CSUN California State University Northridge",
-        "address": "18111 Nordhoff St",
-        "city": "Northridge",
-        "day": "Tuesday",
-        "hours": "10am-3pm",
-        "season": "",
-        "manager": "",
-        "phone": "",
-        "email": "",
-        "apply": "",
-        "source": 4,
-        "quote": "CSUN California State University Northridge",
-        "sourceTitle": "Locations - Raw Inspiration",
-        "sourceUrl": "https://rawinspiration.org/locations",
-        "sourceDomain": "rawinspiration.org",
-        "official": false
-      },
-      {
         "name": "Long Beach State Farmers Market",
         "address": "1250 N. Bellflower., Long Beach, CA 90840",
         "city": "Long Beach",
         "day": "Tuesday",
         "hours": "10:00am-2:00pm",
-        "season": "",
+        "season": "Two new market days (Mondays and Thursdays) announced for the Fall 2025 semester",
         "manager": "",
         "phone": "",
         "email": "",
@@ -1440,8 +1548,26 @@
         "official": false
       },
       {
+        "name": "CSUN California State University Northridge",
+        "address": "18111 Nordhoff St, Northridge, CA 91333",
+        "city": "Northridge",
+        "day": "Tuesday",
+        "hours": "10am-3pm",
+        "season": "",
+        "manager": "",
+        "phone": "",
+        "email": "",
+        "apply": "",
+        "source": 4,
+        "quote": "CSUN California State University Northridge",
+        "sourceTitle": "Locations - Raw Inspiration",
+        "sourceUrl": "https://rawinspiration.org/locations",
+        "sourceDomain": "rawinspiration.org",
+        "official": false
+      },
+      {
         "name": "Larchmont Village Farmers Market",
-        "address": "209 N. Larchmont Blvd",
+        "address": "209 N. Larchmont Blvd, Los Angeles CA 90067",
         "city": "Los Angeles",
         "day": "Wednesday",
         "hours": "1:00pm-5:00pm",
@@ -1459,7 +1585,7 @@
       },
       {
         "name": "University of Southern California USC Farmers Market",
-        "address": "3415 S. Figueroa St",
+        "address": "3415 S. Figueroa St, Los Angeles CA 90089",
         "city": "Los Angeles",
         "day": "Wednesday",
         "hours": "11am-3pm",
@@ -1477,7 +1603,7 @@
       },
       {
         "name": "Agoura Hills Ladyface Marketplace",
-        "address": "5050 Cornell Road Agoura Hills CA 91301",
+        "address": "5050 Cornell Road, Agoura Hills CA 91301",
         "city": "Agoura Hills",
         "day": "Thursday",
         "hours": "4:30pm-8:30pm",
@@ -1495,7 +1621,7 @@
       },
       {
         "name": "Century City Farmers Market",
-        "address": "10100 Santa Monica Blvd",
+        "address": "10100 Santa Monica Blvd, Los Angeles CA 90067",
         "city": "Los Angeles",
         "day": "",
         "hours": "10am-2pm",
@@ -1513,7 +1639,7 @@
       },
       {
         "name": "FigAt7th Farmers Market",
-        "address": "735 S. Figueroa St",
+        "address": "735 S. Figueroa St, Los Angeles CA 90017",
         "city": "Los Angeles",
         "day": "",
         "hours": "10am-2pm",
@@ -1531,11 +1657,11 @@
       },
       {
         "name": "Lancaster Farmers Market",
-        "address": "758 W. Lancaster Blvd & Date Ave",
+        "address": "758 W. Lancaster Blvd & Date Ave, Lancaster CA 93534",
         "city": "Lancaster",
         "day": "",
         "hours": "4pm-9pm",
-        "season": "Beginning of April – End of October",
+        "season": "Beginning of April to end of October",
         "manager": "",
         "phone": "",
         "email": "",
@@ -1548,30 +1674,12 @@
         "official": false
       },
       {
-        "name": "Bundy Triangle Night Market",
-        "address": "1500 S Bundy Dr, Los Angeles, CA 90025",
-        "city": "Los Angeles",
-        "day": "Friday",
-        "hours": "",
-        "season": "",
-        "manager": "",
-        "phone": "",
-        "email": "",
-        "apply": "",
-        "source": 4,
-        "quote": "1500 S Bundy Dr, Los Angeles, CA 90025",
-        "sourceTitle": "Locations - Raw Inspiration",
-        "sourceUrl": "https://rawinspiration.org/locations",
-        "sourceDomain": "rawinspiration.org",
-        "official": false
-      },
-      {
         "name": "Palmdale Farmers Market",
         "address": "5100 E. Avenue S, Palmdale, CA 93552",
         "city": "Palmdale",
         "day": "Friday",
         "hours": "4:00pm-8:00pm",
-        "season": "",
+        "season": "Seasonal evening market, May to October 24, 2025",
         "manager": "",
         "phone": "",
         "email": "",
@@ -1585,7 +1693,7 @@
       },
       {
         "name": "Downey Farmers Market",
-        "address": "11102 La Reina Ave",
+        "address": "11102 La Reina Ave, Downey CA 90241",
         "city": "Downey",
         "day": "Saturday",
         "hours": "9:00am-1:00pm",
@@ -1603,11 +1711,11 @@
       },
       {
         "name": "La Canada Farmers Market",
-        "address": "1346 Foothill Blvd",
-        "city": "La Canada",
+        "address": "1346 Foothill Blvd, La Canada CA 91011",
+        "city": "La Cañada Flintridge",
         "day": "Saturday",
         "hours": "9:00am-1:00pm",
-        "season": "Temp location thru Oct. at 4526 Rinetti Lane",
+        "season": "Temporary location through October: 4526 Rinetti Lane, La Cañada, CA 91011",
         "manager": "",
         "phone": "",
         "email": "",
@@ -1625,7 +1733,7 @@
         "city": "Monrovia",
         "day": "Saturday",
         "hours": "9:00am-2:00pm",
-        "season": "",
+        "season": "Relaunch announced as starting April 4, 2025, with hours of 8am-12pm",
         "manager": "",
         "phone": "",
         "email": "",
@@ -1643,7 +1751,7 @@
         "city": "Newbury Park",
         "day": "Saturday",
         "hours": "9:00 AM-2:00 PM",
-        "season": "",
+        "season": "Announced to start June/July 2025",
         "manager": "",
         "phone": "",
         "email": "",
@@ -1674,8 +1782,44 @@
         "official": false
       },
       {
+        "name": "Westlake Village Farmers Market",
+        "address": "2797 Agoura Rd, Westlake Village CA 91361",
+        "city": "Westlake Village",
+        "day": "Sunday",
+        "hours": "10:00am-2:00pm",
+        "season": "",
+        "manager": "",
+        "phone": "",
+        "email": "",
+        "apply": "",
+        "source": 4,
+        "quote": "Westlake Village Farmers Market",
+        "sourceTitle": "Locations - Raw Inspiration",
+        "sourceUrl": "https://rawinspiration.org/locations",
+        "sourceDomain": "rawinspiration.org",
+        "official": false
+      },
+      {
+        "name": "Brentwood Farmers Market",
+        "address": "741 Gretna Green Way, Brentwood CA 90049",
+        "city": "Brentwood",
+        "day": "Sunday",
+        "hours": "9:00am-2:00pm",
+        "season": "",
+        "manager": "",
+        "phone": "",
+        "email": "",
+        "apply": "",
+        "source": 4,
+        "quote": "Brentwood Farmers Market",
+        "sourceTitle": "Locations - Raw Inspiration",
+        "sourceUrl": "https://rawinspiration.org/locations",
+        "sourceDomain": "rawinspiration.org",
+        "official": false
+      },
+      {
         "name": "Channel Islands Harbor Farmers Market",
-        "address": "3350 S. Harbor Blvd",
+        "address": "3350 S. Harbor Blvd, Oxnard CA 93035",
         "city": "Oxnard",
         "day": "Sunday",
         "hours": "10:00am-2:00pm",
@@ -1693,7 +1837,7 @@
       },
       {
         "name": "Melrose Place Farmers Market",
-        "address": "8400 Melrose Ave",
+        "address": "8400 Melrose Ave, Los Angeles CA 90069",
         "city": "Los Angeles",
         "day": "Sunday",
         "hours": "10:00am-2:00pm",
@@ -1708,28 +1852,10 @@
         "sourceUrl": "https://rawinspiration.org/locations",
         "sourceDomain": "rawinspiration.org",
         "official": false
-      },
-      {
-        "name": "Westlake Village Farmers Market",
-        "address": "2797 Agoura Rd",
-        "city": "Westlake Village",
-        "day": "Sunday",
-        "hours": "10:00am-2:00pm",
-        "season": "",
-        "manager": "",
-        "phone": "",
-        "email": "",
-        "apply": "",
-        "source": 4,
-        "quote": "Westlake Village Farmers Market",
-        "sourceTitle": "Locations - Raw Inspiration",
-        "sourceUrl": "https://rawinspiration.org/locations",
-        "sourceDomain": "rawinspiration.org",
-        "official": false
       }
     ],
-    "note": "The pages name no market managers or per-market contacts, give no day for some markets, and the company's locations page lists more markets than the 20 shown here (including Cal State Fullerton, Miracle Mile, Brentwood, Calabasas, Porter Ranch and Monrovia Street Fair).",
-    "tookMs": 58454,
+    "note": "The pages name no market managers or per-market contacts, give no day for several markets, disagree on some days and hours, and list more markets than the 20 included here (for example Miracle Mile, Cal State Fullerton, Bundy Triangle, Calabasas, Porter Ranch, Monrovia Street Fair, City of Bell and Pershing Square).",
+    "tookMs": 52185,
     "work": {
       "searched": 8,
       "read": 6,
@@ -1743,7 +1869,7 @@
       "reqListed": 8,
       "reqVerified": 8
     },
-    "savedAt": "2026-12-12T19:11:55.120Z"
+    "savedAt": "2026-12-12T19:18:05.434Z"
   },
   "what does the city of newport beach california require from a market operator farm habit to open a new farmers market there and who issues each permit": {
     "status": "handoff",
@@ -1822,5 +1948,1198 @@
       "quotesVerified": 2
     },
     "savedAt": "2026-12-12T19:16:36.707Z"
+  },
+  "what does the farmers market in santa ana california require from vendors who want to sell there and who is the manager to apply to": {
+    "status": "handoff",
+    "reason": "missing",
+    "headline": "Vendor requirements not stated",
+    "handoffReason": "The pages do not say what a Santa Ana farmers market requires from vendors. The state's certified market list (as of October 1, 2026) names one market in Santa Ana: Bodhi Buddharealm Society Farmers Market, 3412 Westminster Ave, Fridays 5pm - 11pm, manager Thich, Huyen Chau, phone (714) 328-6087. The excerpt of that list is cut off, so there may be other Santa Ana markets. A 2005 city record shows vendors applied to the Market Manager of the Santa Ana Certified Farmers' Market, but it does not name the manager or list the rules. The other city pages cover bidding on city contracts, a festival food booth and a grocery store's alcohol permit, not market vendors. No page lists the permits, certificates, insurance or fees a vendor needs.",
+    "sources": [
+      {
+        "n": 1,
+        "title": "Certified Farmers' Markets by County as of October 1, 2026",
+        "url": "https://www.cdfa.ca.gov/is/docs/CurrentMrktsCounty.pdf",
+        "domain": "cdfa.ca.gov",
+        "snippet": "Bodhi Buddharealm Society Farmers Market 3412 Westminster Ave x Susan Street, Santa Ana CA 92703 Thich, Huyen Chau Fri 5pm - 11pm Year-Round (714) 328-6087"
+      },
+      {
+        "n": 2,
+        "title": "GRAIN PROJECT 1 -2005",
+        "url": "https://publicdocs.santa-ana.org/WebLink/DocView.aspx?id=37728&dbid=1&repo=Clerk",
+        "domain": "publicdocs.santa-ana.org",
+        "snippet": "application to the MarKet Manager, which wiil be processed as a new admission."
+      }
+    ],
+    "contact": {
+      "label": "Bodhi Buddharealm Society Farmers Market, Santa Ana (manager Thich, Huyen Chau)",
+      "value": "(714) 328-6087",
+      "href": "tel:7143286087"
+    },
+    "work": {
+      "searched": 12,
+      "read": 5,
+      "skills": [
+        "Search",
+        "Extract"
+      ],
+      "official": 6,
+      "model": "claude-fable-5-2",
+      "quotesChecked": 2,
+      "quotesVerified": 2
+    },
+    "savedAt": "2026-12-12T19:18:05.733Z"
+  },
+  "operators southern california": {
+    "place": "Southern California",
+    "operators": [
+      {
+        "name": "Santa Barbara Certified Farmers Market Association (SBCFMA)",
+        "area": "Santa Barbara, Goleta, Montecito, Carpinteria and Solvang, CA",
+        "about": "Runs 6 weekly certified farmers markets in Santa Barbara County communities.",
+        "website": "https://www.sbfarmersmarket.org/about",
+        "source": 4,
+        "quote": "Members, participating in our 6 weekly certified farmers’ markets throughout Santa Barbara, Goleta, Montecito, Carpinteria and Solvang.",
+        "sourceUrl": "https://www.sbfarmersmarket.org/about",
+        "sourceDomain": "sbfarmersmarket.org"
+      },
+      {
+        "name": "California Farmers Market Collective",
+        "area": "Inland Empire, Southern California",
+        "about": "Operates seven farmers markets in the Inland Empire, including Big Bear Lake and Twin Peaks markets.",
+        "website": "https://cafarmersmarketcollective.com",
+        "source": 1,
+        "quote": "We proudly operate farmers markets throughout the Inland Empire, ensuring you always have a convenient place to find the freshest, locally grown produce",
+        "sourceUrl": "https://cafarmersmarketcollective.com",
+        "sourceDomain": "cafarmersmarketcollective.com"
+      },
+      {
+        "name": "Heritage Education Group",
+        "area": "Claremont, San Bernardino County and Orange County",
+        "about": "Runs the Heritage Certified Farmer's Market and requires vendor applications and permits for its markets.",
+        "website": "",
+        "source": 6,
+        "quote": "HERITAGE FARMERS MARKET REQUIREMENTS FOR ALL VENDORS:",
+        "sourceUrl": "http://heritagefarmersmarket.blogspot.com/p/application.html",
+        "sourceDomain": "heritagefarmersmarket.blogspot.com"
+      },
+      {
+        "name": "San Diego Markets",
+        "area": "San Diego County, California",
+        "about": "Runs three year-round certified farmers' markets: Little Italy Mercato (Wednesdays and Saturdays) and Chula Vista (Sundays).",
+        "website": "",
+        "source": 1,
+        "quote": "San Diego Markets is a private operator of three year-round certified farmers' markets in San Diego County",
+        "sourceUrl": "https://akta.pro/company-profiles/0037roz/san-diego-markets",
+        "sourceDomain": "akta.pro"
+      },
+      {
+        "name": "ASCENDKemetCollective",
+        "area": "San Diego, California",
+        "about": "Runs certified farmers' markets in Downtown, City Heights and East Village San Diego.",
+        "website": "",
+        "source": 4,
+        "quote": "ASCENDKemetCollective Certified Farmers' Market - Downtown: Fridays from 1 to 8 p.m., year round.",
+        "sourceUrl": "https://patch.com/california/san-diego/san-diego-county-farmers-market-guide-2026-where-go-what-know",
+        "sourceDomain": "patch.com"
+      },
+      {
+        "name": "Santa Barbara Certified Farmers' Market Association",
+        "area": "Santa Barbara County, including Santa Barbara, Goleta, Montecito, Carpinteria and Solvang",
+        "about": "Nonprofit that oversees six weekly certified farmers' markets with about 130 members.",
+        "website": "",
+        "source": 7,
+        "quote": "The Santa Barbara Certified Farmers' Market Association (SBCFMA) was established in 1983 as Non-Profit Mutual Benefit Corporation",
+        "sourceUrl": "https://www.santabarbara.com/activities/farmers-market",
+        "sourceDomain": "santabarbara.com"
+      },
+      {
+        "name": "Southland Farmers' Market Association",
+        "area": "Santa Barbara, California",
+        "about": "Runs certified farmers' markets under the Southland Farmers' Market Association name.",
+        "website": "",
+        "source": 6,
+        "quote": "Email your application to info@sfma.net or mail it to SFMA, 319 W. Valerio Street #2, Santa Barbara, CA 93101.",
+        "sourceUrl": "https://static1.squarespace.com/static/676b7789b5df674bf56b7f44/t/68000024c50a6c5d7bc03452/1744830501131/FoodVendor+App.pdf",
+        "sourceDomain": "static1.squarespace.com"
+      },
+      {
+        "name": "Farmer & The Flea",
+        "area": "Santa Barbara, California",
+        "about": "Community market bringing artisans, farmers, bakers and collectors together at El Presidio de Santa Bárbara State Historic Park, founded in 2019.",
+        "website": "",
+        "source": 3,
+        "quote": "Founded in 2019, Farmer and the Flea began in Summerland as a community-focused market",
+        "sourceUrl": "https://www.edhat.com/news/7-popular-and-vibrant-markets-in-santa-barbara",
+        "sourceDomain": "edhat.com"
+      },
+      {
+        "name": "SFMA",
+        "area": "San Fernando Valley, Los Angeles",
+        "about": "Hosts several farmers markets in the San Fernando Valley, including Panorama City on Wednesdays and Woodland Hills on Thursdays.",
+        "website": "sfma.net",
+        "source": 2,
+        "quote": "- Host: SFMA",
+        "sourceUrl": "https://nohonick.com/p/top-farmers-markets-san-fernando-valley-santa-clarita-pasadena",
+        "sourceDomain": "nohonick.com"
+      },
+      {
+        "name": "California Certified Farmers Markets",
+        "area": "San Fernando Valley, Los Angeles",
+        "about": "Hosts the Warner Center farmers market in Woodland Hills on Wednesdays.",
+        "website": "ccfm.com",
+        "source": 2,
+        "quote": "- Host: California Certified Farmers Markets",
+        "sourceUrl": "https://nohonick.com/p/top-farmers-markets-san-fernando-valley-santa-clarita-pasadena",
+        "sourceDomain": "nohonick.com"
+      },
+      {
+        "name": "Supporting Arms",
+        "area": "Glendale, Los Angeles",
+        "about": "Hosts a farmers market in Glendale on Tuesdays.",
+        "website": "",
+        "source": 2,
+        "quote": "- Host: Supporting Arms",
+        "sourceUrl": "https://nohonick.com/p/top-farmers-markets-san-fernando-valley-santa-clarita-pasadena",
+        "sourceDomain": "nohonick.com"
+      },
+      {
+        "name": "NAMDEVCO",
+        "area": "San Fernando, Los Angeles County",
+        "about": "Runs the San Fernando Farmers' Market held Saturdays at the Southern Academy for the Performing Arts.",
+        "website": "",
+        "source": 5,
+        "quote": "📢Support local farmers and vendors at the San Fernando Farmers' Market!",
+        "sourceUrl": "https://www.facebook.com/NAMDEVCO/posts/support-local-farmers-and-vendors-at-the-san-fernando-farmers-market-the-market-/700627718777323",
+        "sourceDomain": "facebook.com"
+      },
+      {
+        "name": "San Fernando Outdoor Market",
+        "area": "San Fernando, Los Angeles County",
+        "about": "Runs a monthly night market at the San Fernando Mall with free admission.",
+        "website": "sfoutdoormarket.com",
+        "source": 1,
+        "quote": "For more information and to become a vendor visit sfoutdoormarket.com",
+        "sourceUrl": "https://www.instagram.com/popular/san-fernando-farmers-market-vendors",
+        "sourceDomain": "instagram.com"
+      },
+      {
+        "name": "Sustainable Economic Enterprises of Los Angeles (SEE-LA)",
+        "area": "Los Angeles",
+        "about": "Runs a network of seven community-based certified farmers' markets in Los Angeles, including Hollywood, Baldwin Hills and the LA River in DTLA.",
+        "website": "",
+        "source": 1,
+        "quote": "The Atwater Village Farmers’ Market— run by the nonprofit organization Sustainable Economic Enterprises of Los Angeles (SEE-LA)—offers a sense of home to its guests.",
+        "sourceUrl": "https://ediblesfvalley.com/stories/meet-me-at-the-market",
+        "sourceDomain": "ediblesfvalley.com"
+      },
+      {
+        "name": "Burbank Certified Farmers Market",
+        "area": "Burbank",
+        "about": "Burbank Certified Farmers Market has run on Saturdays since 1983, with volunteers from the Farmers Market Guild.",
+        "website": "",
+        "source": 3,
+        "quote": "The Burbank Certified Farmers Market was officially started in Burbank on June 27, 1983",
+        "sourceUrl": "https://myburbank.com/burbanks-farmers-market-recognized-for-30-years-of-service-to-burbank-community",
+        "sourceDomain": "myburbank.com"
+      },
+      {
+        "name": "Orange Home Grown, Inc.",
+        "area": "Orange, CA",
+        "about": "Non-profit that operates the Orange Home Grown Farmers & Artisans Market, a rain-or-shine Saturday certified farmers market started in 2011.",
+        "website": "orangehomegrown.org",
+        "source": 1,
+        "quote": "the Orange Home Grown Farmers & Artisans Market is a rain-or-shine Saturday certified farmers market operated by the non-profit Orange Home Grown, Inc.",
+        "sourceUrl": "https://www.orangecounty.net/html/shop-produce.html",
+        "sourceDomain": "orangecounty.net"
+      },
+      {
+        "name": "Huntington Beach Surf City Nights",
+        "area": "Huntington Beach, CA",
+        "about": "Runs the Surf City Nights weekly street fair and certified farmers market on Tuesdays.",
+        "website": "www.hbdowntown.com",
+        "source": 1,
+        "quote": "Surf City Nights is a Weekly Street Fair and Certified Farmers Market",
+        "sourceUrl": "https://www.orangecounty.net/html/shop-produce.html",
+        "sourceDomain": "orangecounty.net"
+      },
+      {
+        "name": "Orange Home Grown Foundation",
+        "area": "City of Orange, CA",
+        "about": "Non-profit foundation that runs the Orange Home Grown Farmers & Artisans Market every Saturday.",
+        "website": "orangehomegrown.org",
+        "source": 6,
+        "quote": "Orange Home Grown Foundation is a 501c3 non-profit helping people reconnect to a healthy and sustainable food system.",
+        "sourceUrl": "https://www.orangehomegrown.org/post/orange-home-grown-top-3-orange-county-farmers-market",
+        "sourceDomain": "orangehomegrown.org"
+      },
+      {
+        "name": "Food Access LA",
+        "area": "Los Angeles",
+        "about": "Runs markets at Compton College, Watts, Central Ave, Crenshaw, LA River, Echo Park, Hollywood and Atwater.",
+        "website": "https://foodaccessla.org/vendors",
+        "source": 3,
+        "quote": "For our Vendors — Food Access LA",
+        "sourceUrl": "https://foodaccessla.org/vendors",
+        "sourceDomain": "foodaccessla.org"
+      },
+      {
+        "name": "Santa Monica Farmers Market",
+        "area": "Santa Monica",
+        "about": "Runs the Santa Monica Farmers Markets and accepts year-round farmer vendor applications.",
+        "website": "https://www.santamonica.gov/process-explainers/apply-to-be-a-vendor-at-the-santa-monica-farmers-market",
+        "source": 4,
+        "quote": "Apply to be a Vendor at the Santa Monica Farmers Market",
+        "sourceUrl": "https://www.santamonica.gov/process-explainers/apply-to-be-a-vendor-at-the-santa-monica-farmers-market",
+        "sourceDomain": "santamonica.gov"
+      },
+      {
+        "name": "NoHo Farmers Market",
+        "area": "North Hollywood, Los Angeles",
+        "about": "Runs the NoHo Farmers Market, which accepts vendor applications.",
+        "website": "",
+        "source": 2,
+        "quote": "NoHo Farmers Market accepts applications at Nhfmrkt",
+        "sourceUrl": "https://www.facebook.com/fb-answers/la-farmers-market-vendor-guide",
+        "sourceDomain": "facebook.com"
+      },
+      {
+        "name": "McGlynn Events, Inc",
+        "area": "Orange County, California",
+        "about": "Manages the Orange County farmers' markets, which are state-certified and run by an team with over 14 years of experience.",
+        "website": "https://myoccfm.com",
+        "source": 1,
+        "quote": "By establishing a relationship with McGlynn Events, Inc and providing a pleasant, responsible, and professional work experience",
+        "sourceUrl": "https://myoccfm.com/become-a-vendor",
+        "sourceDomain": "myoccfm.com"
+      },
+      {
+        "name": "Orange County Farm Bureau",
+        "area": "Orange County, California",
+        "about": "Operates nine farmers' markets that allow only agricultural products, food, and handmade crafts.",
+        "website": "https://www.ocfarmbureau.org",
+        "source": 2,
+        "quote": "Orange County Farm Bureau only allows agricultural products, food, and handmade crafts to be sold at the organization’s nine farmers’ markets.",
+        "sourceUrl": "https://www.ocfarmbureau.org/sell-at-farmer-s-markets",
+        "sourceDomain": "ocfarmbureau.org"
+      },
+      {
+        "name": "Ocean Beach Certified Farmers’ Market",
+        "area": "Ocean Beach, San Diego",
+        "about": "Runs the Ocean Beach Certified Farmers’ Market on Newport Ave, open 4:00 pm to 8:00 pm, with managers Diem Do and David Klaman.",
+        "website": "www.oceanbeachsandiego.com",
+        "source": 1,
+        "quote": "Ocean Beach Certified Farmers’ Market",
+        "sourceUrl": "https://www.sdfarmbureau.org/farmers-market",
+        "sourceDomain": "sdfarmbureau.org"
+      },
+      {
+        "name": "Ventura County Certified Farmers Markets",
+        "area": "Ventura County, Southern California",
+        "about": "Runs certified farmers markets in Ventura County, including the Thousand Oaks market, and accepts only California produce and local products.",
+        "website": "https://www.vccfm.org/faqs",
+        "source": 1,
+        "quote": "Currently the Ventura County Certified Farmers Markets accept only California produce and agricultural items",
+        "sourceUrl": "https://www.vccfm.org/faqs",
+        "sourceDomain": "vccfm.org"
+      },
+      {
+        "name": "Ventura Harbor Village",
+        "area": "Ventura, Southern California",
+        "about": "Runs the Ventura Harbor Village Farmers Market, a year-round Sunday market at the harbor.",
+        "website": "",
+        "source": 7,
+        "quote": "The Ventura Harbor Village Farmers Market is a waterfront vendor market held year-round at the scenic harbor location.",
+        "sourceUrl": "https://vendorsmap.com/cities/ventura",
+        "sourceDomain": "vendorsmap.com"
+      },
+      {
+        "name": "Ventura Saturday Downtown CFM Organizers",
+        "area": "Ventura, Southern California",
+        "about": "Organizes the Ventura Saturday Downtown CFM, a weekly Saturday farmers market at Santa Clara and Palm Streets.",
+        "website": "",
+        "source": 7,
+        "quote": "The Ventura Saturday Downtown CFM is a weekly farmers market at Santa Clara and Palm Streets in Ventura, CA.",
+        "sourceUrl": "https://vendorsmap.com/cities/ventura",
+        "sourceDomain": "vendorsmap.com"
+      },
+      {
+        "name": "Downtown Riverside Certified Farmers Market (Sat)",
+        "area": "Downtown Riverside, Inland Empire",
+        "about": "Runs the Downtown Riverside Certified Farmers Market on Saturdays.",
+        "website": "https://www.instagram.com/riversidefarmersmarket",
+        "source": 5,
+        "quote": "Downtown Riverside Certified Farmers Market (Sat) (@riversidefarmersmarket)",
+        "sourceUrl": "https://www.instagram.com/riversidefarmersmarket?hl=en",
+        "sourceDomain": "instagram.com"
+      },
+      {
+        "name": "VenaVer Events",
+        "area": "Los Angeles County",
+        "about": "Runs weekly and seasonal Certified Farmers Markets as part of its community events across L.A. County.",
+        "website": "https://venaver.org",
+        "source": 3,
+        "quote": "# VenaVer Events does service-focused community events all around L.A. County.",
+        "sourceUrl": "https://venaver.org",
+        "sourceDomain": "venaver.org"
+      },
+      {
+        "name": "Thai Community Development Center",
+        "area": "East Hollywood, Los Angeles",
+        "about": "Established the East Hollywood Certified Farmers' Market in 2012.",
+        "website": "",
+        "source": 7,
+        "quote": "established in 2012 by the Thai Community Development Center (Thai CDC)",
+        "sourceUrl": "https://www.discoverlosangeles.com/things-to-do/los-angeles-farmers-markets",
+        "sourceDomain": "discoverlosangeles.com"
+      },
+      {
+        "name": "Hello Farmers LLC",
+        "area": "Sylmar, Los Angeles",
+        "about": "Operates a Wednesday certified farmers market at 13100 Hubbard St in Sylmar.",
+        "website": "",
+        "source": 2,
+        "quote": "Sylmar 91342Hello Farmers LLC13100 Hubbard St @ Garrick AveWed 3-9pm",
+        "sourceUrl": "https://www.laalmanac.com/agriculture/ag00.php",
+        "sourceDomain": "laalmanac.com"
+      },
+      {
+        "name": "Ventura County Certified Farmers' Market Association",
+        "area": "Ventura County",
+        "about": "Nonprofit farmers' cooperative that runs certified farmers markets across Ventura County, including Downtown Ventura and Midtown Ventura.",
+        "website": "",
+        "source": 1,
+        "quote": "The Ventura County Certified Farmers' Market Association is nonprofit farmers' cooperative.",
+        "sourceUrl": "https://www.instagram.com/downtownventurafarmersmarket?hl=en",
+        "sourceDomain": "instagram.com"
+      },
+      {
+        "name": "Coastal Pacific Farmers Markets",
+        "area": "Simi Valley, Ventura County",
+        "about": "Runs the Adventist Health Simi Valley Farmers Market on Tuesdays and the Simi Valley Certified Farmers Market on Fridays.",
+        "website": "",
+        "source": 2,
+        "quote": "A midday Tuesday market by Adventist Health Simi Valley on Sycamore Drive, run by Coastal Pacific Farmers Markets.",
+        "sourceUrl": "https://www.venturacountylocal.com/guides/farmers-markets-ventura-county",
+        "sourceDomain": "venturacountylocal.com"
+      },
+      {
+        "name": "Livingston Memorial Visiting Nurse Association & Hospice",
+        "area": "Camarillo, Ventura County",
+        "about": "Runs the volunteer-run Camarillo Farmers Market on Saturdays in Old Town.",
+        "website": "",
+        "source": 2,
+        "quote": "A volunteer-run Saturday market in Old Town for Livingston Memorial Visiting Nurse Association & Hospice, with live music.",
+        "sourceUrl": "https://www.venturacountylocal.com/guides/farmers-markets-ventura-county",
+        "sourceDomain": "venturacountylocal.com"
+      },
+      {
+        "name": "Raw Inspiration",
+        "area": "Newbury Park and Oxnard, Ventura County",
+        "about": "Nonprofit that opened the Newbury Park Farmers Market in fall 2025 and also runs markets in Oxnard and Westlake Village.",
+        "website": "RawInspiration.org",
+        "source": 2,
+        "quote": "One of the newest markets in the county, opened in fall 2025 by the nonprofit Raw Inspiration.",
+        "sourceUrl": "https://www.venturacountylocal.com/guides/farmers-markets-ventura-county",
+        "sourceDomain": "venturacountylocal.com"
+      },
+      {
+        "name": "The Oxnard Heritage Foundation",
+        "area": "Downtown Oxnard, Ventura County",
+        "about": "Runs the Oxnard Heritage Foundation Farmer's Market on Thursdays in Downtown Oxnard.",
+        "website": "",
+        "source": 4,
+        "quote": "The Oxnard Heritage Foundation Farmer’s Market 500 S. C Street @ 5 th&C St",
+        "sourceUrl": "https://vcportal.ventura.org/AgComm/docs/VenturaCountyCertifiedFarmersMarkets.pdf",
+        "sourceDomain": "vcportal.ventura.org"
+      }
+    ],
+    "markets": [],
+    "requirements": [],
+    "note": "",
+    "tookMs": 9387,
+    "work": {
+      "searched": 86,
+      "read": 86,
+      "skills": [
+        "Search"
+      ],
+      "model": "claude-haiku-5-5",
+      "listed": 43,
+      "verified": 36
+    },
+    "savedAt": "2026-12-12T19:31:29.613Z"
+  },
+  "operators southern califorirvinenia": {
+    "place": "Southern Califorirvinenia",
+    "operators": [
+      {
+        "name": "Farmers' Market Management Co.",
+        "area": "Southern California",
+        "about": "A management company of small southern California farmers that runs farmers markets open year-round.",
+        "website": "https://www.myfarmersmarkets.com",
+        "source": 1,
+        "quote": "Farmers' Market Management Co.",
+        "sourceUrl": "https://www.myfarmersmarkets.com",
+        "sourceDomain": "myfarmersmarkets.com"
+      },
+      {
+        "name": "VenaVer Events",
+        "area": "Los Angeles County",
+        "about": "Runs weekly and monthly certified farmers markets around Los Angeles County, including the Montebello Night Farmers Market and CSUDH Farmers Market.",
+        "website": "https://venaver.org",
+        "source": 4,
+        "quote": "Along with annual or ad-hoc events, VenaVer Events has weekly & monthly certified farmers markets located in various locations around Los Angeles County.",
+        "sourceUrl": "https://venaver.org/venaver-markets",
+        "sourceDomain": "venaver.org"
+      },
+      {
+        "name": "Southland Farmers' Market Association",
+        "area": "Los Angeles, Orange and San Bernardino Counties",
+        "about": "Runs certified farmers' markets that operate year-round.",
+        "website": "http://sfma.net",
+        "source": 9,
+        "quote": "Southland Farmers' Market Association is actively recruiting farmers to sell in one or more of our certified farmers' markets in Los Angeles, Orange, and San Bernardino Counties.",
+        "sourceUrl": "http://sfma.net/join-a-market",
+        "sourceDomain": "sfma.net"
+      },
+      {
+        "name": "Food Access LA",
+        "area": "South Los Angeles",
+        "about": "Runs the Thursday Central Avenue Farmers Market at 4301 S. Central Avenue.",
+        "website": "",
+        "source": 3,
+        "quote": "Thursday farmers market at 4301 S. Central Avenue in South Los Angeles, run by Food Access LA",
+        "sourceUrl": "https://boothseason.com/events/turlock-certified-farmers-market",
+        "sourceDomain": "boothseason.com"
+      },
+      {
+        "name": "SEE-LA",
+        "area": "Hollywood, Los Angeles",
+        "about": "Runs the Sunday market on Ivar and Selma with 150+ vendors.",
+        "website": "",
+        "source": 8,
+        "quote": "Sunday market on Ivar + Selma, run by SEE-LA.",
+        "sourceUrl": "https://getvendorloop.com/guides/how-to-sell-at-farmers-markets-in-california",
+        "sourceDomain": "getvendorloop.com"
+      }
+    ],
+    "markets": [],
+    "requirements": [],
+    "note": "",
+    "tookMs": 19413,
+    "work": {
+      "searched": 10,
+      "read": 10,
+      "skills": [
+        "Search"
+      ],
+      "model": "claude-fable-5-2",
+      "listed": 5,
+      "verified": 5
+    },
+    "savedAt": "2026-12-12T19:21:02.821Z"
+  },
+  "company sustainable economic enterprises of los angeles seela": {
+    "place": "Sustainable Economic Enterprises of Los Angeles (SEE-LA), now called Food Access LA",
+    "company": "Sustainable Economic Enterprises of Los Angeles (SEE-LA), now called Food Access LA",
+    "website": "https://www.foodaccessla.org",
+    "phone": "+13234633171",
+    "email": "hello@foodaccessla.org",
+    "apply": "Submit the vendor application on the Food Access LA vendors page and pay the one-time $25 application fee; applications are accepted year-round and status updates can be requested at applications@seela.org.",
+    "requirements": [
+      {
+        "text": "Pay a one-time non-refundable $25 application fee.",
+        "source": 6,
+        "quote": "Yes, there’s a one-time non-refundable application fee of $25.00 dollars.",
+        "sourceTitle": "For our Vendors — Food Access LA",
+        "sourceUrl": "https://foodaccessla.org/vendors",
+        "sourceDomain": "foodaccessla.org",
+        "official": false
+      },
+      {
+        "text": "Hold a City of Los Angeles Business License (Tax Registration Certificate) if applicable.",
+        "source": 5,
+        "quote": "City of Los Angeles Business License (Tax Registration Certificate) if applicable",
+        "sourceTitle": "For our Vendors — Food Access LA",
+        "sourceUrl": "https://www.foodaccessla.org/vendors",
+        "sourceDomain": "foodaccessla.org",
+        "official": false
+      },
+      {
+        "text": "Hold a Seller's Permit if applicable.",
+        "source": 5,
+        "quote": "Seller’s Permit from the Board of Equalization if applicable",
+        "sourceTitle": "For our Vendors — Food Access LA",
+        "sourceUrl": "https://www.foodaccessla.org/vendors",
+        "sourceDomain": "foodaccessla.org",
+        "official": false
+      },
+      {
+        "text": "Carry liability insurance naming Food Access LA as additionally insured.",
+        "source": 5,
+        "quote": "Liability Insurance (with Food Access LA listed as additionally insured)",
+        "sourceTitle": "For our Vendors — Food Access LA",
+        "sourceUrl": "https://www.foodaccessla.org/vendors",
+        "sourceDomain": "foodaccessla.org",
+        "official": false
+      },
+      {
+        "text": "Food vendors need a Temporary Food Facility Permit.",
+        "source": 5,
+        "quote": "Temporary Food Facility Permit",
+        "sourceTitle": "For our Vendors — Food Access LA",
+        "sourceUrl": "https://www.foodaccessla.org/vendors",
+        "sourceDomain": "foodaccessla.org",
+        "official": false
+      },
+      {
+        "text": "Food vendors need a Mobile Food Facility Permit if applicable.",
+        "source": 5,
+        "quote": "Mobile Food Facility Permit (if applicable)",
+        "sourceTitle": "For our Vendors — Food Access LA",
+        "sourceUrl": "https://www.foodaccessla.org/vendors",
+        "sourceDomain": "foodaccessla.org",
+        "official": false
+      },
+      {
+        "text": "Bring your own booth materials: 10x10 tent, tables, display and a banner with the business name.",
+        "source": 6,
+        "quote": "10x10 tent, tables, display, and banner with the business’ name.",
+        "sourceTitle": "For our Vendors — Food Access LA",
+        "sourceUrl": "https://foodaccessla.org/vendors",
+        "sourceDomain": "foodaccessla.org",
+        "official": false
+      },
+      {
+        "text": "Include an Instagram page or website showing your products and booth display with the application.",
+        "source": 6,
+        "quote": "please make sure to include at the minimum an Instagram page or website where we can see your products and booth display if possible",
+        "sourceTitle": "For our Vendors — Food Access LA",
+        "sourceUrl": "https://foodaccessla.org/vendors",
+        "sourceDomain": "foodaccessla.org",
+        "official": false
+      }
+    ],
+    "markets": [
+      {
+        "name": "Atwater Village Farmers' Market",
+        "address": "3528 Larga Ave., Lot 646",
+        "city": "Los Angeles",
+        "day": "Sunday",
+        "hours": "",
+        "season": "",
+        "manager": "",
+        "phone": "+13234633171",
+        "email": "",
+        "apply": "",
+        "source": 1,
+        "quote": "SUSTAINABLE ECONOMIC ENTERPRISES OF LOS ANGELES - ATWATER VILLAGE FARMERS' MARKET",
+        "sourceTitle": "| 211LA",
+        "sourceUrl": "https://211la.org/agencies/Hxamp4ywNUjX1knKFnag7jnIxnvw9E/sustainable-economic-enterprises-los-angeles-atwater-village-farmers-market",
+        "sourceDomain": "211la.org",
+        "official": false
+      },
+      {
+        "name": "Hollywood Farmers' Market",
+        "address": "",
+        "city": "Los Angeles",
+        "day": "",
+        "hours": "",
+        "season": "",
+        "manager": "",
+        "phone": "",
+        "email": "",
+        "apply": "",
+        "source": 5,
+        "quote": "Hollywood & Atwater have a higher percentage fee than our other markets:",
+        "sourceTitle": "For our Vendors — Food Access LA",
+        "sourceUrl": "https://www.foodaccessla.org/vendors",
+        "sourceDomain": "foodaccessla.org",
+        "official": false
+      },
+      {
+        "name": "Compton College Farmers' Market",
+        "address": "",
+        "city": "",
+        "day": "",
+        "hours": "",
+        "season": "",
+        "manager": "",
+        "phone": "",
+        "email": "",
+        "apply": "",
+        "source": 5,
+        "quote": "Compton College, Watts, Central Ave, Crenshaw, LA River, Echo Park:",
+        "sourceTitle": "For our Vendors — Food Access LA",
+        "sourceUrl": "https://www.foodaccessla.org/vendors",
+        "sourceDomain": "foodaccessla.org",
+        "official": false
+      },
+      {
+        "name": "Watts Farmers' Market",
+        "address": "",
+        "city": "",
+        "day": "",
+        "hours": "",
+        "season": "",
+        "manager": "",
+        "phone": "",
+        "email": "",
+        "apply": "",
+        "source": 5,
+        "quote": "Compton College, Watts, Central Ave, Crenshaw, LA River, Echo Park:",
+        "sourceTitle": "For our Vendors — Food Access LA",
+        "sourceUrl": "https://www.foodaccessla.org/vendors",
+        "sourceDomain": "foodaccessla.org",
+        "official": false
+      },
+      {
+        "name": "Central Ave Farmers' Market",
+        "address": "",
+        "city": "",
+        "day": "",
+        "hours": "",
+        "season": "",
+        "manager": "",
+        "phone": "",
+        "email": "",
+        "apply": "",
+        "source": 5,
+        "quote": "Compton College, Watts, Central Ave, Crenshaw, LA River, Echo Park:",
+        "sourceTitle": "For our Vendors — Food Access LA",
+        "sourceUrl": "https://www.foodaccessla.org/vendors",
+        "sourceDomain": "foodaccessla.org",
+        "official": false
+      },
+      {
+        "name": "Crenshaw Farmers' Market",
+        "address": "",
+        "city": "",
+        "day": "",
+        "hours": "",
+        "season": "",
+        "manager": "",
+        "phone": "",
+        "email": "",
+        "apply": "",
+        "source": 5,
+        "quote": "Compton College, Watts, Central Ave, Crenshaw, LA River, Echo Park:",
+        "sourceTitle": "For our Vendors — Food Access LA",
+        "sourceUrl": "https://www.foodaccessla.org/vendors",
+        "sourceDomain": "foodaccessla.org",
+        "official": false
+      },
+      {
+        "name": "LA River Farmers' Market",
+        "address": "",
+        "city": "",
+        "day": "",
+        "hours": "",
+        "season": "",
+        "manager": "",
+        "phone": "",
+        "email": "",
+        "apply": "",
+        "source": 5,
+        "quote": "Compton College, Watts, Central Ave, Crenshaw, LA River, Echo Park:",
+        "sourceTitle": "For our Vendors — Food Access LA",
+        "sourceUrl": "https://www.foodaccessla.org/vendors",
+        "sourceDomain": "foodaccessla.org",
+        "official": false
+      },
+      {
+        "name": "Echo Park Farmers' Market",
+        "address": "",
+        "city": "",
+        "day": "",
+        "hours": "",
+        "season": "",
+        "manager": "",
+        "phone": "",
+        "email": "",
+        "apply": "",
+        "source": 5,
+        "quote": "Compton College, Watts, Central Ave, Crenshaw, LA River, Echo Park:",
+        "sourceTitle": "For our Vendors — Food Access LA",
+        "sourceUrl": "https://www.foodaccessla.org/vendors",
+        "sourceDomain": "foodaccessla.org",
+        "official": false
+      }
+    ],
+    "note": "The pages do not give addresses, days, hours or managers for most markets, and the operations fee amount and insurance limits are not stated.",
+    "tookMs": 18965,
+    "work": {
+      "searched": 8,
+      "read": 4,
+      "skills": [
+        "Search",
+        "Extract"
+      ],
+      "model": "claude-fable-5-2",
+      "listed": 8,
+      "verified": 8,
+      "reqListed": 8,
+      "reqVerified": 8
+    },
+    "savedAt": "2026-12-12T19:23:45.831Z"
+  },
+  "what does a market operator need to open a new farmers market in irvine california list everything in one checklist what the city requires what its county requires health permit and what the state requires certification and who issues each one": {
+    "status": "answered",
+    "answer": "An Irvine market sits in Orange County, so the operator needs a state certificate and an Orange County health permit [1] [2] [3].\n- Certified farmers' market certificate: register each year with the state Department of Food and Agriculture; the county agricultural commissioner issues it, valid up to 12 months [1] [4].\n- Health permit for the market: issued by Orange County Environmental Health [2].\n- Health permit fee: $475 for a certified farmers' market, listed only until June 30, 2026, so it may be out of date [5].\n- Community Event Organizer permit: needed if the market has temporary food booths run by a different organizer; $359 to $1,279 by vendor count, may be out of date [5].",
+    "sources": [
+      {
+        "n": 1,
+        "title": "AB \n              2786-\n                CHAPTERED",
+        "url": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202320240AB2786",
+        "domain": "leginfo.legislature.ca.gov",
+        "snippet": "by applying for and obtaining a certificate from a county agricultural commissioner that is valid for up to 12 months from the date of issue"
+      },
+      {
+        "n": 2,
+        "title": "Food Facility Health Permit | Orange County California - Health Care Agency",
+        "url": "https://ochealthinfo.com/about-hca/public-health-services/environmental-health-division/food/food-facility-health-permit",
+        "domain": "ochealthinfo.com",
+        "snippet": "Orange County Environmental Health is the enforcement agency that issues permits which authorize a person to operate a food facility or cottage food operation within Orange County."
+      },
+      {
+        "n": 3,
+        "title": "Certified Farmers' Markets by County as of October 1, 2026",
+        "url": "https://www.cdfa.ca.gov/is/docs/CurrentMrktsCounty.pdf",
+        "domain": "cdfa.ca.gov",
+        "snippet": "6640 Alton Parkway @ Sand Canyon Avenue in parking lot, Irvine, 92618"
+      },
+      {
+        "n": 4,
+        "title": "CDFA - Certified Farmers' Markets - Direct Marketing Program",
+        "url": "https://www.cdfa.ca.gov/is/i_&_c/cfm.html",
+        "domain": "cdfa.ca.gov",
+        "snippet": "If you are interested in opening a Certified Farmers Market, or in becoming a Certified Producer, please contact the County Agricultural Commissioner"
+      },
+      {
+        "n": 5,
+        "title": "Food Booths / Temporary Food Facilities at Events | Orange County California - Health Care Agency",
+        "url": "https://www.ochealthinfo.com/services-programs/environmental-health/food-safety-programs/food-booths-temporary-food-facilities",
+        "domain": "ochealthinfo.com",
+        "snippet": "The Health Services Fees until June 30, 2026, are:"
+      }
+    ],
+    "contact": {
+      "label": "County health permit office",
+      "value": "Orange County Environmental Health",
+      "href": ""
+    },
+    "work": {
+      "searched": 12,
+      "read": 4,
+      "skills": [
+        "Search",
+        "Extract"
+      ],
+      "official": 6,
+      "model": "claude-fable-5-2",
+      "quotesChecked": 5,
+      "quotesVerified": 5
+    },
+    "ask": [
+      "What permits does the City of Irvine require to open a market?",
+      "What is the current county health permit fee for a market?",
+      "How do I apply to the Orange County Agricultural Commissioner?",
+      "What does the state certificate cost?"
+    ],
+    "savedAt": "2026-12-12T19:32:29.560Z"
+  },
+  "how does a vendor apply to sell at wilshire  la brea station run by farm habit california who runs it and what paperwork is required": {
+    "status": "answered",
+    "answer": "The state lists the Wilshire/La Brea Farmers' Market as a certified market managed by Natalie Labejof, but the pages do not give its vendor application steps [1].\n- Market: 5300 Wilshire Blvd x La Brea, Los Angeles 90036, Sundays 10am - 2pm, year-round [1].\n- Who to contact: manager Natalie Labejof at the market phone, (831) 777-6887 [1].\n- Seller's permit: required if you are engaged in business in California and intend to sell goods that would ordinarily be subject to sales tax; issued by CDTFA [2].\n- Cost: the seller's permit is free, though a security deposit may be required in some cases [2].",
+    "sources": [
+      {
+        "n": 1,
+        "title": "Certified Farmers' Markets by County as of October 1, 2026",
+        "url": "https://www.cdfa.ca.gov/is/docs/CurrentMrktsCounty.pdf",
+        "domain": "cdfa.ca.gov",
+        "snippet": "Wilshire/La Brea Farmers' Market 5300 Wilshire Blvd x La Brea, Los Angeles CA 90036 Natalie Labejof Sun 10am - 2pm Year-Round (831) 777-6887"
+      },
+      {
+        "n": 2,
+        "title": "Your California Seller’s Permit",
+        "url": "https://cdtfa.ca.gov/formspubs/pub73.pdf#page=20",
+        "domain": "cdtfa.ca.gov",
+        "snippet": "No. The permit is free. However, we may require a security deposit under certain circumstances"
+      }
+    ],
+    "contact": {
+      "label": "Wilshire/La Brea Farmers' Market phone (manager Natalie Labejof)",
+      "value": "(831) 777-6887",
+      "href": "tel:8317776887"
+    },
+    "work": {
+      "searched": 12,
+      "read": 5,
+      "skills": [
+        "Search",
+        "Extract"
+      ],
+      "official": 6,
+      "model": "claude-fable-5-2",
+      "quotesChecked": 2,
+      "quotesVerified": 2
+    },
+    "ask": [
+      "How do I apply to sell at this market?",
+      "Does Farm Habit operate this market?",
+      "Which health permit, producer certificate and insurance do you require?",
+      "What are the stall fees?"
+    ],
+    "savedAt": "2026-12-12T19:29:24.856Z"
+  },
+  "vendors orange county": {
+    "place": "Orange County",
+    "operators": [
+      {
+        "name": "small axe bread",
+        "area": "Orange Home Grown Farmers Market, Orange",
+        "about": "Sells bread at the Orange Home Grown market.",
+        "website": "",
+        "source": 3,
+        "quote": "We always get something from small axe bread and mom's hummus for the week.",
+        "sourceUrl": "https://www.yelp.com/biz/orange-home-grown-farmers-and-artisans-market-orange-2",
+        "sourceDomain": "yelp.com"
+      },
+      {
+        "name": "mom's hummus",
+        "area": "Orange Home Grown Farmers Market, Orange",
+        "about": "Sells hummus at the Orange Home Grown market.",
+        "website": "",
+        "source": 3,
+        "quote": "We always get something from small axe bread and mom's hummus for the week.",
+        "sourceUrl": "https://www.yelp.com/biz/orange-home-grown-farmers-and-artisans-market-orange-2",
+        "sourceDomain": "yelp.com"
+      },
+      {
+        "name": "Me Gusta Tamales",
+        "area": "Downtown Anaheim Farmers Market",
+        "about": "Sells tamales and other Mexican food from a dining booth.",
+        "website": "",
+        "source": 1,
+        "quote": "dining booths and vendors including Zen Tea, The Poisoned Apples, Me Gusta Tamales, Jav's BBQ and more.",
+        "sourceUrl": "https://enjoyorangecounty.com?p=656",
+        "sourceDomain": "enjoyorangecounty.com"
+      },
+      {
+        "name": "Bread Artisan Bakery",
+        "area": "Ladera Ranch Farmers Market",
+        "about": "Sells danishes, croissants and other artisan pastries.",
+        "website": "",
+        "source": 8,
+        "quote": "Authentic pastries like danishes and croissants at Bread Artisan Bakery tend to sell out fast, so get there early.",
+        "sourceUrl": "http://voiceofoc.org/2021/04/oc-farmers-markets-come-out-strong-after-a-year-of-limbo",
+        "sourceDomain": "voiceofoc.org"
+      },
+      {
+        "name": "Gourmet Tamales",
+        "area": "Dana Point Farmers Market",
+        "about": "Sells tamales.",
+        "website": "",
+        "source": 1,
+        "quote": "Vendors include Gourmet Tamales, Backyard Mary Bloody Mary Mix, Nature's Nectar Juices, Julian Apple Pies and more.",
+        "sourceUrl": "https://enjoyorangecounty.com?p=656",
+        "sourceDomain": "enjoyorangecounty.com"
+      },
+      {
+        "name": "Backyard Mary Bloody Mary Mix",
+        "area": "Dana Point Farmers Market",
+        "about": "Sells Bloody Mary mix.",
+        "website": "",
+        "source": 1,
+        "quote": "Vendors include Gourmet Tamales, Backyard Mary Bloody Mary Mix, Nature's Nectar Juices, Julian Apple Pies and more.",
+        "sourceUrl": "https://enjoyorangecounty.com?p=656",
+        "sourceDomain": "enjoyorangecounty.com"
+      },
+      {
+        "name": "Nature's Nectar Juices",
+        "area": "Dana Point Farmers Market",
+        "about": "Sells fruit juices.",
+        "website": "",
+        "source": 1,
+        "quote": "Vendors include Gourmet Tamales, Backyard Mary Bloody Mary Mix, Nature's Nectar Juices, Julian Apple Pies and more.",
+        "sourceUrl": "https://enjoyorangecounty.com?p=656",
+        "sourceDomain": "enjoyorangecounty.com"
+      },
+      {
+        "name": "Julian Apple Pies",
+        "area": "Dana Point Farmers Market",
+        "about": "Sells apple pies.",
+        "website": "",
+        "source": 1,
+        "quote": "Vendors include Gourmet Tamales, Backyard Mary Bloody Mary Mix, Nature's Nectar Juices, Julian Apple Pies and more.",
+        "sourceUrl": "https://enjoyorangecounty.com?p=656",
+        "sourceDomain": "enjoyorangecounty.com"
+      },
+      {
+        "name": "Bella's Treasures",
+        "area": "Dana Point Farmers Market",
+        "about": "Sells crafts.",
+        "website": "",
+        "source": 1,
+        "quote": "Craft vendors include Bella's Treasures, Giggling Ninja, Natural Paradise OC, and many more.",
+        "sourceUrl": "https://enjoyorangecounty.com?p=656",
+        "sourceDomain": "enjoyorangecounty.com"
+      },
+      {
+        "name": "Mom’s Specialty Foods",
+        "area": "Downtown Anaheim Farmers Market",
+        "about": "Sells hummus and specialty foods.",
+        "website": "",
+        "source": 8,
+        "quote": "hummus (Mom’s Specialty Foods)",
+        "sourceUrl": "http://voiceofoc.org/2021/04/oc-farmers-markets-come-out-strong-after-a-year-of-limbo",
+        "sourceDomain": "voiceofoc.org"
+      },
+      {
+        "name": "Eternity Handmade Jewelry",
+        "area": "Downtown Anaheim Farmers Market",
+        "about": "Sells handcrafted jewelry, crystals and gemstones.",
+        "website": "",
+        "source": 8,
+        "quote": "Manny O’Campo runs Eternity Handmade Jewelry, selling thoughtfully handcrafted jewelry, crystals and gemstones.",
+        "sourceUrl": "http://voiceofoc.org/2021/04/oc-farmers-markets-come-out-strong-after-a-year-of-limbo",
+        "sourceDomain": "voiceofoc.org"
+      }
+    ],
+    "markets": [],
+    "requirements": [],
+    "note": "",
+    "tookMs": 12639,
+    "work": {
+      "searched": 12,
+      "read": 12,
+      "skills": [
+        "Search"
+      ],
+      "model": "claude-haiku-5-5",
+      "listed": 11,
+      "verified": 11
+    },
+    "savedAt": "2026-12-12T19:32:49.577Z"
+  },
+  "vendors anaheim": {
+    "place": "Anaheim",
+    "operators": [
+      {
+        "name": "Crown Hustle",
+        "area": "Anaheim Farmers Market, Center Street Promenade",
+        "about": "",
+        "website": "",
+        "source": 2,
+        "quote": "owner of Crown Hustle, who shared how vending at the market is a great opportunity",
+        "sourceUrl": "https://dailytitan.com/lifestyle/anaheim-farmers-market-shows-small-businesses-love-at-valentine-s-event/article_56eaa003-a4d4-4069-9af7-fbc94a4e27b6.html",
+        "sourceDomain": "dailytitan.com"
+      },
+      {
+        "name": "Me Gusta Tamales",
+        "area": "Downtown Anaheim",
+        "about": "Sells tamales at the Anaheim market's dining booths.",
+        "website": "",
+        "source": 1,
+        "quote": "dining booths and vendors including Zen Tea, The Poisoned Apples, Me Gusta Tamales, Jav's BBQ and more.",
+        "sourceUrl": "https://enjoyorangecounty.com?p=656",
+        "sourceDomain": "enjoyorangecounty.com"
+      },
+      {
+        "name": "Jav's BBQ",
+        "area": "Downtown Anaheim",
+        "about": "Dining booth vendor at the Anaheim market.",
+        "website": "",
+        "source": 1,
+        "quote": "dining booths and vendors including Zen Tea, The Poisoned Apples, Me Gusta Tamales, Jav's BBQ and more.",
+        "sourceUrl": "https://enjoyorangecounty.com?p=656",
+        "sourceDomain": "enjoyorangecounty.com"
+      },
+      {
+        "name": "Zen Tea",
+        "area": "Downtown Anaheim",
+        "about": "Dining booth vendor at the Anaheim market.",
+        "website": "",
+        "source": 1,
+        "quote": "dining booths and vendors including Zen Tea, The Poisoned Apples, Me Gusta Tamales, Jav's BBQ and more.",
+        "sourceUrl": "https://enjoyorangecounty.com?p=656",
+        "sourceDomain": "enjoyorangecounty.com"
+      },
+      {
+        "name": "The Poisoned Apples",
+        "area": "Downtown Anaheim",
+        "about": "Dining booth vendor at the Anaheim market.",
+        "website": "",
+        "source": 1,
+        "quote": "dining booths and vendors including Zen Tea, The Poisoned Apples, Me Gusta Tamales, Jav's BBQ and more.",
+        "sourceUrl": "https://enjoyorangecounty.com?p=656",
+        "sourceDomain": "enjoyorangecounty.com"
+      },
+      {
+        "name": "Mom’s Specialty Foods",
+        "area": "Downtown Anaheim",
+        "about": "Sells hummus at the Downtown Anaheim Farmers' Market.",
+        "website": "",
+        "source": 3,
+        "quote": "specialty foods such as tamales, pupusas (Me Gusta Mexican Food Specialties) and hummus (Mom’s Specialty Foods).",
+        "sourceUrl": "http://voiceofoc.org/2021/04/oc-farmers-markets-come-out-strong-after-a-year-of-limbo",
+        "sourceDomain": "voiceofoc.org"
+      },
+      {
+        "name": "Eternity Handmade Jewelry",
+        "area": "Downtown Anaheim",
+        "about": "Sells handcrafted jewelry, crystals and gemstones.",
+        "website": "",
+        "source": 3,
+        "quote": "Manny O’Campo runs Eternity Handmade Jewelry, selling thoughtfully handcrafted jewelry, crystals and gemstones.",
+        "sourceUrl": "http://voiceofoc.org/2021/04/oc-farmers-markets-come-out-strong-after-a-year-of-limbo",
+        "sourceDomain": "voiceofoc.org"
+      },
+      {
+        "name": "Aguilar Family Farms",
+        "area": "Downtown Anaheim",
+        "about": "Sells seasonal vegetables.",
+        "website": "",
+        "source": 1,
+        "quote": "Aguilar Family Farms- Seasonal Vegetables",
+        "sourceUrl": "http://downtownanaheim.com/farmers-market",
+        "sourceDomain": "downtownanaheim.com"
+      },
+      {
+        "name": "Gaytan Farms",
+        "area": "Downtown Anaheim",
+        "about": "Sells row crops and eggs.",
+        "website": "",
+        "source": 1,
+        "quote": "Gaytan Farms - Row Crops & Eggs",
+        "sourceUrl": "http://downtownanaheim.com/farmers-market",
+        "sourceDomain": "downtownanaheim.com"
+      },
+      {
+        "name": "Rick's Seasonal Produce",
+        "area": "Downtown Anaheim",
+        "about": "Sells seasonal fruit.",
+        "website": "",
+        "source": 1,
+        "quote": "Rick's Seasonal Produce- Seasonal Fruit",
+        "sourceUrl": "http://downtownanaheim.com/farmers-market",
+        "sourceDomain": "downtownanaheim.com"
+      },
+      {
+        "name": "Kettle Corn King",
+        "area": "Downtown Anaheim",
+        "about": "Sells kettle corn and nuts.",
+        "website": "",
+        "source": 1,
+        "quote": "Kettle Corn King - Kettle Corn & Nuts",
+        "sourceUrl": "http://downtownanaheim.com/farmers-market",
+        "sourceDomain": "downtownanaheim.com"
+      },
+      {
+        "name": "King's Empanada's",
+        "area": "Downtown Anaheim",
+        "about": "Sells Peruvian empanadas.",
+        "website": "",
+        "source": 1,
+        "quote": "King's Empanada's- Peruvian Empanadas",
+        "sourceUrl": "http://downtownanaheim.com/farmers-market",
+        "sourceDomain": "downtownanaheim.com"
+      },
+      {
+        "name": "Creaciones Maria",
+        "area": "Downtown Anaheim",
+        "about": "Sells food-inspired home decor.",
+        "website": "",
+        "source": 1,
+        "quote": "Creaciones Maria - Food-inspired Home Decor",
+        "sourceUrl": "http://downtownanaheim.com/farmers-market",
+        "sourceDomain": "downtownanaheim.com"
+      },
+      {
+        "name": "Eternity Handmade Designs by Amo",
+        "area": "Downtown Anaheim",
+        "about": "Sells crystals and handmade jewelry.",
+        "website": "",
+        "source": 1,
+        "quote": "Eternity Handmade Designs by Amo - Crystals and Handmade Jewelry",
+        "sourceUrl": "http://downtownanaheim.com/farmers-market",
+        "sourceDomain": "downtownanaheim.com"
+      },
+      {
+        "name": "Diseños de Elia Morales",
+        "area": "Downtown Anaheim",
+        "about": "Sells seasonal home decor and gifts.",
+        "website": "",
+        "source": 1,
+        "quote": "Diseños de Elia Morales- Seasonal Home Décor and gifts",
+        "sourceUrl": "http://downtownanaheim.com/farmers-market",
+        "sourceDomain": "downtownanaheim.com"
+      },
+      {
+        "name": "Gabulous LA",
+        "area": "Downtown Anaheim",
+        "about": "Sells tarnish-free gold and silver jewelry.",
+        "website": "",
+        "source": 1,
+        "quote": "Gabulous LA - Tarnish free Gold and Sliver Jewelry",
+        "sourceUrl": "http://downtownanaheim.com/farmers-market",
+        "sourceDomain": "downtownanaheim.com"
+      },
+      {
+        "name": "Maria V",
+        "area": "Downtown Anaheim",
+        "about": "Sells custom made jewelry.",
+        "website": "",
+        "source": 1,
+        "quote": "Maria V - Custom Made Jewelry",
+        "sourceUrl": "http://downtownanaheim.com/farmers-market",
+        "sourceDomain": "downtownanaheim.com"
+      },
+      {
+        "name": "Para Ti De Mi",
+        "area": "Downtown Anaheim",
+        "about": "Sells youthful jewelry.",
+        "website": "",
+        "source": 1,
+        "quote": "Para Ti De Mi- Youthful Jewelry",
+        "sourceUrl": "http://downtownanaheim.com/farmers-market",
+        "sourceDomain": "downtownanaheim.com"
+      },
+      {
+        "name": "The Original Manassero Farms - Brea",
+        "area": "Brea, near Anaheim",
+        "about": "Small produce market offering vegetables and fruits such as strawberries, plus baked goods.",
+        "website": "",
+        "source": 4,
+        "quote": "The Original Manassero Farms - Brea",
+        "sourceUrl": "https://www.farm-hub.net/states/california/anaheim",
+        "sourceDomain": "farm-hub.net"
+      },
+      {
+        "name": "Mom's Specialty Food",
+        "area": "Orange, near Anaheim",
+        "about": "Mediterranean foods including hummus, pita, feta, and olives.",
+        "website": "",
+        "source": 4,
+        "quote": "Mom's Specialty Food",
+        "sourceUrl": "https://www.farm-hub.net/states/california/anaheim",
+        "sourceDomain": "farm-hub.net"
+      }
+    ],
+    "markets": [],
+    "requirements": [],
+    "note": "",
+    "tookMs": 11610,
+    "work": {
+      "searched": 23,
+      "read": 23,
+      "skills": [
+        "Search"
+      ],
+      "model": "claude-haiku-5-5",
+      "listed": 20,
+      "verified": 20
+    },
+    "savedAt": "2026-12-12T19:34:44.127Z"
   }
 }

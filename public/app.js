@@ -33,19 +33,20 @@
     b.addEventListener("click", () => ask(q));
     li.appendChild(b); examples.appendChild(li);
   });
-  form.addEventListener("submit", (e) => { e.preventDefault(); ask(input.value); });
+  form.addEventListener("submit", (e) => { e.preventDefault(); ask(input.value, document.body.dataset.view === "askop" ? "manager" : "vendor"); });
   // The two doors: a manager applies to the city, a vendor applies to the manager. Each door asks the matching question for the city typed.
   const DOORS = {
-    manager: (city, site) => `What does the City of ${city}, California require from a market operator${site ? ` (${site})` : ""} to open a new farmers market there, and who issues each permit?`,
+    manager: (city, site) => `What does a market operator${site ? ` (${site})` : ""} need to open a new farmers market in ${city}, California? List everything in one checklist: what the city requires, what its county requires (health permit) and what the state requires (certification), and who issues each one.`,
     vendor: (city) => `What does the farmers market in ${city}, California require from vendors who want to sell there, and who is the manager to apply to?`
   };
   $("#doorForm").addEventListener("submit", (e) => {
     e.preventDefault();
     const city = $("#city").value.trim(); if (!city) { $("#city").focus(); return; }
     const view = document.body.dataset.view;
-    if (view === "find" || view === "company") { if (window.findMarkets) window.findMarkets(view, city); return; }
+    if (view === "find" || view === "company" || view === "directory" || view === "vendors") { if (window.findMarkets) window.findMarkets(view, city); return; }
+    if (view === "county") { ask(`What does ${/county/i.test(city) ? city : city + " County"}, California require from a market operator to run a certified farmers market there (health permit, certification and fees), and who issues each one?`, "manager"); return; }
     const role = view === "open" ? "manager" : "vendor";
-    ask(DOORS[role](city, ($("#site").value || "").trim()), role);
+    ask(DOORS[role](city, ($("#site").value || "").trim()), role, role === "manager" ? `Open a farmers market in ${city}` : `Sell at a farmers market: ${city}`);
   });
   window.askDesk = ask;
 
@@ -63,24 +64,12 @@
   // Every state is the same slip with a different body
   function slip({ question, body, stampHtml = "", extraClass = "", when, no }) {
     return `<div class="slip-wrap enter"><article class="slip ${extraClass}">
-      <header class="slip-head">
-        <div class="slip-meta">
-          <p class="slip-title">Answer</p>
-          <p>${no ? "No. " + String(no).padStart(3, "0") + " · " : ""}${esc(when || stampTime())}</p>
-          <p>${esc(C.place)}</p>
-        </div>
-        ${stampHtml}
-      </header>
-      <section class="row"><p class="label">Asked</p><p class="asked">${esc(question)}</p></section>
+      <header class="res-head"><p class="slip-title">Checklist</p><h2 class="res-title">${esc(shownTitle || question)}</h2></header>
       ${body}
     </article></div>`;
   }
 
-  desk.innerHTML = slip({
-    question: "No question yet", extraClass: "blank",
-    body: `<section class="row"><p class="label">Answer</p><div class="rule"></div><div class="rule"></div></section>
-           <section class="row"><p class="label">From the record</p><div class="rule"></div></section>`
-  });
+  desk.innerHTML = `<div class="mk-empty"><h3>Your checklist appears here</h3><p>Pick a place above. Each step links to the official page it came from, and you can save it as a checklist.</p></div>`;
 
   function setBusy(on) {
     busy = on;
@@ -99,8 +88,10 @@
     if (hit) hit.setAttribute("aria-current", "true");
   }
 
-  async function ask(raw, role) {
+  let shownTitle = "";
+  async function ask(raw, role, title) {
     const question = (raw || "").trim();
+    if (question && !busy) shownTitle = title || question;
     if (!question || busy) { if (!question) input.focus(); return; }
     setBusy(true);
     input.value = "";
@@ -110,7 +101,7 @@
     slipNo += 1;
     const no = slipNo, when = stampTime();
     // On a phone the slip is below the form, so bring it into view
-    if (window.matchMedia("(max-width: 900px)").matches) desk.scrollIntoView({ block: "start" }); else window.scrollTo({ top: 0 });
+    if (window.matchMedia("(max-width: 900px)").matches) desk.scrollIntoView({ block: "start" }); else desk.scrollIntoView({ block: "nearest", behavior: "smooth" });
     status.textContent = "Checking the record";
 
     desk.innerHTML = slip({ question, when, no, body: `<section class="row">${window.loaderHtml ? window.loaderHtml(STEPS[0]) : ""}</section>` });
@@ -135,10 +126,10 @@
       if (window.onAnswer) window.onAnswer(data);
       const ok = data.status === "answered", conflict = data.reason === "conflict";
       const html = ok ? answered(question, data, when, no) : handoff(question, data, when, no);
-      const verdict = ok ? "On record" : conflict ? "Pages conflict" : "Not on record";
+      const verdict = ok ? "Checklist ready" : conflict ? "Sources disagree" : "Ask the office";
       slips.push({ no, question, html, ok, verdict });
       show(slips.length - 1, true);
-      status.textContent = ok ? `On record. ${data.answer.replace(/\s*\[\d+\]/g, "").replace(/\n-? ?/g, " ")}` : `${verdict}. Not answered, needs a person.`;
+      status.textContent = ok ? `Checklist ready. ${data.answer.replace(/\s*\[\d+\]/g, "").replace(/\n-? ?/g, " ")}` : `${verdict}. The public pages do not confirm this.`;
     } catch (err) {
       clearInterval(tick);
       desk.innerHTML = slip({
@@ -176,7 +167,7 @@
   // The first lines are the answer; lines starting with "- " become a checklist under it
   function renderAnswer(text, sources) {
     const out = []; let list = [];
-    const flush = () => { if (list.length) { out.push(`<ul class="reqs">${list.map((l) => `<li>${withCitations(l, sources)}</li>`).join("")}</ul>`); list = []; } };
+    const flush = () => { if (list.length) { out.push(`<ul class="reqs plain">${list.map((l) => { const m = l.match(/^([^:]{3,60}):\s+(.+)$/); return m ? `<li><strong>${esc(m[1])}</strong><span>${withCitations(m[2].charAt(0).toUpperCase() + m[2].slice(1), sources)}</span></li>` : `<li><span>${withCitations(l, sources)}</span></li>`; }).join("")}</ul>`); list = []; } };
     const long = text.replace(/\s*\[\d+\]/g, "").length > 150;
     for (const raw of String(text).split(/\n+/)) {
       const line = raw.trim(); if (!line) continue;
@@ -209,46 +200,53 @@
     return `<p class="slip-foot">${parts.map(esc).join(" · ")}${d.sample ? " · sample data" : ""}</p>`;
   }
 
+  const askRow = (d, label) => (d.ask || []).length ? `<section class="row"><p class="label">${label}</p><ul class="reqs plain ask-list">${d.ask.map((q) => `<li><span>${esc(q)}</span></li>`).join("")}</ul></section>` : "";
+  const sourcesRow = (src, highlight) => src.length ? `<details class="row srcs"><summary>Where this comes from · ${plural(src.length, "official page")}</summary>${records(src, highlight)}</details>` : "";
+
+  // The button carries everything the saved checklist needs, so it still works after a refresh
+  const saveRow = (d) => {
+    const clean = (t) => t.replace(/\s*\[\d+\]/g, "").replace(/\s+([.,])/g, "$1").trim();
+    const lines = String(d.answer || "").split(/\n+/).map((x) => x.trim()).filter((x) => /^[-•]\s+/.test(x)).map((x) => clean(x.replace(/^[-•]\s+/, "")));
+    const items = [...lines, ...(d.ask || []).map((q) => "Ask: " + q)];
+    if (!items.length) return "";
+    const pack = { title: shownTitle, items, contact: d.contact && d.contact.value ? `${d.contact.label}: ${d.contact.value}` : "" };
+    return `<section class="row save-row"><button type="button" class="btn btn-save" data-save="${esc(JSON.stringify(pack))}">Create checklist</button><span class="save-hint">${plural(items.length, "step")} · saved on this computer so you can tick them off</span></section>`;
+  };
+  desk.addEventListener("click", (e) => {
+    const b = e.target.closest(".btn-save"); if (b && window.saveChecklist) { window.saveChecklist(JSON.parse(b.dataset.save)); b.closest(".save-row").innerHTML = `<span class="saved-ok">Saved to My checklists</span><button type="button" class="btn btn-open-saved">Open My checklists</button>`; if (window.keepDesk) window.keepDesk(); return; }
+    if (e.target.closest(".btn-open-saved") && window.goView) window.goView("saved");
+  });
+
   function answered(question, d, when, no) {
     const src = d.sources || [];
     return slip({
       question, when, no,
-      stampHtml: stamp("ok", "On record", d.work && d.work.quotesVerified ? `${plural(d.work.quotesVerified, "quote")} verified` : src.length > 1 ? `${src.length} pages agree` : "1 page"),
-      body: `<section class="row"><p class="label">Answer</p>${renderAnswer(d.answer, src)}</section>
-             <section class="row"><p class="label">From the record</p>${records(src, true)}</section>
+      body: `<section class="row"><p class="label">What you need</p>${renderAnswer(d.answer, src)}</section>
+             ${askRow(d, "Still to ask")}
+             ${saveRow(d)}
+             ${contactRow(d)}
+             ${sourcesRow(src, true)}
              ${foot(d, src.length)}`
     });
   }
 
   function handoff(question, d, when, no) {
     const src = d.sources || [];
-    const conflict = d.reason === "conflict";
-    // On a conflict, each highlighted claim carries its own page, so the pages are not listed twice
     const claims = (d.conflicts || []).map((c) => {
       const s = src.find((x) => x.n === c.source);
       return `<li><span class="rec-n">${esc(s ? s.n : "")}</span><div><p class="claim-text"><mark>${esc(c.claim)}</mark></p>${s ? `<span class="claim-src">${pageLink(s)}</span>` : ""}</div></li>`;
     }).join("");
     return slip({
       question, when, no,
-      stampHtml: stamp("no", conflict ? "Pages conflict" : "Not on record", "needs a person"),
-      body: `<section class="row"><p class="label">Answer</p>
-               <p class="answer">${esc(d.headline || "I won't guess on this one")}</p>
+      body: `<section class="row"><p class="label">What we found</p>
+               <p class="answer">${esc(d.reason === "conflict" ? "Two official pages disagree" : "This isn't published online")}</p>
                <p class="reason">${esc(d.handoffReason)}</p>
                ${claims ? `<ul class="claims">${claims}</ul>` : ""}
              </section>
-             ${claims ? "" : `<section class="row"><p class="label">Pages checked</p>${records(src, false)}</section>`}
+             ${askRow(d, "Your checklist: ask the office")}
+             ${saveRow(d)}
              ${contactRow(d)}
-             <section class="stub">
-               <div class="stub-body">
-                 <button type="button" class="btn btn-handoff">${esc(C.handoffLabel)}</button>
-                 <span class="stub-hint">${esc(C.handoffHint)}</span>
-               </div>
-               <dl class="note" hidden>
-                 <dt>Question</dt><dd>${esc(question)}</dd>
-                 <dt>Checked</dt><dd>${esc(src.map(pageRef).join(", ") || "No pages found")}</dd>
-                 <dt>Why stopped</dt><dd>${conflict ? "Public pages give different answers" : "No public page answers this"}</dd>
-               </dl>
-             </section>
+             ${sourcesRow(src, false)}
              ${foot(d, src.length)}`
     });
   }
@@ -262,6 +260,8 @@
       a.addEventListener("mouseenter", on); a.addEventListener("mouseleave", off);
       a.addEventListener("focus", on); a.addEventListener("blur", off);
     });
+    // Checklist lines can be ticked off
+    desk.querySelectorAll(".reqs.tick-here li").forEach((li) => { li.tabIndex = 0; li.setAttribute("role", "checkbox"); li.setAttribute("aria-checked", "false"); const t = () => li.setAttribute("aria-checked", String(li.classList.toggle("ticked"))); li.addEventListener("click", (e) => { if (!e.target.closest("a")) t(); }); li.addEventListener("keydown", (e) => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); t(); } }); });
     const hb = $(".btn-handoff", desk);
     if (hb) hb.addEventListener("click", () => {
       $(".stub-body", desk).innerHTML = `<p class="handed" tabindex="-1">${esc(C.handedText)} · ${esc(clock())}</p>`;

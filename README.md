@@ -10,17 +10,20 @@ Every California city runs farmers market permits differently. A manager who wan
 
 ## What it does
 
-For vendors:
+**Vendors**
 
-- **Markets by company.** Type a market company (Farm Habit, Raw Inspiration). Suggestions appear as you type. You get every market it runs, the days and hours, how to apply, and what it asks of vendors.
-- **Markets by city.** Every certified farmers market the public lists show for a city or county: day, hours, address, contact and phone.
+- **Find markets.** Search by city or by market operator (Farm Habit, Raw Inspiration). Each market shows its day, hours, address, contact and the line from the public page that proves it. A market operator also shows how to apply and what it asks of vendors.
+- **Operator directory.** Browse the companies and associations that run markets in an area, with logos. Filter without searching again, and open one to see its markets.
 - **Apply requirements.** The permits and paperwork a vendor needs for a city or a specific market.
 
-For market operators:
+**Market operators**
 
-- **City requirements.** What a city and its county require before you can open a farmers market there, and who issues each permit.
+- **Find vendors.** Farms, bakers and food makers that sell at markets in an area, to invite to a new market.
+- **Open a new market.** Type a city. One search finds what the city, the county and the state each require, as one list. Where the pages don't say, it lists the questions to ask and who to call.
 
-**Ask a question** covers anything else. If the official pages don't say, or they disagree, it refuses to guess and tells you who to ask.
+**My checklists.** Any result can be saved as a checklist with one click and ticked off. Checklists and past results are kept in the browser's storage on this computer.
+
+Results stream to the screen as each page is read.
 
 ## How Claude and Tavily power it
 
@@ -45,7 +48,7 @@ Open http://localhost:3000.
 
 ## Files
 
-- `server.js`: the search, extract, answer and quote-check pipeline, plus the two endpoints (`/api/ask`, `/api/markets`, `/api/company`, `/api/suggest`).
+- `server.js`: the search, extract, answer and quote-check pipeline, plus the two endpoints (`/api/ask`, `/api/markets`, `/api/company`, `/api/operators`, `/api/suggest`).
 - `public/`: the one-page dashboard (plain HTML, CSS and JavaScript, no framework).
 - `saved-results.json`: real results saved from live runs, used only if a live call fails.
 

@@ -18,6 +18,8 @@
   const CITIES = ["Irvine", "Anaheim", "Santa Ana", "Newport Beach", "Costa Mesa", "Huntington Beach", "Tustin", "Orange", "Fullerton", "Laguna Beach", "Long Beach", "Los Angeles", "Santa Monica", "West Hollywood", "Inglewood", "Pasadena", "Torrance", "Downey", "Calabasas", "San Diego", "Carlsbad", "Oceanside", "Riverside", "San Bernardino", "Ventura", "Santa Barbara", "San Jose", "San Francisco", "Oakland", "Sacramento", "Fresno", "Bakersfield", "Orange County", "Los Angeles County", "San Diego County"]
     .map((name) => ({ name, where: /County$/.test(name) ? "Whole county" : "California", kind: "city" }));
 
+  const COUNTIES = ["Orange County", "Los Angeles County", "San Diego County", "Riverside County", "San Bernardino County", "Ventura County", "Santa Barbara County", "Kern County", "Santa Clara County", "Alameda County", "San Francisco County", "Sacramento County", "Fresno County"].map((name) => ({ name, where: "California", kind: "city" }));
+  const AREAS = ["Southern California", "Orange County", "Los Angeles County", "San Diego County", "Inland Empire", "Ventura County", "Bay Area", "Sacramento area", "Central Valley"].map((name) => ({ name, where: "California", kind: "city" }));
   const input = $("#city"), box = $("#suggest"), form = $("#doorForm");
   let live = [], timer = 0, seq = 0, loading = false;
   const view = () => document.body.dataset.view;
@@ -26,7 +28,7 @@
 
   function options(q) {
     const v = view(), has = (x) => !q || x.name.toLowerCase().includes(q.toLowerCase());
-    const local = v === "company" ? COMPANIES.filter(has) : v === "sell" ? [...CITIES.filter(has).slice(0, 4), ...seenMarkets().filter(has).slice(0, 3)] : CITIES.filter(has).slice(0, 6);
+    const local = v === "county" ? COUNTIES.filter(has).slice(0, 6) : (v === "directory" || v === "vendors") ? AREAS.filter(has) : v === "company" ? COMPANIES.filter(has) : v === "sell" ? [...CITIES.filter(has).slice(0, 4), ...seenMarkets().filter(has).slice(0, 3)] : CITIES.filter(has).slice(0, 6);
     const seen = new Set(local.map((x) => x.name.toLowerCase()));
     return [...local, ...(v === "company" ? live.filter((x) => has(x) && !seen.has(x.name.toLowerCase()) && seen.add(x.name.toLowerCase())) : [])].slice(0, 6);
   }

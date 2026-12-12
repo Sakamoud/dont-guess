@@ -1,58 +1,41 @@
-# Demo video script (under 2 minutes)
+# MarketPass: demo video script (under 2 minutes)
 
 ## Before you record
 
-1. Close the `.env` file and any tab showing it.
-2. Close the Brothers Products tabs, Outlook and anything else private.
-3. Open `http://localhost:3000` in Chrome, full screen. Reload once.
-4. Press **Cmd + Shift + 5**, choose **Record Entire Screen**, open **Options** and pick a microphone, then **Record**.
-5. To stop: the stop button in the top menu bar, or **Cmd + Control + Esc**.
+- Close the `.env` file, the Brothers tabs, Outlook and anything private.
+- Open `http://localhost:3000` in Chrome, full screen.
+- Run each search below once first, so results are already saved and the screen is never empty.
+- Cmd + Shift + 5, Record Entire Screen, Options, pick a microphone, Record.
+- Stop with the button in the top menu bar. The video lands on the Desktop.
 
-Each search takes 15 to 30 seconds. Keep talking while it works; the screen shows the steps.
+## Script (about 1:50)
 
----
+**1. The problem (15s). Screen: Find markets.**
 
-## 0:00 The problem (say this on the Find markets screen)
+"I run farmers markets in Southern California. Every city has a different permit process for market operators, and every operator has different rules for vendors. People lose weeks, or a market day, on a wrong answer. MarketPass is one front door for all of it."
 
-> "I'm [your name]. I run farmers markets across Southern California. Every city has a different permit process for managers, and every manager has a different process for vendors. It's spread over dozens of government pages, and a wrong answer costs a market day. This is Don't Guess, for the City Hall Decoded track."
+**2. Vendor side: Find markets, By market operator (30s).**
 
-## 0:20 Find markets
+Type "Farm Habit" and press Show markets.
 
-**Do:** "Irvine" is already typed. Click **Find markets**.
+"A vendor types an operator. Tavily searches and reads that operator's real pages, and Claude builds the list from that text only. Markets appear as each page is read: day, hours, address, and what this operator asks of vendors. Every line is matched word for word against its source, or it's dropped."
 
-> "A vendor types a city. Tavily searches the state's certified market list and the city's pages, then extracts them in full. Claude builds the list from that text only."
+**3. Operator directory (15s).**
 
-**When the cards appear:**
+Click Operator directory. Type "Irvine" in the filter box.
 
-> "Three markets in Irvine. Day, hours, manager and phone. The yellow line is the exact text from the state's list, and our code checks it word for word. If it doesn't match, the market is dropped."
+"Here are the operators Tavily found across Southern California, with their logos. I can filter without searching again, and open any one to see its markets."
 
-## 0:50 How to apply
+**4. Operator side: Open a new market (35s).**
 
-**Do:** Scroll to the Stonegate card. Click **How to apply**.
+Click Market operators, Open a new market. Type "Irvine", press Build my checklist.
 
-> "One click asks how a vendor applies to that market."
+"Now I'm an operator who wants to open in Irvine. One search finds what the city, the county and the state each require: the state certificate, the county health permit, the fee. Where the official pages don't say, it doesn't guess. It lists the exact questions to ask and which office to call."
 
-**When the answer appears:**
+Press Create checklist, then Open My checklists. Tick one item.
 
-> "On record. It names the operator, and the phone and email for a vendor application, with the City of Irvine page as the source."
+"One click saves it as a checklist I can work through."
 
-## 1:20 The refusal (the point of the product)
+**5. Close (15s).**
 
-**Do:** Click **Ask the desk** in the menu. Click the example **"Can Orange County waive the health permit fee for a new farmers market vendor?"**
-
-> "Now a question the pages don't answer."
-
-**When the red badge appears:**
-
-> "Not on record. The county's pages list the fees and one exemption for nonprofits, and nothing for new vendors. So it doesn't guess. It tells you who to ask."
-
-## 1:45 Close
-
-> "Tavily finds and reads the official pages. Claude answers only from them. Every quote is checked. One front door for every city's process. Thank you."
-
----
-
-## If something goes wrong
-
-- **A search fails:** the app shows the saved copy of that result, marked "saved result". Keep going.
-- **You run long:** skip the "How to apply" part. Find markets and the refusal are the two that matter.
+"Real pages from Tavily, answers from Claude, and a program that checks every quote. For a vendor or an operator, a confident wrong answer costs a market day. MarketPass shows only what it can prove."
