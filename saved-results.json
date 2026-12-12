@@ -1924,6 +1924,17 @@
         "sourceDomain": "instagram.com"
       },
       {
+        "name": "@togetherwethrivefoodbank",
+        "area": "San Fernando Valley and Pasadena, Los Angeles",
+        "about": "Runs free farmers markets three times a week, on Mondays in Canoga Park, Wednesdays in San Fernando and Fridays in Pasadena.",
+        "website": "https://togetherwethrive.charity",
+        "source": 1,
+        "quote": "#foodbank @togetherwethrivefoodbank",
+        "sourceUrl": "https://www.instagram.com/popular/san-fernando-farmers-market-vendors",
+        "sourceDomain": "instagram.com",
+        "siteFound": true
+      },
+      {
         "name": "Adventist Health",
         "area": "Glendale, Simi Valley and Los Angeles County",
         "about": "Operates farmers markets at its hospital sites in Glendale, Simi Valley and Los Angeles.",
@@ -1937,20 +1948,20 @@
       {
         "name": "Agricultural Commissioner Riverside County",
         "area": "Riverside County, California",
-        "about": "Publishes a calendar of farmers markets across Riverside County, listing market managers for each.",
+        "about": "Publishes a calendar of farmers markets in Riverside County, including the County of Riverside Certified Farmers Market.",
         "website": "https://rivcoawm.org/farmers-markets-events",
         "source": 4,
-        "quote": "# Farmers Markets Calendar",
+        "quote": "Farmers Markets & Events | Agricultural Commissioner Riverside County",
         "sourceUrl": "https://rivcoawm.org/farmers-markets-events",
         "sourceDomain": "rivcoawm.org"
       },
       {
         "name": "Arnett Farms",
-        "area": "Culver City, Torrance, Sherman Oaks, Manhattan Beach, Westwood, La Cienega, Irvine, Playa Vista and Calabasas",
-        "about": "Operates a list of farmers markets across Southern California, including Culver City and Torrance.",
-        "website": "https://arnettfarms.com/our-locations-at-farmer-markets",
-        "source": 4,
-        "quote": "Hello to all of our loyal Arnett Farms customers!",
+        "area": "Los Angeles and Orange County",
+        "about": "Operates a list of farmers markets in Southern California, including Culver City, Torrance and Sherman Oaks.",
+        "website": "https://arnettfarms.com",
+        "source": 3,
+        "quote": "Culver City Certified Farmers’ Market",
         "sourceUrl": "https://arnettfarms.com/our-locations-at-farmer-markets",
         "sourceDomain": "arnettfarms.com"
       },
@@ -1968,6 +1979,16 @@
         "phone": "562 595-0081"
       },
       {
+        "name": "Burbank Certified Farmers Market",
+        "area": "Burbank, San Fernando Valley",
+        "about": "Runs the Burbank Certified Farmers Market, held Saturdays, which was started in 1983.",
+        "website": "BurbankFarmersMarket.org",
+        "source": 3,
+        "quote": "The Burbank Certified Farmers Market was officially started in Burbank on June 27, 1983",
+        "sourceUrl": "https://myburbank.com/burbanks-farmers-market-recognized-for-30-years-of-service-to-burbank-community",
+        "sourceDomain": "myburbank.com"
+      },
+      {
         "name": "California Certified Farmers Markets",
         "area": "San Fernando Valley and surrounding areas",
         "about": "Hosts several markets including Hidden Hills, Warner Center and Porter Ranch.",
@@ -1980,7 +2001,7 @@
       {
         "name": "California Farmers Market Collective",
         "area": "San Bernardino County, Southern California",
-        "about": "Runs multiple certified farmers markets, including Twin Peaks, Rim of the World, Big Bear Lake, St. Bernardine's Hospital, and newly opened museum markets.",
+        "about": "Runs a number of certified farmers markets, including Twin Peaks, Rim of the World, Big Bear Lake, St. Bernardine's, and three new Museum Markets.",
         "website": "https://cafarmersmarketcollective.com",
         "source": 1,
         "quote": "The California Farmers Market Collective (CFMC) today announced the grand opening of three new certified farmers markets in San Bernardino County.",
@@ -1990,26 +2011,35 @@
         "email": "info@cafarmersmarket.com"
       },
       {
+        "name": "California Farmers' Markets Association",
+        "area": "Bay Area",
+        "about": "A nonprofit that runs Certified Farmers' Markets across the Bay Area, which is outside Southern California.",
+        "website": "https://www.cafarmersmkts.com/about",
+        "source": 3,
+        "quote": "The California Farmers’ Markets Association, a mutual-benefit nonprofit since 1994, runs Certified Farmers’ Markets across the Bay Area",
+        "sourceUrl": "https://www.cafarmersmkts.com/about",
+        "sourceDomain": "cafarmersmkts.com"
+      },
+      {
         "name": "CCFM",
         "area": "Southern California",
-        "about": "Runs about 20 farmers markets across Southern California, including USC, Century City and Warner Center.",
+        "about": "Operates farmers markets across Southern California, including the USC, Warner Center, and Century City markets.",
         "website": "https://ccfm.com",
         "source": 5,
-        "quote": "Since 1999, CCFM has been empowering local farmers",
+        "quote": "Since 1999, CCFM has been empowering local farmers, artisans, and chef-prepared food vendors across Southern California",
         "sourceUrl": "https://ccfm.com/about",
         "sourceDomain": "ccfm.com",
         "email": "support@ccfm.com"
       },
       {
-        "name": "Century City Farmers Market",
-        "area": "Century City, Los Angeles",
-        "about": "Runs a weekly Thursday farmers market at 10100 Santa Monica Blvd, listed as a non-profit organization.",
-        "website": "https://business.centurycitycc.com",
-        "source": 8,
-        "quote": "Century City Farmers Market. Non-Profit Organization. 10100 Santa Monica Blvd Los Angeles CA 90067",
-        "sourceUrl": "https://business.centurycitycc.com/list/member/century-city-farmers-market-16780",
-        "sourceDomain": "business.centurycitycc.com",
-        "siteFound": true
+        "name": "Certified Farmers Markets",
+        "area": "Indian Wells, Rancho Mirage, La Quinta and South Palm Springs, Coachella Valley",
+        "about": "Runs four farmers markets in the Coachella Valley every week from October through May.",
+        "website": "https://cvcfm.org",
+        "source": 5,
+        "quote": "Certified Farmers Markets Across the Coachella Valley",
+        "sourceUrl": "https://cvcfm.org",
+        "sourceDomain": "cvcfm.org"
       },
       {
         "name": "Certified Farmers' Markets of the Coachella Valley",
@@ -2032,6 +2062,18 @@
         "sourceDomain": "cvcfm.org"
       },
       {
+        "name": "Coastal Pacific Farmers Markets",
+        "area": "Simi Valley, Ventura County",
+        "about": "Runs the Adventist Health Simi Valley Farmers Market and the Simi Valley Certified Farmers Market.",
+        "website": "https://coastalpacificmarkets.com",
+        "source": 2,
+        "quote": "A midday Tuesday market by Adventist Health Simi Valley on Sycamore Drive, run by Coastal Pacific Farmers Markets.",
+        "sourceUrl": "https://www.venturacountylocal.com/guides/farmers-markets-ventura-county",
+        "sourceDomain": "venturacountylocal.com",
+        "siteFound": true,
+        "email": "coastalpacific56@gmail.com"
+      },
+      {
         "name": "County of Riverside",
         "area": "Riverside, California",
         "about": "Runs the County of Riverside Certified Farmers' Market at the Riverside County Administration Center on Wednesdays.",
@@ -2045,9 +2087,9 @@
       {
         "name": "Dreamers Markets",
         "area": "Southern California",
-        "about": "Runs curated pop-up markets across four Southern California regions, with 70-plus markets a year.",
+        "about": "Runs curated pop-up markets across Southern California, 70-plus a year across four regions.",
         "website": "https://www.dreamersmarkets.com",
-        "source": 3,
+        "source": 4,
         "quote": "Dreamers Markets has run curated pop-up markets across Southern California since 2021",
         "sourceUrl": "https://www.dreamersmarkets.com/blog",
         "sourceDomain": "dreamersmarkets.com"
@@ -2061,6 +2103,18 @@
         "quote": "# DTLB Certified Farmer's Market (@dtlbfarmersmarket)",
         "sourceUrl": "https://www.instagram.com/dtlbfarmersmarket?hl=en",
         "sourceDomain": "instagram.com"
+      },
+      {
+        "name": "El Nido Family Centers",
+        "area": "Pacoima and San Fernando Valley",
+        "about": "Runs Pacoima's first certified farmers market, held Saturdays.",
+        "website": "https://www.elnidofamilycenters.org/pacoima-farmers-market",
+        "source": 1,
+        "quote": "Pacoima's first certified farmers market offers local produce, family activities, and wellness classes.",
+        "sourceUrl": "https://www.elnidofamilycenters.org/pacoima-farmers-market",
+        "sourceDomain": "elnidofamilycenters.org",
+        "email": "farmersmarket@elnidofamilycenters.org",
+        "phone": "818.830.3646"
       },
       {
         "name": "Farmakis Farms",
@@ -2078,11 +2132,11 @@
       {
         "name": "Farmers' Market Management Co.",
         "area": "Southern California",
-        "about": "A management company of small southern California farmers that runs year-round farmers markets.",
+        "about": "A management company of small southern California farmers that runs farmers markets, with no count or market list given in the excerpts.",
         "website": "https://www.myfarmersmarkets.com",
-        "source": 2,
-        "quote": "Farmers&#39; Market Management Co.",
-        "sourceUrl": "https://www.myfarmersmarkets.com/home",
+        "source": 1,
+        "quote": "Farmers' Market Management Co.",
+        "sourceUrl": "https://www.myfarmersmarkets.com",
         "sourceDomain": "myfarmersmarkets.com"
       },
       {
@@ -2097,17 +2151,6 @@
         "email": "mcchaiss4@gmail.com"
       },
       {
-        "name": "Food Access LA",
-        "area": "Los Angeles County (Compton College, Watts, Central Ave, Crenshaw, LA River, Echo Park, Hollywood, Atwater)",
-        "about": "Runs multiple Los Angeles farmers markets, including Compton College, Watts, Central Ave, Crenshaw, LA River, Echo Park, Hollywood and Atwater.",
-        "website": "https://foodaccessla.org/vendors",
-        "source": 2,
-        "quote": "For our Vendors — Food Access LA",
-        "sourceUrl": "https://foodaccessla.org/vendors",
-        "sourceDomain": "foodaccessla.org",
-        "email": "applications@seela.org"
-      },
-      {
         "name": "Great Park Certified Farmers' Market",
         "area": "Irvine, Orange County",
         "about": "Runs a Sunday farmers market at 100 Honors in Irvine.",
@@ -2118,9 +2161,21 @@
         "sourceDomain": "farmersmarketdays.com"
       },
       {
-        "name": "Harbor Area Farmers Markets",
+        "name": "Harbor Area Farmers Market",
         "area": "Long Beach and Harbor Area, Los Angeles County",
-        "about": "Organizes and holds six certified farmers markets, three of them in Long Beach.",
+        "about": "Organizes and holds six certified farmers markets, three of which are in Long Beach, including Bixby Knolls and Downtown.",
+        "website": "https://www.goodveg.org",
+        "source": 2,
+        "quote": "Harbor Area Farmers Market organizes and holds six certified farmers markets, three of which are in Long Beach including Bixby Knolls, Downtown.",
+        "sourceUrl": "https://www.longbeachgives.org/organization/Goodveg",
+        "sourceDomain": "longbeachgives.org",
+        "email": "info@goodveg.org",
+        "phone": "562-983-8812"
+      },
+      {
+        "name": "Harbor Area Farmers Markets",
+        "area": "Long Beach and Harbor Area",
+        "about": "Organizes and holds six certified farmers markets, three of which are in Long Beach including Bixby Knolls and Downtown.",
         "website": "https://www.goodveg.org",
         "source": 2,
         "quote": "Harbor Area Farmers Market organizes and holds six certified farmers markets, three of which are in Long Beach including Bixby Knolls, Downtown.",
@@ -2151,11 +2206,22 @@
         "sourceDomain": "instagram.com"
       },
       {
+        "name": "Kaiser Permanente Farmers' Market",
+        "area": "Orange County (Irvine, Anaheim), Southern California",
+        "about": "Runs Kaiser Permanente farmers markets at its medical facilities, including Irvine and Anaheim locations.",
+        "website": "https://healthy.kaiserpermanente.org",
+        "source": 2,
+        "quote": "Kaiser Permanente Farmers' Market",
+        "sourceUrl": "https://www.sandytoesandpopsicles.com/orange-county-farmers-markets",
+        "sourceDomain": "sandytoesandpopsicles.com",
+        "siteFound": true
+      },
+      {
         "name": "Local Harvest Farmers Markets",
-        "area": "Long Beach, Seal Beach, Garden Grove and Buena Park, Orange County",
-        "about": "Runs weekly certified farmers markets in Long Beach, Seal Beach, Garden Grove and Buena Park.",
+        "area": "Long Beach, Seal Beach, Garden Grove, Buena Park",
+        "about": "Runs weekly certified farmers markets in Long Beach, Seal Beach, Garden Grove, and Buena Park.",
         "website": "https://localharvestfarmersmarkets.org",
-        "source": 5,
+        "source": 7,
         "quote": "Local Harvest Farmers Markets gathers California growers, small-batch food makers, artists, crafters, and community regulars at weekly farmers markets in Long Beach",
         "sourceUrl": "https://localharvestfarmersmarkets.org",
         "sourceDomain": "localharvestfarmersmarkets.org"
@@ -2226,22 +2292,35 @@
       {
         "name": "OB Farmer's Market",
         "area": "Ocean Beach, San Diego",
-        "about": "Runs the Ocean Beach Certified Farmers' Market on Newport Ave.",
+        "about": "Runs the Ocean Beach Certified Farmers' Market on Newport Ave, which is currently at full capacity and not accepting new vendors.",
         "website": "https://oceanbeachsandiego.com",
-        "source": 2,
+        "source": 3,
         "quote": "We truly appreciate your interest in participating in the OB Farmer's Market.",
         "sourceUrl": "https://oceanbeachsandiego.com/attractions/annual-events/farmers-market-wednesdays/vendor-application",
         "sourceDomain": "oceanbeachsandiego.com"
       },
       {
-        "name": "Ocean Beach Certified Farmers' Market",
-        "area": "San Diego, Ocean Beach",
-        "about": "Manages the Ocean Beach Certified Farmers' Market.",
-        "website": "www.oceanbeachsandiego.com",
-        "source": 5,
-        "quote": "Ocean Beach Certified Farmers’ Market Location: 4900 Newport Ave-San Diego, CA 92107",
-        "sourceUrl": "https://www.sdfarmbureau.org/farmers-market",
-        "sourceDomain": "sdfarmbureau.org"
+        "name": "OC Farm Bureau",
+        "area": "Orange County, Irvine",
+        "about": "Vendor applications for the Irvine Farmers Market are handled through its official website.",
+        "website": "https://ocfarmbureau.org",
+        "source": 2,
+        "quote": "check the vendor application page on OC Farm Bureau's official website.",
+        "sourceUrl": "https://usafarmermarkets.com/california/irvine-farmers-market",
+        "sourceDomain": "usafarmermarkets.com",
+        "siteFound": true,
+        "email": "ocfb@sbcglobal.net",
+        "phone": "(949) 301-9180"
+      },
+      {
+        "name": "OCEAN BEACH CERTIFIED FARMERS’ MARKET",
+        "area": "Ocean Beach, San Diego",
+        "about": "Runs the Ocean Beach certified farmers market on Newport Ave, held on Wednesdays.",
+        "website": "https://oceanbeachsandiego.com",
+        "source": 3,
+        "quote": "THE OCEAN BEACH CERTIFIED FARMERS’ MARKET IS CURRENTLY AT FULL CAPACITY AND IS NOT ACCEPTING NEW VENDORS.",
+        "sourceUrl": "https://oceanbeachsandiego.com/attractions/annual-events/farmers-market-wednesdays/vendor-application",
+        "sourceDomain": "oceanbeachsandiego.com"
       },
       {
         "name": "ONEgeneration",
@@ -2256,19 +2335,41 @@
         "email": "info@onegeneration.org"
       },
       {
-        "name": "Orange Home Grown, Inc.",
+        "name": "Orange Home Grown",
         "area": "Orange, Orange County",
-        "about": "Operates the Orange Home Grown Farmers & Artisans Market, a Saturday certified farmers market in Old Towne Orange.",
-        "website": "orangehomegrown.org",
+        "about": "Runs the Orange Home Grown Farmers and Artisans Market in Orange, California.",
+        "website": "https://www.orangehomegrown.org",
+        "source": 2,
+        "quote": "When you choose to shop at the Orange Home Grown Farmers and Artisans market you are not only using your dollars",
+        "sourceUrl": "https://www.orangehomegrown.org/ohg-farmers-market",
+        "sourceDomain": "orangehomegrown.org"
+      },
+      {
+        "name": "Palm Springs Cultural Center",
+        "area": "Coachella Valley, Riverside County",
+        "about": "Owns and operates the Palm Springs and Desert Hot Springs Certified Farmers Markets, and also runs Certified Farmers' Markets in Palm Desert and La Quinta.",
+        "website": "https://certifiedfarmersmarkets.org",
         "source": 1,
-        "quote": "operated by the non-profit Orange Home Grown, Inc.",
-        "sourceUrl": "https://www.orangecounty.net/html/shop-produce.html",
-        "sourceDomain": "orangecounty.net"
+        "quote": "The Palm Springs and Desert Hot Springs Certified Farmers Markets are owned and operated by The Palm Springs Cultural Center",
+        "sourceUrl": "https://certifiedfarmersmarkets.org",
+        "sourceDomain": "certifiedfarmersmarkets.org",
+        "email": "lindsay@psculturalcenter.org"
+      },
+      {
+        "name": "Palm Springs Vintage Market",
+        "area": "Palm Springs, Coachella Valley",
+        "about": "Runs a monthly vintage marketplace on the first Sunday of the month, October through May.",
+        "website": "https://palmspringsvintagemarket.com",
+        "source": 3,
+        "quote": "The Palm Springs Vintage Market infuses a special energy into the city’s offerings on the first Sunday of the month",
+        "sourceUrl": "https://www.palmspringslife.com/the-guide/things-to-do/coachella-valley-street-fairs-markets",
+        "sourceDomain": "palmspringslife.com",
+        "siteFound": true
       },
       {
         "name": "Pasadena Certified Farmers' Markets",
         "area": "Pasadena, California",
-        "about": "Runs two weekly farmers markets, at Villa Parke on Tuesdays and Victory Park on Saturdays.",
+        "about": "Runs two markets, Villa Parke on Tuesdays and Victory Park on Saturdays, with certified growers.",
         "website": "https://www.pasadenafarmersmarket.org",
         "source": 1,
         "quote": "Pasadena Certified Farmers' Markets, Pasadena, California",
@@ -2288,15 +2389,43 @@
       },
       {
         "name": "Riverside Farmers' Market",
-        "area": "Riverside, California",
-        "about": "Runs the Riverside Farmers' Market, which is accepting 2026 vendor applications.",
-        "website": "https://riverside-landing.org",
+        "area": "Riverside",
+        "about": "Runs the Riverside Farmers' Market and is accepting vendor applications for its 2026 season.",
+        "website": "https://www.facebook.com/theriversidefarmersmarket/posts/-calling-all-local-makers-bakers-and-growers-%EF%B8%8Fvendor-applications-for-the-2026-r/1441473467779777",
         "source": 3,
         "quote": "Vendor applications for the 2026 Riverside Farmers' Market season are NOW OPEN!",
         "sourceUrl": "https://www.facebook.com/theriversidefarmersmarket/posts/-calling-all-local-makers-bakers-and-growers-%EF%B8%8Fvendor-applications-for-the-2026-r/1441473467779777",
-        "sourceDomain": "facebook.com",
-        "siteFound": true,
-        "phone": "(502) 935-6809"
+        "sourceDomain": "facebook.com"
+      },
+      {
+        "name": "San Bernardino Certified Farmers Market",
+        "area": "San Bernardino, Downtown",
+        "about": "Runs the San Bernardino Certified Farmers Market, open Tuesdays from 8am to 1pm year-round.",
+        "website": "https://www.instagram.com/sanbernardinofarmersmarket?hl=en",
+        "source": 7,
+        "quote": "Every Tuesday the San Bernardino Certified Farmers Market is Open to All from 8am to 1pm.",
+        "sourceUrl": "https://www.instagram.com/sanbernardinofarmersmarket?hl=en",
+        "sourceDomain": "instagram.com"
+      },
+      {
+        "name": "San Fernando Outdoor Market",
+        "area": "San Fernando, San Fernando Valley",
+        "about": "Runs a monthly night market at the San Fernando Mall, produced by My Valley Pass.",
+        "website": "sfoutdoormarket.com",
+        "source": 1,
+        "quote": "The San Fernando Outdoor Market is free and open to the public, so gather your friends and family and join us! 😋",
+        "sourceUrl": "https://www.instagram.com/popular/san-fernando-farmers-market-vendors",
+        "sourceDomain": "instagram.com"
+      },
+      {
+        "name": "SANTA BARBARA CERTIFIED FARMERS' MARKET, INC.",
+        "area": "Santa Barbara, Goleta, Montecito, Carpinteria and Solvang",
+        "about": "Runs 6 weekly certified farmers' markets throughout Santa Barbara, Goleta, Montecito, Carpinteria and Solvang.",
+        "website": "https://www.sbfarmersmarket.org/about",
+        "source": 3,
+        "quote": "Association has grown to approximately 130 Members, participating in our 6 weekly certified farmers’ markets throughout Santa Barbara, Goleta, Montecito, Carpinteria and Solvang.",
+        "sourceUrl": "https://www.sbfarmersmarket.org/about",
+        "sourceDomain": "sbfarmersmarket.org"
       },
       {
         "name": "Santa Clarita Certified Farmers' Market",
@@ -2313,10 +2442,10 @@
         "area": "Santa Monica, Los Angeles County",
         "about": "Runs the Sunday Main Street, Wednesday and Saturday Downtown, and Saturday Pico farmers markets in Santa Monica.",
         "website": "https://www.santamonica.gov/farmers-market-vendors",
-        "source": 4,
-        "quote": "MST=Sunday Main Street, 2640 Main St. (Main St. and Ocean Park Bl.) 8:30am-1:30pm",
-        "sourceUrl": "https://www.santamonica.gov/farmers-market-vendors",
-        "sourceDomain": "santamonica.gov"
+        "source": 5,
+        "quote": "The Santa Monica Farmers Market seeks food vendors to join the Saturday Pico Farmers Market and Sunday Main Street Farmers Market.",
+        "sourceUrl": "https://www.facebook.com/SantaMonicaFarmersMarkets/posts/last-call-for-food-vendors-the-santa-monica-farmers-market-seeks-food-vendors-to/797296319091395",
+        "sourceDomain": "facebook.com"
       },
       {
         "name": "Santa Monica Farmers Markets",
@@ -2343,22 +2472,23 @@
       {
         "name": "Southland Farmers’ Market Association",
         "area": "Los Angeles, Orange and San Bernardino counties",
-        "about": "Runs markets across Los Angeles, Orange and San Bernardino counties, including Kaiser Permanente markets.",
+        "about": "Runs multiple markets across Los Angeles, Orange and San Bernardino counties, including Marina Del Rey and KP Anaheim.",
         "website": "https://www.sfma.net",
-        "source": 6,
+        "source": 2,
         "quote": "Southland Farmers’ Market Association",
         "sourceUrl": "https://www.sfma.net",
         "sourceDomain": "sfma.net"
       },
       {
-        "name": "Supporting Arms",
-        "area": "San Fernando Valley and Glendale",
-        "about": "Hosts the Glendale farmers market on Tuesdays.",
-        "website": "supportingarms.org/markets",
-        "source": 3,
-        "quote": "Host: Supporting Arms",
-        "sourceUrl": "https://nohonick.com/p/top-farmers-markets-san-fernando-valley-santa-clarita-pasadena",
-        "sourceDomain": "nohonick.com"
+        "name": "Thai CDC",
+        "area": "East Hollywood, Los Angeles",
+        "about": "Established the East Hollywood Certified Farmers' Market in 2012.",
+        "website": "https://thaicdc.org",
+        "source": 7,
+        "quote": "The market was established in 2012 by the Thai Community Development Center (Thai CDC)",
+        "sourceUrl": "https://www.discoverlosangeles.com/things-to-do/los-angeles-farmers-markets",
+        "sourceDomain": "discoverlosangeles.com",
+        "siteFound": true
       },
       {
         "name": "The Farmers Market Pros",
@@ -2373,19 +2503,9 @@
         "phone": "(619) 233-0582"
       },
       {
-        "name": "The Palm Springs Cultural Center",
-        "area": "Palm Springs, Palm Desert, Desert Hot Springs, Coachella Valley",
-        "about": "Owns and operates the Palm Springs and Desert Hot Springs Certified Farmers Markets, along with the Palm Desert and other valley certified markets.",
-        "website": "https://certifiedfarmersmarkets.org",
-        "source": 2,
-        "quote": "owned and operated by The Palm Springs Cultural Center",
-        "sourceUrl": "https://certifiedfarmersmarkets.org",
-        "sourceDomain": "certifiedfarmersmarkets.org"
-      },
-      {
         "name": "Vail Headquarters",
-        "area": "Temecula, Riverside County",
-        "about": "Hosts a Tuesday farmers market at the Vail Headquarters historic ranch.",
+        "area": "Temecula, North County San Diego",
+        "about": "Hosts a weekly Tuesday farmers market at the Vail Headquarters ranch in Temecula.",
         "website": "vailhq.com/farmers-market",
         "source": 6,
         "quote": "Vail Headquarters, a historic 80,000-acre fully restored cattle ranch, hosts this North County San Diego farmers market every Tuesday.",
@@ -2395,10 +2515,10 @@
       {
         "name": "VenaVer Events",
         "area": "Los Angeles County",
-        "about": "Runs weekly and seasonal Certified Farmers Markets among other community events across L.A. County.",
+        "about": "Runs weekly and seasonal Certified Farmers Markets along with other community events across L.A. County.",
         "website": "https://venaver.org",
         "source": 4,
-        "quote": "VenaVer Events does service-focused community events all around L.A. County.",
+        "quote": "VenaVer Events works with farmers, artists, chefs, & local community groups to create safe outdoor events in Southern California.",
         "sourceUrl": "https://venaver.org",
         "sourceDomain": "venaver.org"
       },
@@ -2415,10 +2535,10 @@
       {
         "name": "Ventura County Certified Farmers' Market Association",
         "area": "Ventura County",
-        "about": "Runs several Ventura County certified farmers markets, including the Downtown Ventura, Midtown Ventura and Thousand Oaks markets.",
+        "about": "Runs several certified farmers markets in Ventura County, including the Ventura Downtown and Midtown markets and the Thousand Oaks Farmers' Market.",
         "website": "https://www.vccfm.org",
         "source": 5,
-        "quote": "The Ventura County Certified Farmers' Market Association (VCCFMA), was ... Farmer/ Vendor applications are available under the Vendor Information tab.",
+        "quote": "The Ventura County Certified Farmers' Market Association (VCCFMA), was",
         "sourceUrl": "https://www.vccfm.org/about-us",
         "sourceDomain": "vccfm.org"
       },
@@ -2435,19 +2555,28 @@
       },
       {
         "name": "@thesourcela",
-        "area": "Los Angeles area, including Canoga Park, San Fernando and Pasadena",
-        "about": "Runs free weekly farmers markets distributing fresh produce three times a week across Los Angeles.",
-        "website": "https://thesourcela.co",
+        "area": "Los Angeles area, including San Fernando and Canoga Park",
+        "about": "Runs free weekly farmers markets offering fresh produce three times a week across L.A.",
+        "website": "",
         "source": 1,
-        "quote": "@thesourcela",
+        "quote": "### @thesourcela",
         "sourceUrl": "https://www.instagram.com/popular/san-fernando-farmers-market-vendors",
-        "sourceDomain": "instagram.com",
-        "siteFound": true
+        "sourceDomain": "instagram.com"
       },
       {
         "name": "ASCENDKemet Collective",
-        "area": "San Diego County",
-        "about": "Runs several year-round certified farmers markets in San Diego, including City Heights, Downtown and East Village.",
+        "area": "San Diego, California",
+        "about": "Runs three certified farmers markets in San Diego: City Heights, Downtown, and East Village.",
+        "website": "",
+        "source": 1,
+        "quote": "ASCENDKemet Collective Certified Farmers' Market - City Heights",
+        "sourceUrl": "https://www.foodtribe.xyz/farmers-markets",
+        "sourceDomain": "foodtribe.xyz"
+      },
+      {
+        "name": "ASCENDKemet Collective Certified Farmers' Market",
+        "area": "San Diego",
+        "about": "Runs several certified farmers markets in San Diego, including City Heights, Downtown and East Village.",
         "website": "",
         "source": 1,
         "quote": "ASCENDKemet Collective Certified Farmers' Market - City Heights",
@@ -2457,50 +2586,60 @@
       {
         "name": "Borrego Springs Chamber of Commerce",
         "area": "Borrego Springs, San Diego County",
-        "about": "Runs the Borrego Springs Chamber of Commerce Certified Farmers' Market on Fridays.",
+        "about": "Runs the Friday Borrego Springs Certified Farmers' Market at Christmas Circle.",
         "website": "https://gotoborregosprings.com",
         "source": 1,
-        "quote": "Borrego Springs Chamber of Commerce Certified Farmers' Market",
+        "quote": "Friday - Borrego Springs Chamber of Commerce Certified Farmers' Market",
         "sourceUrl": "https://www.locallywell.com/farmers-markets-in-san-diego",
         "sourceDomain": "locallywell.com",
         "siteFound": true
       },
       {
-        "name": "Burbank Certified Farmers Market",
-        "area": "Burbank",
-        "about": "Certified farmers market in Burbank, running Saturdays since 1983.",
-        "website": "",
+        "name": "Century City Farmers Market",
+        "area": "Century City, Los Angeles",
+        "about": "A non-profit organization that runs the Century City Farmers Market on Thursdays.",
+        "website": "https://business.centurycitycc.com",
+        "source": 7,
+        "quote": "Century City Farmers Market. Non-Profit Organization. 10100 Santa Monica Blvd Los Angeles CA 90067",
+        "sourceUrl": "https://business.centurycitycc.com/list/member/century-city-farmers-market-16780",
+        "sourceDomain": "business.centurycitycc.com",
+        "siteFound": true
+      },
+      {
+        "name": "Christiana Green",
+        "area": "La Quinta and Indian Wells, Riverside County",
+        "about": "Market manager for the Old Town La Quinta and Indian Wells certified farmers markets.",
+        "website": "https://christiangreeen.com",
         "source": 4,
-        "quote": "The Burbank Certified Farmers Market was officially started in Burbank on June 27, 1983",
-        "sourceUrl": "https://myburbank.com/burbanks-farmers-market-recognized-for-30-years-of-service-to-burbank-community",
-        "sourceDomain": "myburbank.com"
+        "quote": "Market Manager: Christiana Green",
+        "sourceUrl": "https://rivcoawm.org/farmers-markets-events",
+        "sourceDomain": "rivcoawm.org",
+        "siteFound": true
+      },
+      {
+        "name": "City of Santa Monica",
+        "area": "Santa Monica, Los Angeles County",
+        "about": "Runs four weekly farmers markets in three locations in the City of Santa Monica.",
+        "website": "",
+        "source": 1,
+        "quote": "We currently operate four weekly markets in three locations in the City of Santa Monica.",
+        "sourceUrl": "https://farmersmarketcoalition.org/santa-monica-farmers-markets-four-californian-food-destinations",
+        "sourceDomain": "farmersmarketcoalition.org"
       },
       {
         "name": "Coastal Pacific",
-        "area": "Riverside, Riverside County",
+        "area": "Riverside, Galleria at Tyler market",
         "about": "Manages the Galleria at Tyler Riverside Farmers' Market.",
-        "website": "https://coastalpacificmarkets.com",
-        "source": 7,
-        "quote": "Galleria at Tyler Riverside Farmers’ Market",
-        "sourceUrl": "https://visitriverside.com/a-guide-to-our-top-4-farmers-markets-in-riverside#:~:text=County%20of%20Riverside%20Certified%20Farmers,honey%2C%20and%20baked%20goods%E2%80%8B.",
-        "sourceDomain": "visitriverside.com",
-        "siteFound": true
-      },
-      {
-        "name": "Coastal Pacific Farmers Markets",
-        "area": "Simi Valley",
-        "about": "Runs the Adventist Health Simi Valley Farmers Market on Tuesdays and the Simi Valley Certified Farmers Market on Fridays.",
-        "website": "https://coastalpacificmarkets.com",
-        "source": 2,
-        "quote": "A midday Tuesday market by Adventist Health Simi Valley on Sycamore Drive, run by Coastal Pacific Farmers Markets.",
-        "sourceUrl": "https://www.venturacountylocal.com/guides/farmers-markets-ventura-county",
-        "sourceDomain": "venturacountylocal.com",
-        "siteFound": true
+        "website": "",
+        "source": 6,
+        "quote": "Managed by Coastal Pacific, it provides a spacious and welcoming environment for a leisurely shopping experience",
+        "sourceUrl": "https://visitriverside.com/a-guide-to-our-top-4-farmers-markets-in-riverside",
+        "sourceDomain": "visitriverside.com"
       },
       {
         "name": "County of Riverside Farmers Market",
-        "area": "Riverside, California",
-        "about": "Operates a farmers market in Riverside, California.",
+        "area": "Riverside, CA",
+        "about": "Runs a farmers market in Riverside, CA 92501 offering produce, artisanal goods and crafts.",
         "website": "https://countyofriverside.us",
         "source": 2,
         "quote": "# County of Riverside Farmers Market / California",
@@ -2510,8 +2649,8 @@
       },
       {
         "name": "Del Mar Farmers Market",
-        "area": "Del Mar, San Diego County",
-        "about": "Operates the Del Mar Farmers Market, a certified non-profit established in 1986.",
+        "area": "Del Mar, North County San Diego",
+        "about": "Operates the Del Mar Farmers Market, established in 1986, as a certified non-profit organization.",
         "website": "https://delmarfarmersmarket.org",
         "source": 4,
         "quote": "Established in 1986, the Del Mar Farmers Market is the second oldest farmers market in the county.",
@@ -2522,12 +2661,23 @@
       {
         "name": "Farm and Craft Market, Inc.",
         "area": "San Gabriel, California",
-        "about": "Runs the relaunched weekly Saturday Farmers Market in San Gabriel.",
+        "about": "Runs the relaunched San Gabriel Farmers Market every Saturday in front of the Mission Playhouse.",
         "website": "https://farmandcraftmarket.com",
         "source": 5,
         "quote": "The Farmers Market will be run by Farm and Craft Market, Inc.",
         "sourceUrl": "https://www.sangabrieled.com/306/Farmers-Market",
         "sourceDomain": "sangabrieled.com",
+        "siteFound": true
+      },
+      {
+        "name": "Food Access LA",
+        "area": "Los Angeles",
+        "about": "Operates a network of community-based certified farmers' markets in Los Angeles.",
+        "website": "https://foodaccessla.org",
+        "source": 1,
+        "quote": "About Food Access LA",
+        "sourceUrl": "https://www.indeed.com/q-los-angeles-river-l-glendale,-ca-jobs.html",
+        "sourceDomain": "indeed.com",
         "siteFound": true
       },
       {
@@ -2542,19 +2692,29 @@
       },
       {
         "name": "Kaiser Permanente",
-        "area": "Orange County (Irvine and Anaheim)",
-        "about": "Runs farmers markets at its medical facilities, including the Irvine Medical Center and Anaheim Medical Center.",
+        "area": "Irvine, Orange County",
+        "about": "Runs a Wednesday farmers market at its Irvine Medical Center, with locations at many of its facilities.",
         "website": "https://healthy.kaiserpermanente.org",
-        "source": 5,
-        "quote": "Kaiser Permanente Farmers Market - Anaheim Medical Center",
-        "sourceUrl": "https://nfmd.org/ca/irvine",
-        "sourceDomain": "nfmd.org",
+        "source": 2,
+        "quote": "You can find fresh, nutrient-dense produce at a nearby Kaiser Permanente farmers market.",
+        "sourceUrl": "https://www.sandytoesandpopsicles.com/orange-county-farmers-markets",
+        "sourceDomain": "sandytoesandpopsicles.com",
         "siteFound": true
       },
       {
+        "name": "Linda Engle",
+        "area": "Murrieta, Temecula, Riverside County",
+        "about": "Market manager for the Murrieta, Vail and Promenade certified farmers markets.",
+        "website": "",
+        "source": 4,
+        "quote": "Market Managers: Linda Engle / Chaili Brittain",
+        "sourceUrl": "https://rivcoawm.org/farmers-markets-events",
+        "sourceDomain": "rivcoawm.org"
+      },
+      {
         "name": "Livingston Memorial Visiting Nurse Association & Hospice",
-        "area": "Camarillo",
-        "about": "Runs the volunteer-operated Camarillo Farmers Market in Old Town on Saturdays.",
+        "area": "Camarillo, Ventura County",
+        "about": "Runs the volunteer-run Camarillo Farmers Market in Old Town on Saturdays.",
         "website": "",
         "source": 2,
         "quote": "A volunteer-run Saturday market in Old Town for Livingston Memorial Visiting Nurse Association & Hospice, with live music.",
@@ -2587,30 +2747,19 @@
         "about": "Runs a weekly Sunday farmers market managed by local residents.",
         "website": "",
         "source": 2,
-        "quote": "North San Diego Certified Farmers Market",
+        "quote": "# North San Diego Certified Farmers Market",
         "sourceUrl": "https://www.linkedin.com/company/north-san-diego-certified-farmers-market",
         "sourceDomain": "linkedin.com"
       },
       {
-        "name": "OC Farm Bureau",
-        "area": "Orange County, Irvine",
-        "about": "Vendor applications for the Irvine Farmers Market are handled through its official website.",
-        "website": "https://ocfarmbureau.org",
-        "source": 2,
-        "quote": "check the vendor application page on OC Farm Bureau's official website.",
-        "sourceUrl": "https://usafarmermarkets.com/california/irvine-farmers-market",
-        "sourceDomain": "usafarmermarkets.com",
-        "siteFound": true
-      },
-      {
         "name": "Orange County Farm Bureau",
-        "area": "Irvine, Orange County",
-        "about": "Affiliated with the Irvine Certified Farmers Market, which is held on the Mariners Church grounds on Saturdays.",
+        "area": "Orange County",
+        "about": "Operates nine farmers' markets in Orange County.",
         "website": "",
-        "source": 2,
-        "quote": "Affiliated with Orange County Farm Bureau.",
-        "sourceUrl": "https://www.sandytoesandpopsicles.com/orange-county-farmers-markets",
-        "sourceDomain": "sandytoesandpopsicles.com"
+        "source": 4,
+        "quote": "At the Orange County Farm Bureau farmers’ markets, priority is given to farmers.",
+        "sourceUrl": "https://www.tustinca.org/1557/Vendors",
+        "sourceDomain": "tustinca.org"
       },
       {
         "name": "Original Coachella Valley Certified Farmers Market",
@@ -2621,17 +2770,6 @@
         "quote": "One of the larger certified farmers markets in the area is the Original Coachella Valley Certified Farmers Market which functions as a Palm Spring Cultural Center program.",
         "sourceUrl": "https://rysonvacations.com/blog/local-farmers-and-craft-markets-in-palm-springs-ca",
         "sourceDomain": "rysonvacations.com"
-      },
-      {
-        "name": "Palm Springs Vintage Market",
-        "area": "Palm Springs",
-        "about": "Runs the Palm Springs Vintage Market, a midcentury-modern marketplace held on the first Sunday of the month.",
-        "website": "https://palmspringsvintagemarket.com",
-        "source": 3,
-        "quote": "The Palm Springs Vintage Market infuses a special energy into the city’s offerings on the first Sunday of the month",
-        "sourceUrl": "https://www.palmspringslife.com/the-guide/things-to-do/coachella-valley-street-fairs-markets",
-        "sourceDomain": "palmspringslife.com",
-        "siteFound": true
       },
       {
         "name": "Ramona Grange Growers Exchange",
@@ -2645,39 +2783,29 @@
       },
       {
         "name": "RANCHO BERNARDO FARMERS MARKET",
-        "area": "San Diego, Rancho Bernardo",
-        "about": "Listed on Yelp as a farmers market at 13330 Paseo Del Verano Norte, San Diego.",
+        "area": "San Diego, CA",
+        "about": "Runs the Rancho Bernardo Farmers Market in San Diego, which is listed on Yelp at 13330 Paseo Del Verano Norte.",
         "website": "",
         "source": 7,
-        "quote": "RANCHO BERNARDO FARMERS MARKET - Updated April 2026 - 78 Photos & 18 Reviews - 13330 Paseo Del Verano Norte, San Diego, California - Farmers Market",
+        "quote": "RANCHO BERNARDO FARMERS MARKET - Updated April 2026 - 78 Photos & 18 Reviews",
         "sourceUrl": "https://www.yelp.com/biz/rancho-bernardo-farmers-market-san-diego",
         "sourceDomain": "yelp.com"
       },
       {
         "name": "Raw Inspiration",
-        "area": "Newbury Park, Ventura County",
-        "about": "Runs the Newbury Park Farmers Market, opened in fall 2025.",
+        "area": "Santa Monica",
+        "about": "A non-profit organization that started the Wednesday Santa Monica farmers market.",
         "website": "https://rawinspiration.org",
         "source": 2,
-        "quote": "One of the newest markets in the county, opened in fall 2025 by the nonprofit Raw Inspiration.",
-        "sourceUrl": "https://www.venturacountylocal.com/guides/farmers-markets-ventura-county",
-        "sourceDomain": "venturacountylocal.com",
+        "quote": "this amazing farmers market was started by Raw Inspiration, a non-profit organization with a missi",
+        "sourceUrl": "https://www.facebook.com/TheGourmandiseSchool/posts/welcome-to-our-usual-route-at-the-wednesday-santa-monica-farmers-market-we-shop-/1555575746590767",
+        "sourceDomain": "facebook.com",
         "siteFound": true
-      },
-      {
-        "name": "San Bernardino Certified Farmers Market",
-        "area": "Downtown San Bernardino, CA",
-        "about": "Runs a weekly Tuesday market in downtown San Bernardino, open year round.",
-        "website": "",
-        "source": 7,
-        "quote": "Every Tuesday the San Bernardino Certified Farmers Market is Open to All from 8am to 1pm.",
-        "sourceUrl": "https://www.instagram.com/sanbernardinofarmersmarket?hl=en",
-        "sourceDomain": "instagram.com"
       },
       {
         "name": "San Diego Markets",
         "area": "San Diego County",
-        "about": "Privately operates three year-round certified farmers' markets: Little Italy Mercato (Wednesdays and Saturdays) and Chula Vista (Sundays).",
+        "about": "Runs three year-round certified farmers' markets: Little Italy Mercato and the Downtown Chula Vista Farmers Market.",
         "website": "https://sandiegomarkets.com",
         "source": 4,
         "quote": "San Diego Markets is a private operator of three year-round certified farmers' markets in San Diego County",
@@ -2687,8 +2815,8 @@
       },
       {
         "name": "Santa Barbara Certified Farmers' Market Association",
-        "area": "Santa Barbara, Southern California",
-        "about": "A nonprofit founded in 1983 that runs markets including the Downtown Santa Barbara Farmers' Market.",
+        "area": "Santa Barbara, California",
+        "about": "Nonprofit that runs the Downtown Santa Barbara Farmers' Market, one of its markets.",
         "website": "https://santabarbara.com",
         "source": 3,
         "quote": "One of the markets of the Santa Barbara Certified Farmers' Market Association, a nonprofit founded in 1983 to give California farmers direct access to shoppers at landmark locations.",
@@ -2699,7 +2827,7 @@
       {
         "name": "Santa Maria Certified Farmers Market",
         "area": "Santa Maria, Santa Barbara County",
-        "about": "Runs a certified farmers market at Town Center West on Wednesdays in Santa Maria.",
+        "about": "Runs a Wednesday certified farmers market at Town Center West in Santa Maria.",
         "website": "https://santamariavalley.com",
         "source": 1,
         "quote": "Visit the Santa Maria Certified Farmers Market at Town Center West on Wednesdays to shop for a wide variety of locally grown, hand-picked produce and other locally sourced goods.",
@@ -2710,7 +2838,7 @@
       {
         "name": "SEE-LA",
         "area": "Los Angeles (Hollywood)",
-        "about": "Runs the Sunday market on Ivar + Selma with 150+ vendors across producer and community market sections.",
+        "about": "Runs the Sunday market on Ivar + Selma with 150+ vendors.",
         "website": "",
         "source": 3,
         "quote": "Sunday market on Ivar + Selma, run by SEE-LA.",
@@ -2719,8 +2847,8 @@
       },
       {
         "name": "South Coast Interfaith Council",
-        "area": "Long Beach, Los Angeles County",
-        "about": "Gives the Downtown Long Beach Farmers Market to the community as a gift, and works with Harbor Area Farmers Markets.",
+        "area": "Downtown Long Beach",
+        "about": "Provides the Downtown Long Beach (DTLB) Certified Farmer's Market on Fridays as a community gift.",
         "website": "",
         "source": 3,
         "quote": "Our Farmers Market, is a gift to the community from the South Coast Interfaith Council.",
@@ -2729,8 +2857,8 @@
       },
       {
         "name": "South Pasadena Chamber of Commerce",
-        "area": "South Pasadena, Southern California",
-        "about": "Operates the South Pasadena Farmers' Market, a weekly certified market at Meridian Avenue and El Centro Street since 2010.",
+        "area": "South Pasadena, California",
+        "about": "Operates the South Pasadena Farmers' Market, a single weekly market since 2010.",
         "website": "https://southpasadena.net",
         "source": 1,
         "quote": "operated by the nonprofit South Pasadena Chamber of Commerce since 2010",
@@ -2739,54 +2867,63 @@
         "siteFound": true
       },
       {
-        "name": "Sustainable Economic Enterprises of Los Angeles (SEE-LA)",
-        "area": "Los Angeles",
-        "about": "Runs a network of seven community-based certified farmers' markets, including Atwater Village, Hollywood, Baldwin Hills and the LA River in DTLA.",
-        "website": "",
-        "source": 2,
-        "quote": "The Atwater Village Farmers’ Market— run by the nonprofit organization Sustainable Economic Enterprises of Los Angeles (SEE-LA)",
-        "sourceUrl": "https://ediblesfvalley.com/stories/meet-me-at-the-market",
-        "sourceDomain": "ediblesfvalley.com"
+        "name": "Supporting Arms",
+        "area": "Glendale, San Fernando Valley",
+        "about": "Hosts the Glendale farmers market on Tuesdays.",
+        "website": "https://supportingarms.org",
+        "source": 3,
+        "quote": "- Host: Supporting Arms",
+        "sourceUrl": "https://nohonick.com/p/top-farmers-markets-san-fernando-valley-santa-clarita-pasadena",
+        "sourceDomain": "nohonick.com",
+        "siteFound": true
       },
       {
-        "name": "Thai CDC",
-        "area": "East Hollywood, Los Angeles",
-        "about": "Established the East Hollywood Certified Farmers' Market in 2012.",
-        "website": "https://thaicdc.org",
-        "source": 7,
-        "quote": "The market was established in 2012 by the Thai Community Development Center (Thai CDC)",
-        "sourceUrl": "https://www.discoverlosangeles.com/things-to-do/los-angeles-farmers-markets",
-        "sourceDomain": "discoverlosangeles.com",
-        "siteFound": true
+        "name": "Sustainable Economic Enterprises of Los Angeles (SEE-LA)",
+        "area": "Los Angeles",
+        "about": "Operates a network of seven community-based certified farmers markets, including Atwater Village, Hollywood, Baldwin Hills and the LA River in DTLA.",
+        "website": "",
+        "source": 2,
+        "quote": "The Atwater Village Farmers’ Market— run by the nonprofit organization Sustainable Economic Enterprises of Los Angeles (SEE-LA)—offers a sense of home to its guests.",
+        "sourceUrl": "https://ediblesfvalley.com/stories/meet-me-at-the-market",
+        "sourceDomain": "ediblesfvalley.com"
       },
       {
         "name": "Thai Community Development Center",
         "area": "East Hollywood, Los Angeles",
         "about": "Established the East Hollywood Certified Farmers' Market in 2012.",
         "website": "",
-        "source": 6,
+        "source": 7,
+        "quote": "The market was established in 2012 by the Thai Community Development Center (Thai CDC)",
+        "sourceUrl": "https://www.discoverlosangeles.com/things-to-do/los-angeles-farmers-markets",
+        "sourceDomain": "discoverlosangeles.com"
+      },
+      {
+        "name": "Thai Community Development Center (Thai CDC)",
+        "area": "East Hollywood, Los Angeles",
+        "about": "Established the East Hollywood Certified Farmers' Market in 2012.",
+        "website": "",
+        "source": 7,
         "quote": "The market was established in 2012 by the Thai Community Development Center (Thai CDC)",
         "sourceUrl": "https://www.discoverlosangeles.com/things-to-do/los-angeles-farmers-markets",
         "sourceDomain": "discoverlosangeles.com"
       },
       {
         "name": "The Farmers Market at the Great Park Organizers",
-        "area": "Irvine, Orange County",
-        "about": "Lists the Great Park Certified Farmers Market, which runs Sundays at Stonegate Elementary in Irvine.",
-        "website": "https://farmersmarketdays.com",
+        "area": "Irvine, CA",
+        "about": "Organizer listed for the Great Park Certified Farmers Market, which moved to Stonegate Elementary in 2024.",
+        "website": "",
         "source": 4,
         "quote": "The Farmers Market at the Great Park Organizers",
         "sourceUrl": "https://www.usefestkit.com/events/the-farmers-market-at-the-great-park-organizers/the-farmers-market-at-the-great-park",
-        "sourceDomain": "usefestkit.com",
-        "siteFound": true
+        "sourceDomain": "usefestkit.com"
       },
       {
         "name": "The Oxnard Heritage Foundation",
-        "area": "Downtown Oxnard",
-        "about": "Runs the Oxnard Heritage Foundation Farmer’s Market on Thursdays in Downtown Oxnard.",
+        "area": "Downtown Oxnard, Ventura County",
+        "about": "Operates the Thursday farmers market in Downtown Oxnard.",
         "website": "",
         "source": 5,
-        "quote": "Oxnard Thu 9AM-2PM Downtown Oxnard y/r Downtown Plaza Park The Oxnard Heritage Foundation Farmer’s Market",
+        "quote": "The Oxnard Heritage Foundation Farmer’s Market",
         "sourceUrl": "https://vcportal.ventura.org/AgComm/docs/VenturaCountyCertifiedFarmersMarkets.pdf",
         "sourceDomain": "vcportal.ventura.org"
       }
@@ -2794,18 +2931,18 @@
     "markets": [],
     "requirements": [],
     "note": "",
-    "tookMs": 12320,
+    "tookMs": 10449,
     "work": {
-      "searched": 183,
-      "read": 183,
+      "searched": 190,
+      "read": 190,
       "skills": [
         "Search"
       ],
       "model": "claude-haiku-5-5",
-      "listed": 62,
-      "verified": 83
+      "listed": 65,
+      "verified": 96
     },
-    "savedAt": "2026-12-12T20:12:27.945Z"
+    "savedAt": "2026-12-12T20:15:23.065Z"
   },
   "operators southern califorirvinenia": {
     "place": "Southern Califorirvinenia",
@@ -4533,11 +4670,11 @@
       },
       {
         "name": "Dreamers Markets",
-        "area": "Orange County, including Newport Beach and Tustin",
-        "about": "Runs 70+ markets a year across the region, including several Orange County venues.",
+        "area": "Orange County (Newport Beach, Tustin and nearby)",
+        "about": "Runs 70+ vendor markets a year in the region.",
         "website": "https://www.dreamersmarkets.com",
         "source": 1,
-        "quote": "\"Dreamers Markets in OC\" is not one place — it is a small set of venues we return to",
+        "quote": "Dreamers Markets — Newport Beach, Tustin & beyond",
         "sourceUrl": "https://www.dreamersmarkets.com/blog/best-vendor-markets-orange-county",
         "sourceDomain": "dreamersmarkets.com"
       },
@@ -4557,9 +4694,9 @@
       {
         "name": "McGlynn Events, Inc",
         "area": "Orange County",
-        "about": "Has managed certified farmers' markets throughout Orange County since 2008.",
+        "about": "Has managed certified farmers markets across Orange County since 2008.",
         "website": "https://myoccfm.com",
-        "source": 8,
+        "source": 3,
         "quote": "Since 2008, McGlynn Events, Inc has been managing certified farmers’ markets throughout the Orange County area.",
         "sourceUrl": "https://myoccfm.com/who-we-are",
         "sourceDomain": "myoccfm.com"
@@ -4607,6 +4744,16 @@
         "phone": "203-891-1045"
       },
       {
+        "name": "Orange Home Grown",
+        "area": "Orange, California",
+        "about": "Runs the Orange Home Grown Farmers and Artisans Market in Orange.",
+        "website": "https://orangehomegrown.org",
+        "source": 2,
+        "quote": "Are you interested in becoming a vendor at the Orange Home Grown Farmers and Artisans Market?",
+        "sourceUrl": "https://orangehomegrown.org/vendor-info",
+        "sourceDomain": "orangehomegrown.org"
+      },
+      {
         "name": "Orange Home Grown Foundation",
         "area": "Orange, Orange County",
         "about": "Runs the Orange Home Grown Farmers and Artisan Market in Orange.",
@@ -4616,16 +4763,6 @@
         "sourceUrl": "https://www.orangehomegrown.org/ohg-farmers-market",
         "sourceDomain": "orangehomegrown.org",
         "email": "info@orangehomegrown.org"
-      },
-      {
-        "name": "Orange Home Grown, Inc.",
-        "area": "City of Orange, Orange County",
-        "about": "Runs the Orange Home Grown Farmers & Artisans Market, a Saturday certified market started in 2011.",
-        "website": "orangehomegrown.org",
-        "source": 1,
-        "quote": "Started in 2011, the Orange Home Grown Farmers & Artisans Market is a rain-or-shine Saturday certified farmers market operated by the non-profit Orange Home Grown, Inc.",
-        "sourceUrl": "https://www.orangecounty.net/html/farmersmarkets.html",
-        "sourceDomain": "orangecounty.net"
       },
       {
         "name": "Placentia Certified Farmers' Market",
@@ -4649,24 +4786,13 @@
       },
       {
         "name": "Southland Farmers’ Market Association",
-        "area": "Orange County, Los Angeles County and San Bernardino County",
-        "about": "Runs Orange County markets on Wednesdays and Fridays, along with markets in Los Angeles and San Bernardino counties.",
+        "area": "Orange County and Los Angeles, San Bernardino counties",
+        "about": "Runs markets in Orange County on Wednesdays and Fridays, among others in other counties.",
         "website": "https://www.sfma.net",
         "source": 6,
-        "quote": "Southland Farmers’ Market Association",
+        "quote": "# Southland Farmers’ Market Association",
         "sourceUrl": "https://www.sfma.net",
         "sourceDomain": "sfma.net"
-      },
-      {
-        "name": "Surf City Nights",
-        "area": "Huntington Beach",
-        "about": "Runs a weekly Tuesday street fair and certified farmers market.",
-        "website": "https://surfcityusa.com",
-        "source": 2,
-        "quote": "Surf City Nights is a Weekly Street Fair and Certified Farmers Market",
-        "sourceUrl": "https://www.orangecounty.net/html/shop-produce.html",
-        "sourceDomain": "orangecounty.net",
-        "siteFound": true
       },
       {
         "name": "Bodhi Buddharealm Society",
@@ -4675,6 +4801,16 @@
         "website": "",
         "source": 2,
         "quote": "Bodhi Buddharealm Society Farmers Market: Fridays from 5 to 11 p.m., year round.",
+        "sourceUrl": "https://rob.scott@patch.com/california/orange-county/orange-county-farmers-market-guide-2026-where-go-what-know",
+        "sourceDomain": "patch.com"
+      },
+      {
+        "name": "Bodhi Buddharealm Society Farmers Market",
+        "area": "Santa Ana, Orange County",
+        "about": "Runs a year-round Friday evening farmers market in Santa Ana.",
+        "website": "",
+        "source": 2,
+        "quote": "Bodhi Buddharealm Society Farmers Market: Fridays from 5 to 11 p.m., year round. 3412 Westminster Avenue at Susan Street, Santa Ana.",
         "sourceUrl": "https://rob.scott@patch.com/california/orange-county/orange-county-farmers-market-guide-2026-where-go-what-know",
         "sourceDomain": "patch.com"
       },
@@ -4691,9 +4827,9 @@
       {
         "name": "Local Harvest",
         "area": "Garden Grove, Orange County",
-        "about": "Operates the Local Harvest Garden Grove Certified Farmers' Market on Sundays.",
+        "about": "Operates the Garden Grove Certified Farmers' Market on Sundays.",
         "website": "",
-        "source": 2,
+        "source": 1,
         "quote": "Operated by Local Harvest Garden Grove Certified Farmers' Market.",
         "sourceUrl": "https://www.orangecounty.net/html/shop-produce.html",
         "sourceDomain": "orangecounty.net"
@@ -4711,10 +4847,10 @@
       {
         "name": "Orange County Farm Bureau",
         "area": "Brea, Orange County",
-        "about": "Now hosts the year-round Brea Certified Farmers Market on Thursdays, according to local listings.",
+        "about": "Hosts the year-round Brea Certified Farmers Market.",
         "website": "https://orangecounty.net",
         "source": 3,
-        "quote": "is now hosted by the Orange County Farm Bureau",
+        "quote": "according to local listings, is now hosted by the Orange County Farm Bureau",
         "sourceUrl": "https://enjoyorangecounty.com?p=656",
         "sourceDomain": "enjoyorangecounty.com",
         "siteFound": true,
@@ -4730,12 +4866,23 @@
         "quote": "SoCo at the OC Mix hosts a year-round farmers market every Saturday with over 30 vendors.",
         "sourceUrl": "https://enjoyorangecounty.com?p=656",
         "sourceDomain": "enjoyorangecounty.com"
+      },
+      {
+        "name": "Surf City Nights",
+        "area": "Huntington Beach, Orange County",
+        "about": "Runs a weekly Tuesday street fair and certified farmers market in Huntington Beach.",
+        "website": "https://surfcityusa.com",
+        "source": 1,
+        "quote": "Surf City Nights is a Weekly Street Fair and Certified Farmers Market",
+        "sourceUrl": "https://www.orangecounty.net/html/shop-produce.html",
+        "sourceDomain": "orangecounty.net",
+        "siteFound": true
       }
     ],
     "markets": [],
     "requirements": [],
     "note": "",
-    "tookMs": 9147,
+    "tookMs": 12942,
     "work": {
       "searched": 25,
       "read": 25,
@@ -4744,9 +4891,9 @@
       ],
       "model": "claude-haiku-5-5",
       "listed": 12,
-      "verified": 21
+      "verified": 22
     },
-    "savedAt": "2026-12-12T20:12:28.531Z"
+    "savedAt": "2026-12-12T20:15:03.023Z"
   },
   "what does a market operator need to open a new farmers market in anaheim california list everything in one checklist what the city requires what its county requires health permit and what the state requires certification and who issues each one also name the city department or person in an": {
     "status": "answered",
@@ -4873,5 +5020,77 @@
     ],
     "forms": [],
     "savedAt": "2026-12-12T20:09:35.642Z"
+  },
+  "what health permit do i need to sell food at a market in orange county keep it brief and plain one short sentence then at most 3 checklist lines of under 14 words each and at most 2 questions to ask": {
+    "status": "answered",
+    "answer": "You need a Temporary Food Facility (TFF) permit from the Orange County Health Care Agency [1].\n- Site-Specific TFF permits are for Certified Farmer's Markets [1].\n- Fees listed ran until June 30, 2026, so may be out of date [1].\n- Cottage food sellers need this permit as well [2].",
+    "sources": [
+      {
+        "n": 1,
+        "title": "Food Booths / Temporary Food Facilities at Events | Orange County California - Health Care Agency",
+        "url": "https://www.ochealthinfo.com/services-programs/environmental-health/food-safety-programs/food-booths-temporary-food-facilities",
+        "domain": "ochealthinfo.com",
+        "snippet": "Site-Specific permits are for Certified Farmer's Markets and swap meets."
+      },
+      {
+        "n": 2,
+        "title": "Cottage Food Operations (CFO) | Orange County California - Health Care Agency",
+        "url": "https://www.ochealthinfo.com/services-programs/environmental-health/food-safety-programs/cottage-food",
+        "domain": "ochealthinfo.com",
+        "snippet": "If you sell your product from a food booth at an event, that location needs a separate permit."
+      }
+    ],
+    "contact": {
+      "label": "Orange County Environmental Health Division",
+      "value": "(714) 433-6000",
+      "href": "tel:7144336000"
+    },
+    "work": {
+      "searched": 11,
+      "read": 6,
+      "skills": [
+        "Search",
+        "Extract"
+      ],
+      "official": 6,
+      "model": "claude-fable-5-2",
+      "quotesChecked": 2,
+      "quotesVerified": 2
+    },
+    "ask": [
+      "What is the current Site-Specific TFF permit fee?",
+      "Has the market's organizer application been approved yet?"
+    ],
+    "forms": [
+      {
+        "title": "Application form",
+        "url": "https://www.ochealthinfo.com/sites/healthcare/files/2023-04/Food%20Health%20Permit%20Application%20W.pdf",
+        "domain": "ochealthinfo.com",
+        "pdf": true,
+        "official": true
+      },
+      {
+        "title": "Orange County Health Department: Applications for food permits",
+        "url": "https://www.in.gov/localhealth/orangecounty/food-services/applications-for-food-permits",
+        "domain": "in.gov",
+        "pdf": false,
+        "official": true
+      },
+      {
+        "title": "Food Service Establishment Forms & Applications",
+        "url": "https://www.orangecountync.gov/675/Food-Service-Establishment-Forms-Applica",
+        "domain": "orangecountync.gov",
+        "pdf": false,
+        "official": true
+      },
+      {
+        "title": "Other Permits & Licenses",
+        "url": "https://cityoforange.org/business/economic-development/other-permits-licenses-for-business",
+        "domain": "cityoforange.org",
+        "pdf": false,
+        "official": true
+      }
+    ],
+    "savedAt": "2026-12-12T20:15:32.867Z"
   }
 }
